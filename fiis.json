@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-02T04:13:41.141538Z",
-  "fonte": "f4+i7",
+  "gerado_em": "2026-12-02T21:23:19.183968Z",
+  "fonte": "f4+b2+i7",
   "total_fiis": 1142,
   "fiis_com_dados_completos": 1073,
   "fiis": {
@@ -781,7 +781,7 @@
       "_chk_i7": "2026-11-25"
     },
     "APXU11": {
-      "nome": "APEX URB FII RESPONSABILIDADE LTDA",
+      "nome": "Apex Urb Fundo De Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 99.0,
@@ -793,7 +793,7 @@
       "patrimonio_liquido": 7420000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "AIEC11": {
@@ -6455,7 +6455,7 @@
       "_chk_i7": "2026-12-02"
     },
     "CENU11": {
-      "nome": "CENU - FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+      "nome": "FII CENU PAX",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 90.0,
@@ -6467,7 +6467,7 @@
       "patrimonio_liquido": 114000000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "CFII11": {
@@ -6864,7 +6864,7 @@
       "_chk_i7": "2026-12-02"
     },
     "CIXF11": {
-      "nome": "CIX RETROFIT",
+      "nome": "Cix Retrofit Fundo De Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 114.52,
@@ -6876,7 +6876,7 @@
       "patrimonio_liquido": 11820000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "PDBM11": {
@@ -7307,7 +7307,7 @@
       "nome": "CYRELA CRÉDITO",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 8.06,
+      "preco": 8.12,
       "p_vp": 0.85,
       "p_l": 0.0,
       "valor_patrimonial_cota": 9.47,
@@ -7316,7 +7316,7 @@
       "patrimonio_liquido": 346120000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7",
+      "fonte_dados": "i7+b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.106,
@@ -8167,7 +8167,7 @@
       "_chk_i7": "2026-11-24"
     },
     "EGYR11": {
-      "nome": "ENERGY RESORT",
+      "nome": "Energy Resort Fundo De Investimento Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 2.98,
@@ -8179,7 +8179,7 @@
       "patrimonio_liquido": 100820000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "EQIR11": {
@@ -9097,10 +9097,10 @@
       "_chk_i7": "2026-12-02"
     },
     "EGDB11": {
-      "nome": "FII EGDB",
+      "nome": "Fundo De Investimento Imobiliario De Desenvolvimento De Escritorios BoutiqueResponsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 1321.75,
+      "preco": 1322.92,
       "p_vp": 0.93,
       "p_l": 0.0,
       "valor_patrimonial_cota": 1416.21,
@@ -9109,7 +9109,7 @@
       "patrimonio_liquido": 169070000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "ELDO11": {
@@ -11381,10 +11381,10 @@
       "_chk_i7": "2026-11-28"
     },
     "APXR11": {
-      "nome": "FII APXR",
+      "nome": "Apex Realty Fundo de Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 94.0,
+      "preco": 85.0,
       "p_vp": 1.21,
       "p_l": 0.0,
       "valor_patrimonial_cota": 77.37,
@@ -11393,7 +11393,7 @@
       "patrimonio_liquido": 8480000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "AUMT11": {
@@ -12955,7 +12955,7 @@
       "_chk_i7": "2026-12-01"
     },
     "PABY11": {
-      "nome": "PANAMBY",
+      "nome": "Fundo de Investimento Imobiliario Panamby Cotas",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 18.8,
@@ -12967,7 +12967,7 @@
       "patrimonio_liquido": 0.01,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "RBRY11": {
@@ -13831,10 +13831,10 @@
       "_chk_i7": "2026-11-27"
     },
     "HOMS11": {
-      "nome": "FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+      "nome": "Fundo De Investimento Imobiliario Rooftop III Responsabilidade Limitada Class -Senior-",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 137.98,
+      "preco": 138.11,
       "p_vp": 1.25,
       "p_l": 0.0,
       "valor_patrimonial_cota": 110.6,
@@ -13843,7 +13843,7 @@
       "patrimonio_liquido": 58610000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "FISC11": {
@@ -14287,10 +14287,10 @@
       "_chk_i7": "2026-12-01"
     },
     "TRUE11": {
-      "nome": "TRUE MULTIESTRATÉGIA",
+      "nome": "Fundo de Investimento Imobiliario True Multiestrategia - Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 22.54,
+      "preco": 25.0,
       "p_vp": 0.94,
       "p_l": 0.0,
       "valor_patrimonial_cota": 27.24,
@@ -14299,7 +14299,7 @@
       "patrimonio_liquido": 66459999.99999999,
       "vacancia_fisica": 100.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "LVBI11": {
@@ -14597,10 +14597,10 @@
       "_chk_i7": "2026-12-02"
     },
     "FIVN11": {
-      "nome": "VIDA NOVA",
+      "nome": "Fundo de Investimento Imobiliario Vida Nova - FII Cotas",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 2.31,
+      "preco": 2.61,
       "p_vp": 0.38,
       "p_l": 0.0,
       "valor_patrimonial_cota": 5.96,
@@ -14609,7 +14609,7 @@
       "patrimonio_liquido": 56090000.0,
       "vacancia_fisica": 56.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "VSHO11": {
@@ -14711,7 +14711,7 @@
       "_chk_i7": "2026-12-02"
     },
     "BMLT11": {
-      "nome": "PERMUTA FINANCEIRA LOTE5",
+      "nome": "Fundo De Investimentos Imobiliarios De Permuta Financeira Lote5 Mezanino Rl",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 108.0,
@@ -14723,7 +14723,7 @@
       "patrimonio_liquido": 33040000.0,
       "vacancia_fisica": 100.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "FIIC11": {
@@ -14743,10 +14743,10 @@
       "_chk_i7": "2026-12-01"
     },
     "BSLT11": {
-      "nome": "PERMUTA FINANCEIRA LOTE5",
+      "nome": "Fundo de Investimentos Imobilairios de Permuta Financeira Lote5 Senior Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 81.0,
+      "preco": 71.5,
       "p_vp": 0.72,
       "p_l": 0.0,
       "valor_patrimonial_cota": 114.65,
@@ -14755,7 +14755,7 @@
       "patrimonio_liquido": 154780000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "TCIN11": {
@@ -14792,7 +14792,7 @@
       "_chk_i7": "2026-11-24"
     },
     "GCDL11": {
-      "nome": "Galapagos Desenvolvimento Logístico",
+      "nome": "Galapagos Desenvolvimento Logistico Fundo de Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 129.13,
@@ -14804,14 +14804,14 @@
       "patrimonio_liquido": 45070000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "GSRF11": {
-      "nome": "FII GSRF",
+      "nome": "GALAPAGOS SP SURF FUNDO DE INVESTIMENTO IMOBILIARIO RESPONSABILIDADE LIMITADA",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 121.87,
+      "preco": 122.03,
       "p_vp": 1.25,
       "p_l": 0.0,
       "valor_patrimonial_cota": 97.65,
@@ -14820,7 +14820,7 @@
       "patrimonio_liquido": 61300000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "GFDL11": {
@@ -15537,7 +15537,7 @@
       "_chk_i7": "2026-12-02"
     },
     "GRAV11": {
-      "nome": "GRAVATAÍ SHOPPING",
+      "nome": "Gravatai Shopping Fundo de Investimento Imobiliario de Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 38.0,
@@ -15549,11 +15549,11 @@
       "patrimonio_liquido": 75000000.0,
       "vacancia_fisica": 12.1,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "RCFA11": {
-      "nome": "GRUPO RCFA",
+      "nome": "Grupo RCFA Fundo De Investimento Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 0.5,
@@ -15565,7 +15565,7 @@
       "patrimonio_liquido": 10410000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "GAME11": {
@@ -16091,7 +16091,7 @@
       "_chk_i7": "2026-11-24"
     },
     "HCST11": {
-      "nome": "HECTARE DESENV. STUDENT HOUSING",
+      "nome": "Hectare Desenvolvimento Student Housing Fundo de Investimennto Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 38.56,
@@ -16103,7 +16103,7 @@
       "patrimonio_liquido": 49310000.0,
       "vacancia_fisica": 20.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "HAAA11": {
@@ -16939,7 +16939,7 @@
       "_chk_i7": "2026-12-02"
     },
     "HDOF11": {
-      "nome": "HEDGE DESENVOLVIMENTO LOGÍSTICO",
+      "nome": "Hedge Paladin Design Offices Fundo De Investimento Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 75.0,
@@ -16951,7 +16951,7 @@
       "patrimonio_liquido": 298750000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "HRDF11": {
@@ -17429,7 +17429,7 @@
       "_chk_i7": "2026-12-02"
     },
     "YEES11": {
-      "nome": "HEDGE YEES HABITAÇÕES ECONÔMICAS FII DE RESP LIM",
+      "nome": "Hedge Yees Habitacoes Economicas Fundo De Investimento Imobiliario De Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 90.0,
@@ -17441,7 +17441,7 @@
       "patrimonio_liquido": 32840000.000000004,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "HGIC11": {
@@ -18441,7 +18441,7 @@
       "_chk_i7": "2026-12-01"
     },
     "IMMB11": {
-      "nome": "IMMOBINVEST FUNDO DE INVESTIMENTO IMOBILIÁRIO",
+      "nome": "Immobinvest Fundo de Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 167.0,
@@ -18453,14 +18453,14 @@
       "patrimonio_liquido": 49500000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "INDE11": {
-      "nome": "Inter Desenvolvimento FII",
+      "nome": "Inter Desenvolvimento Fundo de Investimento Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 80.0,
+      "preco": 60.01,
       "p_vp": 66.84,
       "p_l": 0.0,
       "valor_patrimonial_cota": 111.11,
@@ -18469,7 +18469,7 @@
       "patrimonio_liquido": 49770000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "INHF11": {
@@ -22327,7 +22327,7 @@
       "_chk_i7": "2026-12-01"
     },
     "LRED11": {
-      "nome": "LCP REAL ESTATE DEVELOPMENT FII",
+      "nome": "Lcp Real Estate Development Fundo De Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 12.0,
@@ -22339,7 +22339,7 @@
       "patrimonio_liquido": 15190000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "LSOI11": {
@@ -22879,7 +22879,7 @@
       "_chk_i7": "2026-12-02"
     },
     "MMVE11": {
-      "nome": "MMVE OPORTUNIDADES IMOBILIÁRIAS",
+      "nome": "Mmve Oportunidades Imobiliarias Fundo De Investimento Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 70.0,
@@ -22891,7 +22891,7 @@
       "patrimonio_liquido": 79540000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "MCLO11": {
@@ -23956,7 +23956,7 @@
       "_chk_i7": "2026-12-02"
     },
     "NMKS11": {
-      "nome": "NM KSM LOG",
+      "nome": "Nm Ksm Log Fundo De Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 2150.0,
@@ -23968,7 +23968,7 @@
       "patrimonio_liquido": 959210000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "NVIF11": {
@@ -26192,7 +26192,7 @@
       "_chk_i7": "2026-12-01"
     },
     "RBRK11": {
-      "nome": "RBR PRIME OFFICES",
+      "nome": "Rbr Prime Offices - Fundo De Investimento ImobiliãRio Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 105.51,
@@ -26204,7 +26204,7 @@
       "patrimonio_liquido": 211330000.0,
       "vacancia_fisica": 22.4,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "HGCR11": {
@@ -27557,7 +27557,7 @@
       "_chk_i7": "2026-11-27"
     },
     "QTZD11": {
-      "nome": "QUARTZO REAL ESTATE DEVELOPMENT MULTI FII",
+      "nome": "Quartzo Real Estate Development Multiestrategia Fundo De Investimento Imobiliario Responsabilidade L",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 10.42,
@@ -27569,7 +27569,7 @@
       "patrimonio_liquido": 4880000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "RZZV11": {
@@ -30488,7 +30488,7 @@
       "_chk_i7": "2026-12-02"
     },
     "RJDA11": {
-      "nome": "FII RJDA",
+      "nome": "Rjdi Fundo De Investimento Imobiliario Resp Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 130.0,
@@ -30500,7 +30500,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "SAPI11": {
@@ -31705,7 +31705,7 @@
       "_chk_i7": "2026-11-24"
     },
     "SPGM11": {
-      "nome": "SPGM",
+      "nome": "Spgm Fundo De Investimento Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 13.36,
@@ -31717,11 +31717,11 @@
       "patrimonio_liquido": 4940000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "SPG211": {
-      "nome": "SPGM II",
+      "nome": "SPGM II Fundo de Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 12.12,
@@ -31733,7 +31733,7 @@
       "patrimonio_liquido": 89500000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.079247,
@@ -32920,7 +32920,7 @@
       "_chk_i7": "2026-12-01"
     },
     "TRPL11": {
-      "nome": "FII TRPL",
+      "nome": "Terras Paulistas Fundo de Investimento Imobiliario de Permutas Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 1.15,
@@ -32932,7 +32932,7 @@
       "patrimonio_liquido": 54030000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "TVMO11": {
@@ -34318,7 +34318,7 @@
       "patrimonio_liquido": 133680000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7",
+      "fonte_dados": "i7+b2",
       "proventos_12m": [
         {
           "valor_por_cota": 11.16,
@@ -34440,7 +34440,7 @@
       "nome": "V2 PRIME PROPERTIES",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 25.25,
+      "preco": 25.45,
       "p_vp": 0.81,
       "p_l": 0.0,
       "valor_patrimonial_cota": 31.08,
@@ -34449,7 +34449,7 @@
       "patrimonio_liquido": 483000000.0,
       "vacancia_fisica": 13.71,
       "dados_completos": true,
-      "fonte_dados": "i7",
+      "fonte_dados": "i7+b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.07,
@@ -35602,7 +35602,7 @@
       "_chk_i7": "2026-12-01"
     },
     "VCTH11": {
-      "nome": "VERA CRUZ THREE",
+      "nome": "Vera Cruz Three Fundo De Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 101.0,
@@ -35614,7 +35614,7 @@
       "patrimonio_liquido": 67520000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "VSLH11": {
@@ -39816,7 +39816,7 @@
       "_chk_i7": "2026-12-01"
     },
     "AXIA3": {
-      "nome": "Axia Energia",
+      "nome": "AXIA Energia SA",
       "segmento": "Utilidade Pública",
       "setor_atuacao": "Energia Elétrica",
       "preco": 49.65,
@@ -39828,7 +39828,7 @@
       "patrimonio_liquido": 1034760000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+b2",
       "proventos_12m": [
         {
           "valor_por_cota": 1.889536,
@@ -40307,7 +40307,7 @@
       "nome": "B3 SA - Brasil, Bolsa, Balcao",
       "segmento": "Financeiro",
       "setor_atuacao": "Serviços Financeiros Diversos",
-      "preco": 17.08,
+      "preco": 16.31,
       "p_vp": 4.56,
       "p_l": 14.27,
       "valor_patrimonial_cota": 3.74,
@@ -57523,10 +57523,10 @@
       "_chk_i7": "2026-12-01"
     },
     "G2DI33": {
-      "nome": "G2D INVESTMENTS",
+      "nome": "G2D Investments, Ltd. Shs Unsponsored Brazilian Depository Receipt Repr 1 Sh",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 1.04,
+      "preco": 1.07,
       "p_vp": 0.2,
       "p_l": 1.24,
       "valor_patrimonial_cota": 5.16,
@@ -57535,7 +57535,7 @@
       "patrimonio_liquido": 593860000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "GBIO33": {
@@ -59632,10 +59632,10 @@
       "_chk_i7": "2026-12-01"
     },
     "IGTI4": {
-      "nome": "GRUPO JEREISSATI",
+      "nome": "Iguatemi SA Perp Pfd Registered Shs",
       "segmento": "Financeiro",
       "setor_atuacao": "Exploração de Imóveis",
-      "preco": 10.94,
+      "preco": 10.8,
       "p_vp": 2.46,
       "p_l": 26.3,
       "valor_patrimonial_cota": 4.45,
@@ -59644,7 +59644,7 @@
       "patrimonio_liquido": 5370000000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.072378,
@@ -68796,10 +68796,10 @@
       "_chk_i7": "2026-12-01"
     },
     "PPLA11": {
-      "nome": "PPLA PARTICIPATIONS LTD.",
+      "nome": "PPLA Participations Ltd Units Cons of 1 BDRs A + 2 BDRs B",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 38.1,
+      "preco": 51.77,
       "p_vp": 11.0,
       "p_l": 25.0,
       "valor_patrimonial_cota": 3.42,
@@ -68808,7 +68808,7 @@
       "patrimonio_liquido": 9000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "PRIO3": {
@@ -73472,7 +73472,7 @@
       "_chk_i7": "2026-12-02"
     },
     "SNSY3": {
-      "nome": "SANSUY S.A. INDUSTRIA DE PLÁSTICOS",
+      "nome": "Sansuy S.A.",
       "segmento": "Materiais Básicos",
       "setor_atuacao": "Materiais Diversos",
       "preco": 9.89,
@@ -73484,7 +73484,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "SNSY5": {
@@ -73504,7 +73504,7 @@
       "_chk_i7": "2026-12-01"
     },
     "SNSY6": {
-      "nome": "SANSUY S.A. INDUSTRIA DE PLÁSTICOS",
+      "nome": "Sansuy S.A.",
       "segmento": "Materiais Básicos",
       "setor_atuacao": "Materiais Diversos",
       "preco": 11.51,
@@ -73516,7 +73516,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "_chk_i7": "2026-12-01"
     },
     "SOJA3": {
