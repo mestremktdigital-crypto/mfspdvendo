@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-04T00:56:44.414189Z",
-  "fonte": "f4+b2+i7",
+  "gerado_em": "2026-12-04T15:47:07.273843Z",
+  "fonte": "f4+i7",
   "total_fiis": 1142,
   "fiis_com_dados_completos": 1073,
   "fiis": {
@@ -1122,7 +1122,7 @@
       "patrimonio_liquido": 54907900.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.12,
@@ -3062,8 +3062,8 @@
       "p_vp": 12.0,
       "p_l": 0.0,
       "valor_patrimonial_cota": 36.76,
-      "dy_12m": 0.41,
-      "dy_mensal": 0.0342,
+      "dy_12m": 0.0,
+      "dy_mensal": 0.0,
       "patrimonio_liquido": 12760000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
@@ -3978,7 +3978,7 @@
       "patrimonio_liquido": 20657200.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 7.3102,
@@ -4073,6 +4073,11 @@
       "proventos_12m": [
         {
           "valor_por_cota": 0.45,
+          "data_com": "2026-12-03",
+          "data_pagamento": "2026-12-14"
+        },
+        {
+          "valor_por_cota": 0.45,
           "data_com": "2026-11-05",
           "data_pagamento": "2026-11-16"
         },
@@ -4140,17 +4145,12 @@
           "valor_por_cota": 0.43,
           "data_com": "2025-10-03",
           "data_pagamento": "2025-10-14"
-        },
-        {
-          "valor_por_cota": 0.37,
-          "data_com": "2025-09-03",
-          "data_pagamento": "2025-09-12"
         }
       ],
       "ultimo_provento": {
         "valor_por_cota": 0.45,
-        "data_com": "2026-11-05",
-        "data_pagamento": "2026-11-16"
+        "data_com": "2026-12-03",
+        "data_pagamento": "2026-12-14"
       },
       "_chk_i7": "2026-12-04"
     },
@@ -4559,7 +4559,7 @@
       "patrimonio_liquido": 756392000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.85,
@@ -5288,7 +5288,7 @@
       "patrimonio_liquido": 572207000.0,
       "vacancia_fisica": 21.81,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.086,
@@ -6141,7 +6141,7 @@
       "patrimonio_liquido": 134384000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.55,
@@ -6908,7 +6908,7 @@
       "patrimonio_liquido": 365563000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.9,
@@ -7120,7 +7120,7 @@
       "patrimonio_liquido": 31052900.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.35,
@@ -7307,16 +7307,16 @@
       "nome": "CYRELA CRÉDITO",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 8.04,
+      "preco": 8.13,
       "p_vp": 0.86,
       "p_l": 0.0,
       "valor_patrimonial_cota": 9.47,
-      "dy_12m": 15.67,
-      "dy_mensal": 1.3058,
+      "dy_12m": 15.65,
+      "dy_mensal": 1.3042,
       "patrimonio_liquido": 346120000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.106,
@@ -8195,7 +8195,7 @@
       "patrimonio_liquido": 87056300.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.1,
@@ -8587,7 +8587,7 @@
       "patrimonio_liquido": 134669000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.13,
@@ -12693,7 +12693,7 @@
       "patrimonio_liquido": 36031400.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.16411,
@@ -12983,7 +12983,7 @@
       "patrimonio_liquido": 952095000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.0,
@@ -13293,7 +13293,7 @@
       "patrimonio_liquido": 91353300.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.5,
@@ -15581,7 +15581,7 @@
       "patrimonio_liquido": 229683000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.1,
@@ -19149,7 +19149,7 @@
       "patrimonio_liquido": 2083610000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.75,
@@ -22415,7 +22415,7 @@
       "patrimonio_liquido": 68865400.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 5.59091,
@@ -22911,6 +22911,11 @@
       "proventos_12m": [
         {
           "valor_por_cota": 0.07,
+          "data_com": "2026-12-03",
+          "data_pagamento": "2026-12-10"
+        },
+        {
+          "valor_por_cota": 0.07,
           "data_com": "2026-11-05",
           "data_pagamento": "2026-11-12"
         },
@@ -22978,17 +22983,12 @@
           "valor_por_cota": 0.07828,
           "data_com": "2025-09-03",
           "data_pagamento": "2025-09-10"
-        },
-        {
-          "valor_por_cota": 0.09492,
-          "data_com": "2025-08-05",
-          "data_pagamento": "2025-08-12"
         }
       ],
       "ultimo_provento": {
         "valor_por_cota": 0.07,
-        "data_com": "2026-11-05",
-        "data_pagamento": "2026-11-12"
+        "data_com": "2026-12-03",
+        "data_pagamento": "2026-12-10"
       },
       "_chk_i7": "2026-12-04"
     },
@@ -24601,7 +24601,7 @@
       "patrimonio_liquido": 23093100.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 436.49364,
@@ -25224,7 +25224,7 @@
       "patrimonio_liquido": 1119540000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.73,
@@ -26514,7 +26514,7 @@
       "patrimonio_liquido": 857227000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.6,
@@ -27378,7 +27378,7 @@
       "patrimonio_liquido": 153750000.0,
       "vacancia_fisica": 19.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 2.1,
@@ -30405,6 +30405,11 @@
       "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
+          "valor_por_cota": 10.470932,
+          "data_com": "2026-12-03",
+          "data_pagamento": "2026-12-10"
+        },
+        {
           "valor_por_cota": 11.57763,
           "data_com": "2026-11-05",
           "data_pagamento": "2026-11-12"
@@ -30473,17 +30478,12 @@
           "valor_por_cota": 13.1163,
           "data_com": "2025-10-03",
           "data_pagamento": "2025-10-10"
-        },
-        {
-          "valor_por_cota": 12.50533,
-          "data_com": "2025-09-03",
-          "data_pagamento": "2025-09-10"
         }
       ],
       "ultimo_provento": {
-        "valor_por_cota": 11.57763,
-        "data_com": "2026-11-05",
-        "data_pagamento": "2026-11-12"
+        "valor_por_cota": 10.470932,
+        "data_com": "2026-12-03",
+        "data_pagamento": "2026-12-10"
       },
       "_chk_i7": "2026-12-04"
     },
@@ -31563,7 +31563,7 @@
       "patrimonio_liquido": 100218000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 4.02,
@@ -31591,7 +31591,7 @@
       "patrimonio_liquido": 53363700.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.52,
@@ -34024,7 +34024,7 @@
       "patrimonio_liquido": 15752300.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.13,
@@ -34318,7 +34318,7 @@
       "patrimonio_liquido": 133680000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "i7",
       "proventos_12m": [
         {
           "valor_por_cota": 11.16,
@@ -34440,8 +34440,8 @@
       "nome": "V2 PRIME PROPERTIES",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 25.61,
-      "p_vp": 0.82,
+      "preco": 25.8,
+      "p_vp": 0.83,
       "p_l": 0.0,
       "valor_patrimonial_cota": 31.08,
       "dy_12m": 0.0,
@@ -34449,7 +34449,7 @@
       "patrimonio_liquido": 483000000.0,
       "vacancia_fisica": 13.71,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.07,
@@ -34781,8 +34781,8 @@
       "p_vp": 0.98,
       "p_l": 0.0,
       "valor_patrimonial_cota": 102.49,
-      "dy_12m": 9.61,
-      "dy_mensal": 0.8008,
+      "dy_12m": 10.73,
+      "dy_mensal": 0.8942,
       "patrimonio_liquido": 384230000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
@@ -38503,7 +38503,7 @@
       "patrimonio_liquido": 275882000.0,
       "vacancia_fisica": 9.5,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.291919,
@@ -39838,7 +39838,7 @@
       "patrimonio_liquido": 988382000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+b2",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.889536,
@@ -40228,7 +40228,7 @@
       "patrimonio_liquido": 99420200.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.584744,
@@ -41483,9 +41483,9 @@
           "data_pagamento": "2027-01-04"
         },
         {
-          "valor_por_cota": 0.028777,
+          "valor_por_cota": 0.105313,
           "data_com": "2026-11-03",
-          "data_pagamento": "2026-12-01"
+          "data_pagamento": "2026-12-21"
         },
         {
           "valor_por_cota": 0.1026,
@@ -41576,7 +41576,7 @@
           "data_pagamento": "2027-02-01"
         },
         {
-          "valor_por_cota": 0.028777,
+          "valor_por_cota": 0.105313,
           "data_com": "2026-12-01",
           "data_pagamento": "2027-01-04"
         },
@@ -41907,7 +41907,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.044337,
@@ -41965,7 +41965,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.014779,
@@ -42023,7 +42023,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.014779,
@@ -42117,8 +42117,8 @@
       "p_vp": 0.97,
       "p_l": 11.58,
       "valor_patrimonial_cota": 10.23,
-      "dy_12m": 7.54,
-      "dy_mensal": 0.6283,
+      "dy_12m": 6.66,
+      "dy_mensal": 0.555,
       "patrimonio_liquido": 3994320.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
@@ -42913,7 +42913,7 @@
       "patrimonio_liquido": 27427.7,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 2.691718,
@@ -43091,7 +43091,7 @@
       "patrimonio_liquido": 1358570000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.776689,
@@ -43189,7 +43189,7 @@
       "patrimonio_liquido": 1036800.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.258896,
@@ -43287,7 +43287,7 @@
       "patrimonio_liquido": 391607.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.258896,
@@ -43625,7 +43625,7 @@
       "patrimonio_liquido": 1849100.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.766829,
@@ -43723,7 +43723,7 @@
       "patrimonio_liquido": 103093000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.843511,
@@ -45001,7 +45001,7 @@
       "patrimonio_liquido": 187622.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.696348,
@@ -45099,7 +45099,7 @@
       "patrimonio_liquido": 22795600.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.696348,
@@ -45534,7 +45534,7 @@
       "patrimonio_liquido": 211398.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.220063,
@@ -45632,7 +45632,7 @@
       "patrimonio_liquido": 1089.46,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.220063,
@@ -45730,7 +45730,7 @@
       "patrimonio_liquido": 33378400.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.220063,
@@ -46396,8 +46396,8 @@
       "p_vp": 0.59,
       "p_l": 24.8,
       "valor_patrimonial_cota": 8.72,
-      "dy_12m": 5.69,
-      "dy_mensal": 0.4742,
+      "dy_12m": 4.27,
+      "dy_mensal": 0.3558,
       "patrimonio_liquido": 11611600.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
@@ -54798,7 +54798,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.269366,
@@ -54912,7 +54912,7 @@
       "patrimonio_liquido": 300889000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.5,
@@ -55010,7 +55010,7 @@
       "patrimonio_liquido": 115708.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.1,
@@ -55108,7 +55108,7 @@
       "patrimonio_liquido": 162991.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.1,
@@ -55642,7 +55642,7 @@
       "patrimonio_liquido": 205556.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.095775,
@@ -55740,7 +55740,7 @@
       "patrimonio_liquido": 373.02,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.095775,
@@ -55838,7 +55838,7 @@
       "patrimonio_liquido": 15.85,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.095775,
@@ -55936,7 +55936,7 @@
       "patrimonio_liquido": 53.88,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.095775,
@@ -56044,7 +56044,7 @@
         {
           "valor_por_cota": 0.133293,
           "data_com": "2025-12-29",
-          "data_pagamento": "2026-12-30"
+          "data_pagamento": "2026-12-11"
         },
         {
           "valor_por_cota": 1.45,
@@ -57888,7 +57888,7 @@
       "patrimonio_liquido": 998876.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.34,
@@ -57986,7 +57986,7 @@
       "patrimonio_liquido": 330524000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.34,
@@ -58132,7 +58132,7 @@
       "patrimonio_liquido": 41904000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.049574,
@@ -58195,7 +58195,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 5.9,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.613026,
@@ -58238,7 +58238,7 @@
       "patrimonio_liquido": 685235.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.16,
@@ -58336,7 +58336,7 @@
       "patrimonio_liquido": 166010000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.16,
@@ -58532,7 +58532,7 @@
       "patrimonio_liquido": 14917700.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.060001,
@@ -63973,7 +63973,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.065643,
@@ -64089,7 +64089,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.021881,
@@ -64268,7 +64268,7 @@
       "patrimonio_liquido": 182101000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.751867,
@@ -64944,7 +64944,7 @@
       "patrimonio_liquido": 3786930.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.037986,
@@ -66022,7 +66022,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.135775,
@@ -71189,7 +71189,7 @@
       "patrimonio_liquido": 4028.51,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.080421,
@@ -72237,7 +72237,7 @@
       "patrimonio_liquido": 854024000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.749856,
@@ -77554,7 +77554,7 @@
       "patrimonio_liquido": 1824850000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 2.030722,
@@ -77891,7 +77891,7 @@
       "patrimonio_liquido": 101934000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.697659,
@@ -78344,7 +78344,7 @@
       "patrimonio_liquido": 24257700.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.533202,
