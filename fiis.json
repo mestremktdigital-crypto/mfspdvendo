@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-09T11:03:18.405974Z",
-  "fonte": "f4+b2+i7",
+  "gerado_em": "2026-12-09T22:14:58.804061Z",
+  "fonte": "f4+i7",
   "total_fiis": 1142,
   "fiis_com_dados_completos": 1073,
   "fiis": {
@@ -13632,15 +13632,20 @@
       "fonte_dados": "i7",
       "proventos_12m": [
         {
+          "valor_por_cota": 0.94,
+          "data_com": "2026-12-09",
+          "data_pagamento": "2026-12-16"
+        },
+        {
           "valor_por_cota": 0.8,
           "data_com": "2026-11-11",
           "data_pagamento": "2026-11-18"
         }
       ],
       "ultimo_provento": {
-        "valor_por_cota": 0.8,
-        "data_com": "2026-11-11",
-        "data_pagamento": "2026-11-18"
+        "valor_por_cota": 0.94,
+        "data_com": "2026-12-09",
+        "data_pagamento": "2026-12-16"
       },
       "_chk_i7": "2026-12-09"
     },
@@ -22715,7 +22720,7 @@
       "patrimonio_liquido": 125820000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.12,
@@ -34358,7 +34363,7 @@
       "patrimonio_liquido": 133680000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "i7",
       "proventos_12m": [
         {
           "valor_por_cota": 11.16,
@@ -39883,7 +39888,7 @@
       "patrimonio_liquido": 837498000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7+b2",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 1.889536,
