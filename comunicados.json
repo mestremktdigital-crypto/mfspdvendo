@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-10T09:34:25.755191Z",
+  "gerado_em": "2026-12-11T11:04:38.659633Z",
   "comunicados": [
     {
       "id": "c_AFHI11_1393357",
@@ -938,6 +938,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_ARTE11_1407694",
+      "ticker": "ARTE11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407694&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_ARTE11_1404563",
       "ticker": "ARTE11",
       "tipo": "Aviso aos Cotistas",
@@ -1307,6 +1316,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_BNFS11_1407697",
+      "ticker": "BNFS11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407697&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_BNFS11_1397152",
       "ticker": "BNFS11",
       "tipo": "Aviso aos Cotistas",
@@ -1367,15 +1385,6 @@
       "titulo": "Fatos Relevantes - 10/2026",
       "data": "29.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1362928&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_BNFS11_1355157",
-      "ticker": "BNFS11",
-      "tipo": "Relatórios",
-      "titulo": "Relatórios, Relatório Gerencial - 10/2026",
-      "data": "20.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1355157&cvm=true",
       "resumoIa": null
     },
     {
@@ -2549,6 +2558,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_RTEL11_1407410",
+      "ticker": "RTEL11",
+      "tipo": "Aviso aos Cotistas",
+      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407410&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_RTEL11_1399748",
       "ticker": "RTEL11",
       "tipo": "Aviso aos Cotistas",
@@ -2609,15 +2627,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 09/2026",
       "data": "14.09.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1318730&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_RTEL11_1314700",
-      "ticker": "RTEL11",
-      "tipo": "Aviso aos Cotistas",
-      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 09/2026",
-      "data": "10.09.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1314700&cvm=true",
       "resumoIa": null
     },
     {
@@ -4142,6 +4151,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_BTWR11_1407874",
+      "ticker": "BTWR11",
+      "tipo": "Comunicado",
+      "titulo": "Fatos Relevantes - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407874&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_BTWR11_1397154",
       "ticker": "BTWR11",
       "tipo": "Aviso aos Cotistas",
@@ -4205,21 +4223,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_BTWR11_1351780",
-      "ticker": "BTWR11",
-      "tipo": "Assembleia",
-      "titulo": "Assembleia, AGO (Carta Consulta) - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1351780&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_BTWR11_rend_latest",
       "ticker": "BTWR11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 0,60 (Pag: 14/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/btwr11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_BTSI11_1407379",
+      "ticker": "BTSI11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407379&cvm=true",
       "resumoIa": null
     },
     {
@@ -4283,15 +4301,6 @@
       "titulo": "Assembleia, AGE (Carta Consulta) - 11/2026",
       "data": "09.11.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1373121&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_BTSI11_1373124",
-      "ticker": "BTSI11",
-      "tipo": "Assembleia",
-      "titulo": "Assembleia, AGE (Outros Documentos) - 11/2026",
-      "data": "09.11.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1373124&cvm=true",
       "resumoIa": null
     },
     {
@@ -5150,6 +5159,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_CBOP11_1407806",
+      "ticker": "CBOP11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407806&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_CBOP11_1397197",
       "ticker": "CBOP11",
       "tipo": "Aviso aos Cotistas",
@@ -5210,15 +5228,6 @@
       "titulo": "Relatórios, Relatório Gerencial - 10/2026",
       "data": "13.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348102&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_CBOP11_1340391",
-      "ticker": "CBOP11",
-      "tipo": "Comunicado",
-      "titulo": "Fatos Relevantes - 10/2026",
-      "data": "05.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1340391&cvm=true",
       "resumoIa": null
     },
     {
@@ -6914,6 +6923,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_DOVL11_1406827",
+      "ticker": "DOVL11",
+      "tipo": "Aviso aos Cotistas",
+      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1406827&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_DOVL11_1390696",
       "ticker": "DOVL11",
       "tipo": "Informes Periódicos",
@@ -6977,20 +6995,11 @@
       "resumoIa": null
     },
     {
-      "id": "c_DOVL11_1348095",
-      "ticker": "DOVL11",
-      "tipo": "Comunicado",
-      "titulo": "Regulamento - 10/2026",
-      "data": "13.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348095&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_DOVL11_rend_latest",
       "ticker": "DOVL11",
       "tipo": "Aviso aos Cotistas",
-      "titulo": "Rendimento: R$ 6,61 (Pag: 23/11/2026)",
-      "data": "12/11/2026",
+      "titulo": "Rendimento: R$ 6,17 (Pag: 21/12/2026)",
+      "data": "10/12/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/dovl11#comunicados",
       "resumoIa": null
     },
@@ -7139,6 +7148,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_EGYR11_1406823",
+      "ticker": "EGYR11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1406823&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_EGYR11_1387884",
       "ticker": "EGYR11",
       "tipo": "Informes Periódicos",
@@ -7199,15 +7217,6 @@
       "titulo": "Regulamento - 08/2026",
       "data": "25.08.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1299874&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_EGYR11_1296614",
-      "ticker": "EGYR11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Trimestral - 08/2026",
-      "data": "19.08.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1296614&cvm=true",
       "resumoIa": null
     },
     {
@@ -8579,6 +8588,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_HLMB11_1406970",
+      "ticker": "HLMB11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1406970&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_HLMB11_1397267",
       "ticker": "HLMB11",
       "tipo": "Comunicado",
@@ -8639,15 +8657,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
       "data": "07.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1342241&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HLMB11_1325872",
-      "ticker": "HLMB11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Demonstrações Financeiras - 09/2026",
-      "data": "22.09.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1325872&cvm=true",
       "resumoIa": null
     },
     {
@@ -10064,6 +10073,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_SHDP11_1407523",
+      "ticker": "SHDP11",
+      "tipo": "Aviso aos Cotistas",
+      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407523&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_SHDP11_1384483",
       "ticker": "SHDP11",
       "tipo": "Informes Periódicos",
@@ -10124,15 +10142,6 @@
       "titulo": "Fatos Relevantes - 10/2026",
       "data": "20.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1355238&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_SHDP11_1355191",
-      "ticker": "SHDP11",
-      "tipo": "Aviso aos Cotistas",
-      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
-      "data": "20.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1355191&cvm=true",
       "resumoIa": null
     },
     {
@@ -11216,6 +11225,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_HUSC11_1407422",
+      "ticker": "HUSC11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407422&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_HUSC11_1402965",
       "ticker": "HUSC11",
       "tipo": "Assembleia",
@@ -11276,15 +11294,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 11/2026",
       "data": "12.11.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1378363&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HUSC11_1371408",
-      "ticker": "HUSC11",
-      "tipo": "Assembleia",
-      "titulo": "Assembleia, AGO (Carta Consulta) - 11/2026",
-      "data": "06.11.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1371408&cvm=true",
       "resumoIa": null
     },
     {
@@ -11522,6 +11531,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_MCCI11_1407404",
+      "ticker": "MCCI11",
+      "tipo": "Aviso aos Cotistas",
+      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407404&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_MCCI11_1391038",
       "ticker": "MCCI11",
       "tipo": "Relatórios",
@@ -11582,15 +11600,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
       "data": "14.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348618&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_MCCI11_1347595",
-      "ticker": "MCCI11",
-      "tipo": "Aviso aos Cotistas",
-      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
-      "data": "13.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1347595&cvm=true",
       "resumoIa": null
     },
     {
@@ -13115,6 +13124,24 @@
       "resumoIa": null
     },
     {
+      "id": "c_LVBI11_1407779",
+      "ticker": "LVBI11",
+      "tipo": "Comunicado",
+      "titulo": "Fatos Relevantes - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407779&cvm=true",
+      "resumoIa": null
+    },
+    {
+      "id": "c_LVBI11_1407883",
+      "ticker": "LVBI11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407883&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_LVBI11_1406149",
       "ticker": "LVBI11",
       "tipo": "Relatórios",
@@ -13166,24 +13193,6 @@
       "titulo": "Informes Periódicos, Informe Trimestral - 11/2026",
       "data": "13.11.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1383565&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_LVBI11_1380058",
-      "ticker": "LVBI11",
-      "tipo": "Assembleia",
-      "titulo": "Assembleia, AGO (Ata da Assembleia) - 11/2026",
-      "data": "12.11.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1380058&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_LVBI11_1378768",
-      "ticker": "LVBI11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Demonstrações Financeiras - 11/2026",
-      "data": "12.11.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1378768&cvm=true",
       "resumoIa": null
     },
     {
@@ -14627,20 +14636,11 @@
       "resumoIa": null
     },
     {
-      "id": "c_GAME11_1344913",
-      "ticker": "GAME11",
-      "tipo": "Aviso aos Cotistas",
-      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
-      "data": "09.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1344913&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_GAME11_rend_latest",
       "ticker": "GAME11",
       "tipo": "Aviso aos Cotistas",
-      "titulo": "Rendimento: R$ 0,10 (Pag: 24/11/2026)",
-      "data": "11/11/2026",
+      "titulo": "Rendimento: R$ 0,10 (Pag: 21/12/2026)",
+      "data": "09/12/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/game11#comunicados",
       "resumoIa": null
     },
@@ -15626,6 +15626,24 @@
       "resumoIa": null
     },
     {
+      "id": "c_HRDF11_1407798",
+      "ticker": "HRDF11",
+      "tipo": "Assembleia",
+      "titulo": "Assembleia, AGE (Ata da Assembleia) - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407798&cvm=true",
+      "resumoIa": null
+    },
+    {
+      "id": "c_HRDF11_1407800",
+      "ticker": "HRDF11",
+      "tipo": "Assembleia",
+      "titulo": "Assembleia, AGE (Sumário das Decisões) - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407800&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_HRDF11_1397458",
       "ticker": "HRDF11",
       "tipo": "Comunicado",
@@ -15677,24 +15695,6 @@
       "titulo": "Aviso aos Cotistas - 10/2026",
       "data": "30.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365727&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HRDF11_1356850",
-      "ticker": "HRDF11",
-      "tipo": "Relatórios",
-      "titulo": "Relatórios, Relatório Gerencial - 10/2026",
-      "data": "22.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1356850&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HRDF11_1352202",
-      "ticker": "HRDF11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352202&cvm=true",
       "resumoIa": null
     },
     {
@@ -16913,6 +16913,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_INDE11_1407398",
+      "ticker": "INDE11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407398&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_INDE11_1406362",
       "ticker": "INDE11",
       "tipo": "Relatórios",
@@ -16976,12 +16985,12 @@
       "resumoIa": null
     },
     {
-      "id": "c_INDE11_1352579",
-      "ticker": "INDE11",
+      "id": "c_INHF11_1407406",
+      "ticker": "INHF11",
       "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352579&cvm=true",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407406&cvm=true",
       "resumoIa": null
     },
     {
@@ -17036,6 +17045,15 @@
       "titulo": "Rendimento: R$ 0,20 (Pag: 14/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/inhf11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_INLG11_1407203",
+      "ticker": "INLG11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407203&cvm=true",
       "resumoIa": null
     },
     {
@@ -17102,21 +17120,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_INLG11_1352652",
-      "ticker": "INLG11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352652&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_INLG11_rend_latest",
       "ticker": "INLG11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 0,60 (Pag: 14/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/inlg11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_INRD11_1407207",
+      "ticker": "INRD11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407207&cvm=true",
       "resumoIa": null
     },
     {
@@ -17180,15 +17198,6 @@
       "titulo": "Fatos Relevantes - 10/2026",
       "data": "15.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352370&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_INRD11_1352584",
-      "ticker": "INRD11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352584&cvm=true",
       "resumoIa": null
     },
     {
@@ -17273,6 +17282,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_ITIT11_1407224",
+      "ticker": "ITIT11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407224&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_ITIT11_1406361",
       "ticker": "ITIT11",
       "tipo": "Relatórios",
@@ -17336,21 +17354,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_ITIT11_1365631",
-      "ticker": "ITIT11",
-      "tipo": "Aviso aos Cotistas",
-      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
-      "data": "30.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365631&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_ITIT11_rend_latest",
       "ticker": "ITIT11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 0,60 (Pag: 14/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/itit11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_IBBP11_1407749",
+      "ticker": "IBBP11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407749&cvm=true",
       "resumoIa": null
     },
     {
@@ -17414,15 +17432,6 @@
       "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 11/2026",
       "data": "09.11.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1372407&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_IBBP11_1362941",
-      "ticker": "IBBP11",
-      "tipo": "Comunicado",
-      "titulo": "Fatos Relevantes - 10/2026",
-      "data": "29.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1362941&cvm=true",
       "resumoIa": null
     },
     {
@@ -17597,6 +17606,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_ICDI11_1407705",
+      "ticker": "ICDI11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407705&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_ICDI11_1406284",
       "ticker": "ICDI11",
       "tipo": "Relatórios",
@@ -17660,21 +17678,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_ICDI11_1384437",
-      "ticker": "ICDI11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Trimestral - 11/2026",
-      "data": "13.11.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1384437&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_ICDI11_rend_latest",
       "ticker": "ICDI11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 1,02 (Pag: 10/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/icdi11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_ICRI11_1407708",
+      "ticker": "ICRI11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407708&cvm=true",
       "resumoIa": null
     },
     {
@@ -17741,21 +17759,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_ICRI11_1349896",
-      "ticker": "ICRI11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "14.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1349896&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_ICRI11_rend_latest",
       "ticker": "ICRI11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 1,05 (Pag: 10/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/icri11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_TMPS11_1407709",
+      "ticker": "TMPS11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407709&cvm=true",
       "resumoIa": null
     },
     {
@@ -17831,6 +17849,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_ITRI11_1407710",
+      "ticker": "ITRI11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407710&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_ITRI11_1403397",
       "ticker": "ITRI11",
       "tipo": "Assembleia",
@@ -17891,15 +17918,6 @@
       "titulo": "Assembleia, AGO (Edital de Convocação) - 10/2026",
       "data": "28.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1360587&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_ITRI11_1349897",
-      "ticker": "ITRI11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "14.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1349897&cvm=true",
       "resumoIa": null
     },
     {
@@ -18659,6 +18677,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_JTPR11_1407193",
+      "ticker": "JTPR11",
+      "tipo": "Assembleia",
+      "titulo": "Assembleia, AGO (Ata da Assembleia) - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407193&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_JTPR11_1406282",
       "ticker": "JTPR11",
       "tipo": "Informes Periódicos",
@@ -18719,15 +18746,6 @@
       "titulo": "Aviso aos Cotistas - 10/2026",
       "data": "29.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1361837&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_JTPR11_1348718",
-      "ticker": "JTPR11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "14.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348718&cvm=true",
       "resumoIa": null
     },
     {
@@ -18947,6 +18965,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_KCRE11_1407669",
+      "ticker": "KCRE11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407669&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_KCRE11_1403432",
       "ticker": "KCRE11",
       "tipo": "Assembleia",
@@ -19010,21 +19037,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_KCRE11_1360375",
-      "ticker": "KCRE11",
-      "tipo": "Assembleia",
-      "titulo": "Assembleia, AGO (Edital de Convocação) - 10/2026",
-      "data": "28.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1360375&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_KCRE11_rend_latest",
       "ticker": "KCRE11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 0,08 (Pag: 11/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/kcre11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_KLOG11_1407797",
+      "ticker": "KLOG11",
+      "tipo": "Assembleia",
+      "titulo": "Assembleia, AGE (Ata da Assembleia) - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407797&cvm=true",
       "resumoIa": null
     },
     {
@@ -19091,12 +19118,12 @@
       "resumoIa": null
     },
     {
-      "id": "c_KLOG11_1365705",
-      "ticker": "KLOG11",
-      "tipo": "Comunicado",
-      "titulo": "Aviso aos Cotistas - 10/2026",
-      "data": "30.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365705&cvm=true",
+      "id": "c_KFEN11_1407671",
+      "ticker": "KFEN11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407671&cvm=true",
       "resumoIa": null
     },
     {
@@ -19160,15 +19187,6 @@
       "titulo": "Assembleia, AGO (Edital de Convocação) - 10/2026",
       "data": "27.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1359629&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_KFEN11_1351238",
-      "ticker": "KFEN11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1351238&cvm=true",
       "resumoIa": null
     },
     {
@@ -19262,6 +19280,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_KNHY11_1407675",
+      "ticker": "KNHY11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407675&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_KNHY11_1402938",
       "ticker": "KNHY11",
       "tipo": "Assembleia",
@@ -19322,15 +19349,6 @@
       "titulo": "Assembleia, AGO (Edital de Convocação) - 10/2026",
       "data": "26.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1358855&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_KNHY11_1351246",
-      "ticker": "KNHY11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1351246&cvm=true",
       "resumoIa": null
     },
     {
@@ -19415,6 +19433,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_KNIP11_1407676",
+      "ticker": "KNIP11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407676&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_KNIP11_1402932",
       "ticker": "KNIP11",
       "tipo": "Assembleia",
@@ -19475,15 +19502,6 @@
       "titulo": "Assembleia, AGO (Edital de Convocação) - 10/2026",
       "data": "26.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1358863&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_KNIP11_1351245",
-      "ticker": "KNIP11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1351245&cvm=true",
       "resumoIa": null
     },
     {
@@ -19730,6 +19748,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_KNCR11_1407672",
+      "ticker": "KNCR11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407672&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_KNCR11_1397542",
       "ticker": "KNCR11",
       "tipo": "Aviso aos Cotistas",
@@ -19793,21 +19820,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_KNCR11_1353832",
-      "ticker": "KNCR11",
-      "tipo": "Relatórios",
-      "titulo": "Relatórios, Relatório Gerencial - 10/2026",
-      "data": "16.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1353832&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_KNCR11_rend_latest",
       "ticker": "KNCR11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 1,00 (Pag: 11/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/kncr11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_KNSC11_1407678",
+      "ticker": "KNSC11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407678&cvm=true",
       "resumoIa": null
     },
     {
@@ -19874,21 +19901,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_KNSC11_1351228",
-      "ticker": "KNSC11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1351228&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_KNSC11_rend_latest",
       "ticker": "KNSC11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 0,08 (Pag: 11/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/knsc11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_KNUQ11_1407684",
+      "ticker": "KNUQ11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407684&cvm=true",
       "resumoIa": null
     },
     {
@@ -19952,15 +19979,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
       "data": "15.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1351231&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_KNUQ11_1345808",
-      "ticker": "KNUQ11",
-      "tipo": "Relatórios",
-      "titulo": "Relatórios, Relatório Gerencial - 10/2026",
-      "data": "09.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1345808&cvm=true",
       "resumoIa": null
     },
     {
@@ -20576,6 +20594,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_MAGM11_1407151",
+      "ticker": "MAGM11",
+      "tipo": "Aviso aos Cotistas",
+      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407151&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_MAGM11_1386290",
       "ticker": "MAGM11",
       "tipo": "Informes Periódicos",
@@ -20627,15 +20654,6 @@
       "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
       "data": "14.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348495&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_MAGM11_1348092",
-      "ticker": "MAGM11",
-      "tipo": "Aviso aos Cotistas",
-      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
-      "data": "13.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348092&cvm=true",
       "resumoIa": null
     },
     {
@@ -23042,6 +23060,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_PATC11_1407878",
+      "ticker": "PATC11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407878&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_PATC11_1397278",
       "ticker": "PATC11",
       "tipo": "Aviso aos Cotistas",
@@ -23114,6 +23141,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_HGRE11_1407805",
+      "ticker": "HGRE11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407805&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_HGRE11_1399096",
       "ticker": "HGRE11",
       "tipo": "Comunicado",
@@ -23177,21 +23213,39 @@
       "resumoIa": null
     },
     {
-      "id": "c_HGRE11_1365795",
-      "ticker": "HGRE11",
-      "tipo": "Aviso aos Cotistas",
-      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
-      "data": "30.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365795&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_HGRE11_rend_latest",
       "ticker": "HGRE11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 0,85 (Pag: 14/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/hgre11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_HGLG11_1407780",
+      "ticker": "HGLG11",
+      "tipo": "Comunicado",
+      "titulo": "Fatos Relevantes - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407780&cvm=true",
+      "resumoIa": null
+    },
+    {
+      "id": "c_HGLG11_1407762",
+      "ticker": "HGLG11",
+      "tipo": "Comunicado",
+      "titulo": "Regulamento - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407762&cvm=true",
+      "resumoIa": null
+    },
+    {
+      "id": "c_HGLG11_1407904",
+      "ticker": "HGLG11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407904&cvm=true",
       "resumoIa": null
     },
     {
@@ -23237,33 +23291,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 11/2026",
       "data": "13.11.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1385439&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HGLG11_1382074",
-      "ticker": "HGLG11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Trimestral - 11/2026",
-      "data": "13.11.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1382074&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HGLG11_1373549",
-      "ticker": "HGLG11",
-      "tipo": "Comunicado",
-      "titulo": "Fatos Relevantes - 11/2026",
-      "data": "09.11.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1373549&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HGLG11_1365796",
-      "ticker": "HGLG11",
-      "tipo": "Aviso aos Cotistas",
-      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
-      "data": "30.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365796&cvm=true",
       "resumoIa": null
     },
     {
@@ -23426,6 +23453,15 @@
       "titulo": "Informes Periódicos, Informe Mensal - 08/2026",
       "data": "14.08.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1292540&cvm=true",
+      "resumoIa": null
+    },
+    {
+      "id": "c_RBRL11_1407882",
+      "ticker": "RBRL11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407882&cvm=true",
       "resumoIa": null
     },
     {
@@ -23735,6 +23771,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_HGCR11_1407802",
+      "ticker": "HGCR11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407802&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_HGCR11_1397200",
       "ticker": "HGCR11",
       "tipo": "Aviso aos Cotistas",
@@ -23795,15 +23840,6 @@
       "titulo": "Relatórios, Relatório Gerencial - 10/2026",
       "data": "13.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348101&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HGCR11_1338099",
-      "ticker": "HGCR11",
-      "tipo": "Comunicado",
-      "titulo": "Fatos Relevantes - 10/2026",
-      "data": "01.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1338099&cvm=true",
       "resumoIa": null
     },
     {
@@ -23897,6 +23933,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_HGRU11_1407807",
+      "ticker": "HGRU11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407807&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_HGRU11_1397196",
       "ticker": "HGRU11",
       "tipo": "Aviso aos Cotistas",
@@ -23957,15 +24002,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
       "data": "15.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352480&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_HGRU11_1348100",
-      "ticker": "HGRU11",
-      "tipo": "Relatórios",
-      "titulo": "Relatórios, Relatório Gerencial - 10/2026",
-      "data": "13.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348100&cvm=true",
       "resumoIa": null
     },
     {
@@ -24212,6 +24248,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_PMRL11_1407586",
+      "ticker": "PMRL11",
+      "tipo": "Comunicado",
+      "titulo": "Aviso aos Cotistas - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407586&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_PMRL11_1395522",
       "ticker": "PMRL11",
       "tipo": "Comunicado",
@@ -24272,15 +24317,6 @@
       "titulo": "Informes Periódicos, Demonstrações Financeiras - 09/2026",
       "data": "28.09.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1329743&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_PMRL11_1330985",
-      "ticker": "PMRL11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Anual - 09/2026",
-      "data": "28.09.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1330985&cvm=true",
       "resumoIa": null
     },
     {
@@ -26642,6 +26678,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_RBFM11_1407884",
+      "ticker": "RBFM11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407884&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_RBFM11_1397504",
       "ticker": "RBFM11",
       "tipo": "Aviso aos Cotistas",
@@ -26702,15 +26747,6 @@
       "titulo": "Relatórios, Relatório Gerencial - 10/2026",
       "data": "20.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1354703&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_RBFM11_1352217",
-      "ticker": "RBFM11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352217&cvm=true",
       "resumoIa": null
     },
     {
@@ -26966,6 +27002,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_RBVA11_1406802",
+      "ticker": "RBVA11",
+      "tipo": "Comunicado",
+      "titulo": "Fatos Relevantes - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1406802&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_RBVA11_1397446",
       "ticker": "RBVA11",
       "tipo": "Aviso aos Cotistas",
@@ -27026,15 +27071,6 @@
       "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
       "data": "30.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1365490&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_RBVA11_1362879",
-      "ticker": "RBVA11",
-      "tipo": "Comunicado",
-      "titulo": "Outras Informações - 10/2026",
-      "data": "29.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1362879&cvm=true",
       "resumoIa": null
     },
     {
@@ -28127,6 +28163,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_SPTW11_1407804",
+      "ticker": "SPTW11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407804&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_SPTW11_1397723",
       "ticker": "SPTW11",
       "tipo": "Comunicado",
@@ -28187,15 +28232,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
       "data": "15.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352481&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_SPTW11_1348104",
-      "ticker": "SPTW11",
-      "tipo": "Relatórios",
-      "titulo": "Relatórios, Relatório Gerencial - 10/2026",
-      "data": "13.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348104&cvm=true",
       "resumoIa": null
     },
     {
@@ -28865,6 +28901,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_STRX11_1407383",
+      "ticker": "STRX11",
+      "tipo": "Informes Periódicos",
+      "titulo": "Informes Periódicos, Informe Mensal - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407383&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_STRX11_1397365",
       "ticker": "STRX11",
       "tipo": "Aviso aos Cotistas",
@@ -28925,15 +28970,6 @@
       "titulo": "Assembleia, AGE (Carta Consulta) - 11/2026",
       "data": "10.11.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1373762&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_STRX11_1373765",
-      "ticker": "STRX11",
-      "tipo": "Assembleia",
-      "titulo": "Assembleia, AGE (Outros Documentos) - 11/2026",
-      "data": "10.11.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1373765&cvm=true",
       "resumoIa": null
     },
     {
@@ -29549,6 +29585,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_TELM11_1407407",
+      "ticker": "TELM11",
+      "tipo": "Aviso aos Cotistas",
+      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407407&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_TELM11_1392020",
       "ticker": "TELM11",
       "tipo": "Relatórios",
@@ -29609,15 +29654,6 @@
       "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 10/2026",
       "data": "13.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1347622&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_TELM11_1343127",
-      "ticker": "TELM11",
-      "tipo": "Relatórios",
-      "titulo": "Relatórios, Relatório Gerencial - 10/2026",
-      "data": "08.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1343127&cvm=true",
       "resumoIa": null
     },
     {
@@ -30566,6 +30602,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_MGHT11_1407522",
+      "ticker": "MGHT11",
+      "tipo": "Comunicado",
+      "titulo": "Aviso aos Cotistas - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407522&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_MGHT11_1380050",
       "ticker": "MGHT11",
       "tipo": "Assembleia",
@@ -30626,15 +30671,6 @@
       "titulo": "Assembleia, AGO (Carta Consulta) - 10/2026",
       "data": "08.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1343295&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_MGHT11_1334040",
-      "ticker": "MGHT11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 09/2026",
-      "data": "30.09.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1334040&cvm=true",
       "resumoIa": null
     },
     {
@@ -31241,6 +31277,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_VGIR11_1407524",
+      "ticker": "VGIR11",
+      "tipo": "Aviso aos Cotistas",
+      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407524&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_VGIR11_1390220",
       "ticker": "VGIR11",
       "tipo": "Relatórios",
@@ -31304,21 +31349,21 @@
       "resumoIa": null
     },
     {
-      "id": "c_VGIR11_1348628",
-      "ticker": "VGIR11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
-      "data": "14.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1348628&cvm=true",
-      "resumoIa": null
-    },
-    {
       "id": "c_VGIR11_rend_latest",
       "ticker": "VGIR11",
       "tipo": "Aviso aos Cotistas",
       "titulo": "Rendimento: R$ 0,12 (Pag: 19/11/2026)",
       "data": "12/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/vgir11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_VGIP11_1407525",
+      "ticker": "VGIP11",
+      "tipo": "Aviso aos Cotistas",
+      "titulo": "Aviso aos Cotistas, Rendimentos e Amortizações - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407525&cvm=true",
       "resumoIa": null
     },
     {
@@ -31382,15 +31427,6 @@
       "titulo": "Relatórios, Relatório Gerencial - 10/2026",
       "data": "19.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1354381&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_VGIP11_1352705",
-      "ticker": "VGIP11",
-      "tipo": "Relatórios",
-      "titulo": "Relatórios, Outros Relatórios - 10/2026",
-      "data": "15.10.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1352705&cvm=true",
       "resumoIa": null
     },
     {
@@ -31634,6 +31670,15 @@
       "titulo": "Rendimento: R$ 0,08 (Pag: 07/12/2026)",
       "data": "30/11/2026",
       "urlOriginal": "https://www.fundsexplorer.com.br/funds/vgri11#comunicados",
+      "resumoIa": null
+    },
+    {
+      "id": "c_BLMO11_1407875",
+      "ticker": "BLMO11",
+      "tipo": "Relatórios",
+      "titulo": "Relatórios, Relatório Gerencial - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407875&cvm=true",
       "resumoIa": null
     },
     {
@@ -32834,6 +32879,15 @@
       "resumoIa": null
     },
     {
+      "id": "c_XPCM11_1407742",
+      "ticker": "XPCM11",
+      "tipo": "Comunicado",
+      "titulo": "Fatos Relevantes - 12/2026",
+      "data": "10.12.2026",
+      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1407742&cvm=true",
+      "resumoIa": null
+    },
+    {
       "id": "c_XPCM11_1405657",
       "ticker": "XPCM11",
       "tipo": "Informes Periódicos",
@@ -32894,15 +32948,6 @@
       "titulo": "Informes Periódicos, Informe Mensal - 10/2026",
       "data": "08.10.2026",
       "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1343523&cvm=true",
-      "resumoIa": null
-    },
-    {
-      "id": "c_XPCM11_1315289",
-      "ticker": "XPCM11",
-      "tipo": "Informes Periódicos",
-      "titulo": "Informes Periódicos, Informe Mensal - 09/2026",
-      "data": "11.09.2026",
-      "urlOriginal": "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=1315289&cvm=true",
       "resumoIa": null
     },
     {
