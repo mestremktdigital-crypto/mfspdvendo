@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-11T14:53:27.213651Z",
-  "fonte": "f4+b2+i7",
+  "gerado_em": "2026-12-12T00:21:04.298326Z",
+  "fonte": "f4+i7",
   "total_fiis": 1142,
   "fiis_com_dados_completos": 1073,
   "fiis": {
@@ -60,7 +60,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AFHI11": {
       "nome": "AF INVEST CRI",
@@ -158,7 +158,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AFHF11": {
       "nome": "AF INVEST REAL ESTATE MULTIESTRATÉGIA FII",
@@ -256,7 +256,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ATWN11": {
       "nome": "A-TOWN",
@@ -370,7 +370,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ALZC11": {
       "nome": "FII ALIANZAC",
@@ -468,7 +468,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MTOF11": {
       "nome": "MULTIOFFICES 1",
@@ -582,7 +582,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AURB11": {
       "nome": "ALIANZA URBAN HUB RENDA",
@@ -680,7 +680,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "APXM11": {
       "nome": "Vinci Malls II Fundo de Investimento Imobiliário Responsabilidade Limitada",
@@ -1069,7 +1069,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AQPA11": {
       "nome": "Arquipeo Fundo De Investimento Imobiliario Responsabilidade Limitada",
@@ -1175,7 +1175,7 @@
         "data_com": "2026-12-08",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ARXD11": {
       "nome": "ARX Dover Recebiveis Fundo de Investimento Imobiliario",
@@ -2255,7 +2255,7 @@
         "data_com": "2026-07-16",
         "data_pagamento": "2026-08-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BFCC11": {
       "nome": "BFC Fundo de Investimento Imobiliario",
@@ -2483,7 +2483,7 @@
         "data_com": "2025-08-13",
         "data_pagamento": "2025-08-20"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BLMG11": {
       "nome": "BLUEMACAW LOGÍSTICA",
@@ -2581,7 +2581,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BMLC11": {
       "nome": "BM BRASCAN LAJES CORPORATIVAS",
@@ -2679,7 +2679,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRSE11": {
       "nome": "BR7 SENADO FUNDO DE INVESTIMENTO IMOBILIÁRIO",
@@ -2891,7 +2891,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CARE11": {
       "nome": "BRAZILIAN GRAVEYARD DEATH CARE FDO INV IMOB - FII",
@@ -2906,7 +2906,7 @@
       "patrimonio_liquido": 50912700.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.041925,
@@ -3682,7 +3682,7 @@
         "data_com": "2026-08-07",
         "data_pagamento": "2026-08-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BIPD11": {
       "nome": "BRIO REAL ESTATE IV FII",
@@ -3697,7 +3697,7 @@
       "patrimonio_liquido": 109261000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 2.85,
@@ -3792,7 +3792,7 @@
       "patrimonio_liquido": 650205000.0,
       "vacancia_fisica": 68.99,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.57,
@@ -3973,7 +3973,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "LLAO11": {
       "nome": "Bs2 Allinvestments Fundo De Investimento Imobiliario",
@@ -4064,7 +4064,7 @@
         "data_com": "2026-11-11",
         "data_pagamento": "2026-11-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BTHI11": {
       "nome": "XP Hoteis - Fundo de Investimento Imobiliario - FII Shs",
@@ -4260,7 +4260,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BTCI11": {
       "nome": "FII BTG Pactual Fundo de CRI",
@@ -4358,7 +4358,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BTLG11": {
       "nome": "BTG PACTUAL LOGÍSTICA",
@@ -4456,7 +4456,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BTHF11": {
       "nome": "BTG PACTUAL REAL ESTATE HEDGE FUND",
@@ -4554,7 +4554,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BTRU11": {
       "nome": "BTG Pactual Renda Urbana Fundo de Investimento Imobiliario Responsabilidade Limitada",
@@ -4695,7 +4695,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BTYU11": {
       "nome": "FII BTG PACTUAL YOU INC. DESENV. IMOB.",
@@ -4793,7 +4793,7 @@
         "data_com": "2026-10-14",
         "data_pagamento": "2026-10-21"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BTWR11": {
       "nome": "Btowers Fundo Investimento Imobiliario",
@@ -5381,7 +5381,7 @@
         "data_com": "2026-12-08",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CCVA11": {
       "nome": "CANUMA CAPITAL RENDA VAREJO",
@@ -5396,7 +5396,7 @@
       "patrimonio_liquido": 62816300.0,
       "vacancia_fisica": 2.28,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 16.70029,
@@ -5548,7 +5548,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CPLG11": {
       "nome": "CAPITÂNIA LOGÍSTICA FII",
@@ -5646,7 +5646,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CPOF11": {
       "nome": "CAPITÂNIA OFFICE FII - FDO DE INV IMOB",
@@ -5744,7 +5744,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CPTS11": {
       "nome": "CAPITANIA SECURITIES II",
@@ -5842,7 +5842,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CPSH11": {
       "nome": "SHOPPINGS AAA FDO DE INV IMOB",
@@ -5940,7 +5940,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CACR11": {
       "nome": "Cartesia Recebiveis Imobiliarios Fundo de Investimento Imobiliario",
@@ -6234,7 +6234,7 @@
         "data_com": "2026-12-08",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CVFL11": {
       "nome": "CVFL11",
@@ -6576,7 +6576,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CFHF11": {
       "nome": "CFHF11",
@@ -7001,7 +7001,7 @@
         "data_com": "2026-12-08",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CSMC11": {
       "nome": "CSMC11",
@@ -7213,7 +7213,7 @@
         "data_com": "2026-12-09",
         "data_pagamento": "2026-12-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CVPR11": {
       "nome": "CVPAR",
@@ -7457,7 +7457,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "DAMA11": {
       "nome": "DAMA FUNDO DE INVESTIMENTO IMOBILIÁRIO RESP LIMITA",
@@ -7555,7 +7555,7 @@
         "data_com": "2026-07-07",
         "data_pagamento": "2026-07-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "DAYM11": {
       "nome": "Daycoval Real Estate",
@@ -7653,7 +7653,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ASRF11": {
       "nome": "ASA RETROFITS I FUNDO DE INVESTIMENTO IMOBILIÁRIO",
@@ -7668,7 +7668,7 @@
       "patrimonio_liquido": 49160000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "DLMT11": {
@@ -7865,7 +7865,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "DEVA11": {
       "nome": "DEVANT RECEBÍVEIS IMOBILIÁRIOS",
@@ -7963,7 +7963,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "DAMT11": {
       "nome": "Diamante Fundo Investimento Imobiliario",
@@ -8174,7 +8174,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "EGYR11": {
       "nome": "ENERGY RESORT",
@@ -8386,7 +8386,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ERPA11": {
       "nome": "EUROPA 105",
@@ -8484,7 +8484,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "KEVE11": {
       "nome": "Even II Kinea Fundo De Investimento Imobiliario",
@@ -8778,7 +8778,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "FTRR11": {
       "nome": "FTRR11",
@@ -9348,7 +9348,7 @@
         "data_com": "2026-10-07",
         "data_pagamento": "2026-10-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "FIIB11": {
       "nome": "Fundo de Investimento Industrial do Brasil Cotas",
@@ -9870,7 +9870,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ANCR11": {
       "nome": "Fundo de Investimento Imobiliario Ancar I C Cotas",
@@ -9984,7 +9984,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "FCFL11": {
       "nome": "CAMPUS FARIA LIMA",
@@ -10082,7 +10082,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CEOC11": {
       "nome": "CYRELA COMMERCIAL PROPERTIES",
@@ -10180,7 +10180,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "FAMB11": {
       "nome": "Fundo de Investimento Imobiliario Edificio Almirante Barroso Cotas",
@@ -10474,7 +10474,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "HCRI11": {
       "nome": "HOSPITAL DA CRIANÇA",
@@ -10572,7 +10572,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2026-11-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "NSLU11": {
       "nome": "Fundo de Investimento Imobiliario FII Hospital da Nossa Senhora de Lourdes Responsabilidade Limitada Fund",
@@ -10768,7 +10768,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PQDP11": {
       "nome": "Fundo de Investimento Imobiliario FII Parque Dom Pedro Shopping Center Responsabilidade Limitada",
@@ -11077,7 +11077,7 @@
       "patrimonio_liquido": 225643000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "RECR11": {
@@ -11176,7 +11176,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RECT11": {
       "nome": "FII REC RENDA IMOBILIÁRIA",
@@ -11274,7 +11274,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SHDP11": {
       "nome": "Fundo Invest Imobiliario Shopping Parque D Pedro",
@@ -11388,7 +11388,7 @@
         "data_com": "2024-06-13",
         "data_pagamento": "2024-06-20"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "APXR11": {
       "nome": "FII APXR",
@@ -11648,7 +11648,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CXCE11": {
       "nome": "Fundo de Investimento Imobiliario Caixa Cedae Cotas",
@@ -12280,7 +12280,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "HUCG11": {
       "nome": "Fundo de Investimento Imobiliario Hospital Unimed Campina Grande",
@@ -12884,7 +12884,7 @@
         "data_com": "2026-12-10",
         "data_pagamento": "2026-12-17"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "WTSP11": {
       "nome": "OURINVEST RE I",
@@ -12962,7 +12962,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PABY11": {
       "nome": "PANAMBY",
@@ -13076,7 +13076,7 @@
         "data_com": "2026-12-09",
         "data_pagamento": "2026-12-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RBRP11": {
       "nome": "RBR PROPERTIES",
@@ -13174,7 +13174,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VTPA11": {
       "nome": "VOTORANTIM PATRIMONIAL V",
@@ -13288,7 +13288,7 @@
         "data_com": "2025-06-13",
         "data_pagamento": "2025-06-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VTPL11": {
       "nome": "PLUS",
@@ -13386,7 +13386,7 @@
         "data_com": "2026-12-09",
         "data_pagamento": "2026-12-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ESTQ11": {
       "nome": "POLO ESTOQUE II",
@@ -13647,7 +13647,7 @@
         "data_com": "2026-12-09",
         "data_pagamento": "2026-12-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RZTR11": {
       "nome": "Fundo de Investimento Imobiliario Riza Terrax",
@@ -14804,7 +14804,7 @@
         "data_com": "2026-11-09",
         "data_pagamento": "2026-11-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GCDL11": {
       "nome": "Galapagos Desenvolvimento Logístico",
@@ -14930,7 +14930,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GLCR11": {
       "nome": "GALAPAGOS HEDGE",
@@ -15028,7 +15028,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GCRI11": {
       "nome": "GALAPAGOS RECEBÍVEIS IMOBILIÁRIOS",
@@ -15126,7 +15126,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GCOI11": {
       "nome": "GALAPAGOS SPECIAL OPORTUNITIES FII",
@@ -15174,7 +15174,7 @@
         "data_com": "2026-11-09",
         "data_pagamento": "2026-11-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GZIT11": {
       "nome": "Gazit Malls Fundo De Investimento Imobiliario",
@@ -15684,7 +15684,7 @@
         "data_com": "2026-12-09",
         "data_pagamento": "2026-12-21"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GARE11": {
       "nome": "Fundo de Investimento Imobiliario Guardian Real Estate",
@@ -16009,7 +16009,7 @@
       "patrimonio_liquido": 62732400.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "HCTR11": {
@@ -16108,7 +16108,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "HCST11": {
       "nome": "HECTARE DESENV. STUDENT HOUSING",
@@ -16579,7 +16579,7 @@
         "data_com": "2026-04-07",
         "data_pagamento": "2026-04-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "FLRP11": {
       "nome": "Hedge Floripa Shopping Fundo de Investimento Imobiliario",
@@ -16861,7 +16861,7 @@
       "_chk_i7": "2026-12-04"
     },
     "HOFC11": {
-      "nome": "Hedge Office Income Fundo de Investimento Imobiliario",
+      "nome": "HEDGE OFFICE INCOME",
       "segmento": "Escritórios",
       "setor_atuacao": "Escritórios",
       "preco": 30.42,
@@ -16873,7 +16873,7 @@
       "patrimonio_liquido": 109485000.0,
       "vacancia_fisica": 51.84,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.21,
@@ -16956,7 +16956,7 @@
         "data_com": "2024-06-28",
         "data_pagamento": "2024-08-14"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "HDOF11": {
       "nome": "HEDGE DESENVOLVIMENTO LOGÍSTICO",
@@ -17674,7 +17674,7 @@
         "data_com": "2026-11-09",
         "data_pagamento": "2026-11-27"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "HTMX11": {
       "nome": "Fundo de Investimento Imobiliario Hotel Maxinvest Cotas",
@@ -18458,7 +18458,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "IMMB11": {
       "nome": "IMMOBINVEST FUNDO DE INVESTIMENTO IMOBILIÁRIO",
@@ -18724,7 +18724,7 @@
         "data_com": "2026-10-16",
         "data_pagamento": "2027-12-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ITIP11": {
       "nome": "INTER TEVA INDICE DE PAPEL",
@@ -18822,7 +18822,7 @@
         "data_com": "2026-10-16",
         "data_pagamento": "2026-10-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ITIT11": {
       "nome": "Inter Teva Indice de Tijolo Fundo de Investimento Imobiliario",
@@ -19018,7 +19018,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "IVBP11": {
       "nome": "INVISTA BUSINESS PARK",
@@ -19056,7 +19056,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "XPIN11": {
       "nome": "INVISTA INDUSTRIAL",
@@ -19154,7 +19154,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "IRIM11": {
       "nome": "IRIDIUM",
@@ -19252,7 +19252,7 @@
         "data_com": "2026-12-09",
         "data_pagamento": "2026-12-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ICDI11": {
       "nome": "Itau Credito Imobiliario CDI Fundo de Investimento Imobiliario Responsabilidade Limitada",
@@ -19760,7 +19760,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VJFD11": {
       "nome": "JFDCAM Fii-JFDM Fundstd Van F",
@@ -20070,7 +20070,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "JCSC11": {
       "nome": "JHSF CAPITAL SCJ",
@@ -20113,7 +20113,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "JPPA11": {
       "nome": "Jpp Capital Recebiveis Imobiliarios Fundo De Investimento Imobiliario",
@@ -20610,7 +20610,7 @@
       "patrimonio_liquido": 369174000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.308364,
@@ -22375,7 +22375,7 @@
       "patrimonio_liquido": 101189000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.1,
@@ -22388,7 +22388,7 @@
         "data_com": "2025-02-28",
         "data_pagamento": "2025-03-18"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "LSII11": {
       "nome": "LSII11",
@@ -22720,7 +22720,7 @@
       "patrimonio_liquido": 125820000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.115,
@@ -22803,7 +22803,7 @@
         "data_com": "2026-12-10",
         "data_pagamento": "2026-12-17"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MANA11": {
       "nome": "MANATÍ CAPITAL HEDGE FUND",
@@ -23113,7 +23113,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MXRF11": {
       "nome": "MAXI RENDA",
@@ -23342,7 +23342,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MGRI11": {
       "nome": "MOGNO PROPERTIES FII",
@@ -23440,7 +23440,7 @@
         "data_com": "2026-11-09",
         "data_pagamento": "2026-11-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MOSO11": {
       "nome": "MOSO11",
@@ -23668,7 +23668,7 @@
         "data_com": "2026-09-14",
         "data_pagamento": "2026-09-21"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "APTO11": {
       "nome": "VINCI RESIDENCIAL",
@@ -24263,7 +24263,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ARRI11": {
       "nome": "ÁTRIO REIT RECEBÍVEIS IMOBILIÁRIOS",
@@ -24409,7 +24409,7 @@
         "data_com": "2026-07-16",
         "data_pagamento": "2026-08-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "FTCE11": {
       "nome": "Fundo de Investimento Imobiliário Trade Center",
@@ -24523,7 +24523,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "OXRL11": {
       "nome": "FII OXRL",
@@ -24664,7 +24664,7 @@
         "data_com": "2026-05-11",
         "data_pagamento": "2026-05-22"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PNLM11": {
       "nome": "Panorama Last Mile SBC FII",
@@ -24695,7 +24695,7 @@
       "patrimonio_liquido": 44217500.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.1482,
@@ -25337,7 +25337,7 @@
         "data_com": "2026-12-08",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RCFF11": {
       "nome": "RBR DESENVOLVIMENTO COMERCIAL FEEDER FOF",
@@ -25435,7 +25435,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PATC11": {
       "nome": "PÁTRIA EDIFÍCIOS CORPORATIVOS",
@@ -26219,7 +26219,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RBRK11": {
       "nome": "RBR PRIME OFFICES",
@@ -26627,7 +26627,7 @@
         "data_com": "2026-12-08",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TOPP11": {
       "nome": "RBR TOP OFFICES FII",
@@ -26725,7 +26725,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PEMA11": {
       "nome": "PERFORMA REAL ESTATE",
@@ -26922,7 +26922,7 @@
         "data_com": "2026-07-07",
         "data_pagamento": "2026-07-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PLTB11": {
       "nome": "PLT Fundo de Investimento Imobiliario A",
@@ -27491,7 +27491,7 @@
         "data_com": "2026-12-08",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PBLV11": {
       "nome": "PROLOGIS BRAZIL LOGISTICS VENTURE",
@@ -27699,7 +27699,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RZZR11": {
       "nome": "Raizz Renda Logística",
@@ -27797,7 +27797,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2026-11-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RZZE11": {
       "nome": "RZZE11",
@@ -29063,7 +29063,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RCRI11": {
       "nome": "REAL INVESTOR RECEBÍVEIS IMOBILIÁRIOS FII",
@@ -29161,7 +29161,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RECD11": {
       "nome": "REC Fundo de CRI Cotas Amortizáveis",
@@ -29342,7 +29342,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RECM11": {
       "nome": "REC Multiestratégia",
@@ -29440,7 +29440,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RBHG11": {
       "nome": "RIO BRAVO CRÉDITO IMOBILIÁRIO HIGH GRADE",
@@ -30334,7 +30334,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RZAT11": {
       "nome": "RIZA ARCTIUM REAL ESTATE",
@@ -30432,7 +30432,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RZLC11": {
       "nome": "Riza Lecci",
@@ -30727,7 +30727,7 @@
       "patrimonio_liquido": 10584000.0,
       "vacancia_fisica": 23.1,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.04,
@@ -30908,7 +30908,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SHPH11": {
       "nome": "SHOPPING PÁTIO HIGIENÓPOLIS",
@@ -31049,7 +31049,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "WPLZ11": {
       "nome": "SHOPPING WEST PLAZA",
@@ -31592,7 +31592,7 @@
       "patrimonio_liquido": 16100200.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "DVLP11": {
@@ -31621,7 +31621,7 @@
         "data_com": "2026-08-11",
         "data_pagamento": "2026-08-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "DVLT11": {
       "nome": "FII DVLT",
@@ -31649,7 +31649,7 @@
         "data_com": "2026-08-11",
         "data_pagamento": "2026-08-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PMFO11": {
       "nome": "SPECIALE REAL ESTATE FUND OF FUNDS FII",
@@ -31747,7 +31747,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SPGM11": {
       "nome": "SPGM",
@@ -31967,7 +31967,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SPXT11": {
       "nome": "FII SPXT",
@@ -32005,7 +32005,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "STRX11": {
       "nome": "STARX",
@@ -32233,7 +32233,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SNFF11": {
       "nome": "SUNOFOFI - FII",
@@ -32248,7 +32248,7 @@
       "patrimonio_liquido": 297527000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 3.02366,
@@ -32346,7 +32346,7 @@
       "patrimonio_liquido": 3137160.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 2.723577,
@@ -32527,7 +32527,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SNCI11": {
       "nome": "SUNO RECEBÍVEIS IMOBILIÁRIOS",
@@ -32625,7 +32625,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SPMO11": {
       "nome": "FII SUPREMO",
@@ -32640,7 +32640,7 @@
       "patrimonio_liquido": 217928000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TELD11": {
@@ -32755,7 +32755,7 @@
         "data_com": "2026-12-10",
         "data_pagamento": "2026-12-17"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TEPP11": {
       "nome": "TELLUS PROPERTIES",
@@ -32966,7 +32966,7 @@
       "patrimonio_liquido": 50907200.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TRPL11": {
@@ -33471,7 +33471,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-26"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TORD11": {
       "nome": "TORDESILHAS EI",
@@ -33569,7 +33569,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TSNC11": {
       "nome": "TRANSINC",
@@ -33667,7 +33667,7 @@
         "data_com": "2024-05-15",
         "data_pagamento": "2024-05-22"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TCPF11": {
       "nome": "TREECORP REAL ESTATE",
@@ -34157,7 +34157,7 @@
         "data_com": "2024-07-10",
         "data_pagamento": "2024-07-17"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "URHF11": {
       "nome": "URCA HEDGE FUND ESTRATÉGIA IMOBILIÁRIA FII",
@@ -34630,7 +34630,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VVCR11": {
       "nome": "V2 Recebíveis Imobiliários",
@@ -34645,7 +34645,7 @@
       "patrimonio_liquido": 145866000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.08,
@@ -34743,7 +34743,7 @@
       "patrimonio_liquido": 245079000.0,
       "vacancia_fisica": 100.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.035,
@@ -34992,7 +34992,7 @@
         "data_com": "2026-12-10",
         "data_pagamento": "2026-12-17"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VGIP11": {
       "nome": "VALORA CRI ÍNDICE DE PREÇO",
@@ -35090,7 +35090,7 @@
         "data_com": "2026-12-10",
         "data_pagamento": "2026-12-17"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VGII11": {
       "nome": "FII VGII",
@@ -35105,7 +35105,7 @@
       "patrimonio_liquido": 33238500.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 5.8,
@@ -35659,7 +35659,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VCTH11": {
       "nome": "VERA CRUZ THREE",
@@ -35773,7 +35773,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VGRD11": {
       "nome": "VGRD11",
@@ -36174,7 +36174,7 @@
         "data_com": "2026-04-08",
         "data_pagamento": "2026-05-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VILG11": {
       "nome": "VINCI LOGÍSTICA",
@@ -36471,7 +36471,7 @@
         "data_com": "2026-10-09",
         "data_pagamento": "2026-10-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VISC11": {
       "nome": "VINCI SHOPPING CENTERS",
@@ -36879,7 +36879,7 @@
       "patrimonio_liquido": 25346900.0,
       "vacancia_fisica": 51.4,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.02,
@@ -36962,7 +36962,7 @@
         "data_com": "2023-12-28",
         "data_pagamento": "2024-01-15"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "XPCI11": {
       "nome": "XP CREDITO IMOBILIÁRIO",
@@ -37256,7 +37256,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "XPSF11": {
       "nome": "XP SELECTION FUNDO DE FUNDOS",
@@ -37369,7 +37369,7 @@
       "patrimonio_liquido": 7389750.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 29.23,
@@ -37550,7 +37550,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2026-12-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GGRC11": {
       "nome": "ZAGROS RENDA IMOBILIÁRIA",
@@ -37910,7 +37910,7 @@
         "data_com": "2020-12-09",
         "data_pagamento": "2020-12-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ABCB4": {
       "nome": "BANCO ABC BRASIL",
@@ -38121,7 +38121,7 @@
       "patrimonio_liquido": 2064.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AERI3": {
@@ -38399,7 +38399,7 @@
       "patrimonio_liquido": 7684.37,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.594855,
@@ -38417,7 +38417,7 @@
         "data_com": "2023-04-28",
         "data_pagamento": "2023-12-28"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "AHEB3": {
       "nome": "SÃO PAULO TURISMO S.A.",
@@ -38432,7 +38432,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AHEB5": {
@@ -38448,7 +38448,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AHEB6": {
@@ -38464,7 +38464,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ALLD3": {
@@ -38739,7 +38739,7 @@
         "data_com": "2025-12-16",
         "data_pagamento": "2026-05-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ALPA4": {
       "nome": "ALPARGATAS (Havaianas)",
@@ -38837,7 +38837,7 @@
         "data_com": "2025-12-16",
         "data_pagamento": "2026-05-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ALPK3": {
       "nome": "ALLPARK EMPREENDIMENTOS PARTICIPACOES SERVICOS S.A",
@@ -38963,7 +38963,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2027-01-05"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ALUP3": {
       "nome": "ALUPAR INVESTIMENTO S/A",
@@ -39061,7 +39061,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2027-01-05"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ALUP4": {
       "nome": "ALUPAR INVESTIMENTO S/A",
@@ -39159,7 +39159,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2027-01-05"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AMAR3": {
       "nome": "LOJAS MARISA",
@@ -39174,7 +39174,7 @@
       "patrimonio_liquido": 184670.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AMBP3": {
@@ -39213,7 +39213,7 @@
         "data_com": "2023-05-15",
         "data_pagamento": "2023-07-05"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AMER3": {
       "nome": "AMERICANAS S.A",
@@ -39276,7 +39276,7 @@
       "patrimonio_liquido": 939318.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ANIM3": {
@@ -39360,7 +39360,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.323683,
@@ -39423,7 +39423,7 @@
         "data_com": "2023-04-28",
         "data_pagamento": "2023-06-26"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "APTI3": {
       "nome": "SIDERURGICA J. L. ALIPERTI S.A.",
@@ -39486,7 +39486,7 @@
         "data_com": "2025-04-14",
         "data_pagamento": "2025-05-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "APTI4": {
       "nome": "SIDERURGICA J. L. ALIPERTI S.A.",
@@ -39657,7 +39657,7 @@
         "data_com": "2026-01-08",
         "data_pagamento": "2028-12-29"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ARND3": {
       "nome": "Arandu Investimentos",
@@ -39672,7 +39672,7 @@
       "patrimonio_liquido": 7562.78,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ASAI3": {
@@ -39688,7 +39688,7 @@
       "patrimonio_liquido": 198054000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.104345,
@@ -39814,7 +39814,7 @@
         "data_com": "2026-05-14",
         "data_pagamento": "2026-05-29"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AURE3": {
       "nome": "AUREN ENERGIA",
@@ -39877,7 +39877,7 @@
       "patrimonio_liquido": 2578.49,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AXIA3": {
@@ -39893,7 +39893,7 @@
       "patrimonio_liquido": 815337000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7+b2",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 1.889536,
@@ -39976,7 +39976,7 @@
         "data_com": "2025-11-14",
         "data_pagamento": "2025-12-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AXIA5": {
       "nome": "Axia Energia",
@@ -40074,7 +40074,7 @@
         "data_com": "2025-11-14",
         "data_pagamento": "2025-12-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AXIA6": {
       "nome": "Axia Energia",
@@ -40172,7 +40172,7 @@
         "data_com": "2025-11-14",
         "data_pagamento": "2025-12-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "AXIA7": {
       "nome": "Axia Energia",
@@ -40187,7 +40187,7 @@
       "patrimonio_liquido": 88364500.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AZEV3": {
@@ -40203,7 +40203,7 @@
       "patrimonio_liquido": 14104100.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AZEV4": {
@@ -40219,7 +40219,7 @@
       "patrimonio_liquido": 2548210.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AZTE3": {
@@ -40235,7 +40235,7 @@
       "patrimonio_liquido": 639193.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "AZUL53": {
@@ -40900,7 +40900,7 @@
         "data_com": "2026-06-09",
         "data_pagamento": "2026-06-17"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BBAS3": {
       "nome": "Banco do Brasil",
@@ -41227,7 +41227,7 @@
         "data_com": "2021-04-13",
         "data_pagamento": "2021-04-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BBSE3": {
       "nome": "BB SEGURIDADE",
@@ -41242,7 +41242,7 @@
       "patrimonio_liquido": 299561000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.983285,
@@ -41340,7 +41340,7 @@
       "patrimonio_liquido": 337.07,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BDLL4": {
@@ -41356,7 +41356,7 @@
       "patrimonio_liquido": 1670.22,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BEEF3": {
@@ -41372,7 +41372,7 @@
       "patrimonio_liquido": 81418900.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.031148,
@@ -41455,7 +41455,7 @@
         "data_com": "2026-04-28",
         "data_pagamento": "2026-05-13"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "BEES3": {
       "nome": "BANCO BANESTES",
@@ -41781,7 +41781,7 @@
         "data_com": "2026-04-14",
         "data_pagamento": "2026-04-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BGIP4": {
       "nome": "BANCO BANESE",
@@ -41879,7 +41879,7 @@
         "data_com": "2026-04-14",
         "data_pagamento": "2026-04-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BHIA3": {
       "nome": "GRUPO CASAS BAHIA S.A",
@@ -42005,7 +42005,7 @@
         "data_com": "2022-03-10",
         "data_pagamento": "2022-03-21"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BIDI3": {
       "nome": "Banco Inter",
@@ -42063,7 +42063,7 @@
         "data_com": "2022-03-10",
         "data_pagamento": "2022-03-21"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BIDI4": {
       "nome": "Banco Inter",
@@ -42146,7 +42146,7 @@
         "data_com": "2022-03-10",
         "data_pagamento": "2022-03-21"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BIOM3": {
       "nome": "BIOMM",
@@ -42161,7 +42161,7 @@
       "patrimonio_liquido": 658184.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BLAU3": {
@@ -42275,7 +42275,7 @@
       "patrimonio_liquido": 3091.81,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BLUT4": {
@@ -42291,7 +42291,7 @@
       "patrimonio_liquido": 10453.2,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BMEB3": {
@@ -42390,7 +42390,7 @@
         "data_com": "2026-08-07",
         "data_pagamento": "2026-08-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BMEB4": {
       "nome": "BANCO MERCANTIL DO BRASIL",
@@ -42488,7 +42488,7 @@
         "data_com": "2026-08-07",
         "data_pagamento": "2026-08-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BMGB4": {
       "nome": "BANCO BMG S.A",
@@ -42601,7 +42601,7 @@
       "patrimonio_liquido": 47.56,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.511689,
@@ -42699,7 +42699,7 @@
       "patrimonio_liquido": 2164.61,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 1.4,
@@ -42953,7 +42953,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-11-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BNBR3": {
       "nome": "BANCO NORDESTE DO BRASIL",
@@ -43114,7 +43114,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BOBR4": {
@@ -43130,7 +43130,7 @@
       "patrimonio_liquido": 15168.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BPAC11": {
@@ -43229,7 +43229,7 @@
         "data_com": "2026-08-10",
         "data_pagamento": "2026-08-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BPAC3": {
       "nome": "BANCO BTG PACTUAL",
@@ -43327,7 +43327,7 @@
         "data_com": "2026-08-10",
         "data_pagamento": "2026-08-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BPAC5": {
       "nome": "BANCO BTG PACTUAL",
@@ -43425,7 +43425,7 @@
         "data_com": "2026-08-10",
         "data_pagamento": "2026-08-14"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BPAN4": {
       "nome": "BANCO PAN",
@@ -43621,7 +43621,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-12-03"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BPAT33": {
       "nome": "BANCO PATAGONIA S.A.",
@@ -43664,7 +43664,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BRAP3": {
@@ -43763,7 +43763,7 @@
         "data_com": "2026-11-11",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRAP4": {
       "nome": "BRADESPAR",
@@ -43861,7 +43861,7 @@
         "data_com": "2026-11-11",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRAV3": {
       "nome": "BRAVA ENERGIA",
@@ -43992,7 +43992,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2026-11-26"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRBI3": {
       "nome": "BR PARTNERS",
@@ -44090,7 +44090,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2026-11-26"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRBI4": {
       "nome": "BR PARTNERS",
@@ -44188,7 +44188,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2026-11-26"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRFS3": {
       "nome": "BRF S.A",
@@ -44203,7 +44203,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 2.086095,
@@ -44379,7 +44379,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BRGE3": {
@@ -44478,7 +44478,7 @@
         "data_com": "2021-08-16",
         "data_pagamento": "2021-10-04"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRGE5": {
       "nome": "CONSÓRCIO ALFA DE ADMINISTRAÇÃO",
@@ -44674,7 +44674,7 @@
         "data_com": "2022-08-15",
         "data_pagamento": "2022-10-03"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRGE7": {
       "nome": "CONSÓRCIO ALFA DE ADMINISTRAÇÃO",
@@ -44772,7 +44772,7 @@
         "data_com": "2022-08-15",
         "data_pagamento": "2022-10-03"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRGE8": {
       "nome": "CONSÓRCIO ALFA DE ADMINISTRAÇÃO",
@@ -44845,7 +44845,7 @@
         "data_com": "2022-08-15",
         "data_pagamento": "2022-10-03"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRIV3": {
       "nome": "BANCO ALFA DE INVESTIMENTO",
@@ -45295,7 +45295,7 @@
         "data_com": "2021-12-08",
         "data_pagamento": "2021-12-20"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRML3": {
       "nome": "BR MALLS",
@@ -45672,7 +45672,7 @@
         "data_com": "2026-12-11",
         "data_pagamento": "2026-12-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRSR5": {
       "nome": "BANCO BANRISUL",
@@ -45770,7 +45770,7 @@
         "data_com": "2026-12-11",
         "data_pagamento": "2026-12-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRSR6": {
       "nome": "BANCO BANRISUL",
@@ -45868,7 +45868,7 @@
         "data_com": "2026-12-11",
         "data_pagamento": "2026-12-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "BRST3": {
       "nome": "Brisanet",
@@ -45936,7 +45936,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "BSLI3": {
@@ -46222,7 +46222,7 @@
         "data_com": "2026-04-17",
         "data_pagamento": "2026-05-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CALI4": {
       "nome": "CONSTRUTORA ADOLPHO LINDENBERG",
@@ -46441,7 +46441,7 @@
         "data_com": "2026-08-12",
         "data_pagamento": "2026-08-31"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CAML3": {
       "nome": "CAMIL",
@@ -46675,7 +46675,7 @@
         "data_com": "2026-12-11",
         "data_pagamento": "2027-12-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CASN4": {
       "nome": "CASAN",
@@ -46773,7 +46773,7 @@
         "data_com": "2026-12-11",
         "data_pagamento": "2027-12-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CATA3": {
       "nome": "CIA INDUSTRIAL CATAGUASES",
@@ -46967,7 +46967,7 @@
       "patrimonio_liquido": 1251.2,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.418807,
@@ -47050,7 +47050,7 @@
         "data_com": "2025-04-28",
         "data_pagamento": "2025-12-16"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "CCXC3": {
       "nome": "CCX CARVÃO DA COLÔMBIA S.A.",
@@ -47065,7 +47065,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CEAB3": {
@@ -47418,7 +47418,7 @@
       "patrimonio_liquido": 17.07,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CEDO4": {
@@ -47434,7 +47434,7 @@
       "patrimonio_liquido": 5291.05,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CEEB3": {
@@ -47744,7 +47744,7 @@
       "patrimonio_liquido": 141.46,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CEED4": {
@@ -47760,7 +47760,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CEGR3": {
@@ -48545,7 +48545,7 @@
         "data_com": "2026-12-15",
         "data_pagamento": "2026-12-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CGAS5": {
       "nome": "Comgás",
@@ -48643,7 +48643,7 @@
         "data_com": "2026-12-15",
         "data_pagamento": "2026-12-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CGRA3": {
       "nome": "GRAZZIOTIN",
@@ -48741,7 +48741,7 @@
         "data_com": "2025-12-16",
         "data_pagamento": "2026-05-08"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CGRA4": {
       "nome": "GRAZZIOTIN",
@@ -48839,7 +48839,7 @@
         "data_com": "2025-12-16",
         "data_pagamento": "2026-05-08"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CIEL3": {
       "nome": "CIELO",
@@ -48937,7 +48937,7 @@
         "data_com": "2024-03-15",
         "data_pagamento": "2024-04-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CLSA3": {
       "nome": "Clear Sale",
@@ -48952,7 +48952,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CLSC3": {
@@ -49443,7 +49443,7 @@
         "data_com": "2026-04-16",
         "data_pagamento": "2026-12-31"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CMSA3": {
       "nome": "CIMS S.A.",
@@ -49800,7 +49800,7 @@
       "patrimonio_liquido": 122984000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.014298,
@@ -49898,7 +49898,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 74.866878,
@@ -49926,7 +49926,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 74.866878,
@@ -50396,7 +50396,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CREM3": {
@@ -51377,7 +51377,7 @@
       "patrimonio_liquido": 3284270.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.211224,
@@ -51420,7 +51420,7 @@
         "data_com": "2026-04-28",
         "data_pagamento": "2026-06-30"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "CSMG3": {
       "nome": "COPASA",
@@ -52087,7 +52087,7 @@
       "patrimonio_liquido": 332.59,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CTKA4": {
@@ -52103,7 +52103,7 @@
       "patrimonio_liquido": 21203.9,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CTNM3": {
@@ -52119,7 +52119,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CTNM4": {
@@ -52135,7 +52135,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CTSA3": {
@@ -52347,7 +52347,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "CURY3": {
@@ -52446,7 +52446,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CVCB3": {
       "nome": "CVC BRASIL",
@@ -52725,7 +52725,7 @@
         "data_com": "2025-12-09",
         "data_pagamento": "2025-12-17"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "CYRE4": {
       "nome": "CYRELA",
@@ -52740,7 +52740,7 @@
       "patrimonio_liquido": 14184100.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "DASA3": {
@@ -52854,7 +52854,7 @@
       "patrimonio_liquido": 11376800.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.039457,
@@ -52970,7 +52970,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2027-01-22"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "DEXP4": {
       "nome": "DEXXOS PARTICIPAÇÕES S.A.",
@@ -53048,7 +53048,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2027-01-22"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "DIRR3": {
       "nome": "DIRECIONAL ENGENHARIA",
@@ -53146,7 +53146,7 @@
         "data_com": "2025-12-16",
         "data_pagamento": "2025-12-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "DMMO3": {
       "nome": "DOMMO ENERGIA",
@@ -53161,7 +53161,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "DMVF3": {
@@ -53177,7 +53177,7 @@
       "patrimonio_liquido": 245367.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "DOHL3": {
@@ -53193,7 +53193,7 @@
       "patrimonio_liquido": 30.8,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.033,
@@ -53291,7 +53291,7 @@
       "patrimonio_liquido": 6373.27,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.0363,
@@ -53389,7 +53389,7 @@
       "patrimonio_liquido": 244123.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "DTCY3": {
@@ -53405,7 +53405,7 @@
       "patrimonio_liquido": 179.32,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "DTCY4": {
@@ -53520,7 +53520,7 @@
         "data_com": "2025-03-17",
         "data_pagamento": "2025-12-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "EALT3": {
       "nome": "ELECTRO ACO ALTONA",
@@ -53814,7 +53814,7 @@
         "data_com": "2026-05-12",
         "data_pagamento": "2026-06-12"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ECPR3": {
       "nome": "ENCORPAR",
@@ -53892,7 +53892,7 @@
         "data_com": "2019-05-15",
         "data_pagamento": "2019-06-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ECPR4": {
       "nome": "ENCORPAR",
@@ -53970,7 +53970,7 @@
         "data_com": "2019-05-15",
         "data_pagamento": "2019-06-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "EEEL3": {
       "nome": "CEEE-GT",
@@ -54405,7 +54405,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ELEK4": {
@@ -54421,7 +54421,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ELMD3": {
@@ -54465,7 +54465,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "EMAE3": {
@@ -54775,7 +54775,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.15,
@@ -54838,7 +54838,7 @@
         "data_com": "2023-04-28",
         "data_pagamento": "2023-05-15"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "ENBR3": {
       "nome": "EDP - ENERGIAS DO BRASIL S.A.",
@@ -54936,7 +54936,7 @@
         "data_com": "2023-04-11",
         "data_pagamento": "2023-05-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ENEV3": {
       "nome": "ENEVA",
@@ -54951,7 +54951,7 @@
       "patrimonio_liquido": 365260000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ENGI11": {
@@ -55050,7 +55050,7 @@
         "data_com": "2026-08-11",
         "data_pagamento": "2026-08-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ENGI3": {
       "nome": "ENERGISA",
@@ -55148,7 +55148,7 @@
         "data_com": "2026-08-11",
         "data_pagamento": "2026-08-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ENGI4": {
       "nome": "ENERGISA",
@@ -55246,7 +55246,7 @@
         "data_com": "2026-08-11",
         "data_pagamento": "2026-08-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ENJU3": {
       "nome": "ENJOEI",
@@ -55261,7 +55261,7 @@
       "patrimonio_liquido": 1024090.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ENMA3B": {
@@ -55345,7 +55345,7 @@
         "data_com": "2026-04-28",
         "data_pagamento": "2026-06-22"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "ENMA6B": {
       "nome": "Equatorial Maranhao Distribuidora de Energia SA",
@@ -55428,7 +55428,7 @@
         "data_com": "2026-04-28",
         "data_pagamento": "2026-06-22"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "ENMT3": {
       "nome": "ENERGISA MATO GROSSO",
@@ -55526,7 +55526,7 @@
         "data_com": "2026-03-17",
         "data_pagamento": "2026-04-10"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ENMT4": {
       "nome": "ENERGISA MATO GROSSO",
@@ -55624,7 +55624,7 @@
         "data_com": "2026-03-17",
         "data_pagamento": "2026-04-10"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "EPAR3": {
       "nome": "EMBPAR",
@@ -56235,7 +56235,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ESTR4": {
@@ -56251,7 +56251,7 @@
       "patrimonio_liquido": 480.56,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ETER3": {
@@ -56742,7 +56742,7 @@
         "data_com": "2026-11-12",
         "data_pagamento": "2026-11-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "FBMC3": {
       "nome": "FIBAM COMPANHIA INDUSTRIAL",
@@ -56757,7 +56757,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "FBMC4": {
@@ -56773,7 +56773,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "FESA3": {
@@ -56985,7 +56985,7 @@
       "patrimonio_liquido": 19873.6,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "FICT3": {
@@ -57537,7 +57537,7 @@
         "data_com": "2026-07-16",
         "data_pagamento": "2026-08-24"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "FRIO3": {
       "nome": "METALFRIO SOLUTIONS",
@@ -57552,7 +57552,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "FRTA3": {
@@ -57568,7 +57568,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "FTRT3B": {
@@ -57616,7 +57616,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "GEPA3": {
@@ -57846,7 +57846,7 @@
         "data_com": "2022-06-14",
         "data_pagamento": "2022-06-27"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GETT3": {
       "nome": "GETNET ADQUIRENCIA E SERVIÇOS S.A.",
@@ -57879,7 +57879,7 @@
         "data_com": "2022-06-14",
         "data_pagamento": "2022-06-27"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GETT4": {
       "nome": "GETNET ADQUIRENCIA E SERVIÇOS S.A.",
@@ -57912,7 +57912,7 @@
         "data_com": "2022-06-14",
         "data_pagamento": "2022-06-27"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GFSA3": {
       "nome": "GAFISA",
@@ -57927,7 +57927,7 @@
       "patrimonio_liquido": 1204340.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "GGBR3": {
@@ -58026,7 +58026,7 @@
         "data_com": "2026-11-10",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GGBR4": {
       "nome": "Gerdau",
@@ -58124,7 +58124,7 @@
         "data_com": "2026-11-10",
         "data_pagamento": "2026-12-15"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GGPS3": {
       "nome": "Grupo GPS",
@@ -58172,7 +58172,7 @@
         "data_com": "2025-12-16",
         "data_pagamento": "2026-02-06"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GMAT3": {
       "nome": "GRUPO MATEUS",
@@ -58278,7 +58278,7 @@
         "data_com": "2022-02-11",
         "data_pagamento": "2022-03-29"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GOAU3": {
       "nome": "METALURGICA GERDAU",
@@ -58376,7 +58376,7 @@
         "data_com": "2026-11-10",
         "data_pagamento": "2026-12-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GOAU4": {
       "nome": "METALURGICA GERDAU",
@@ -58474,7 +58474,7 @@
         "data_com": "2026-11-10",
         "data_pagamento": "2026-12-16"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GOLL54": {
       "nome": "GOL LINHAS AEREAS INTELIGENTES S.A.",
@@ -58528,7 +58528,7 @@
         "data_com": "2026-03-13",
         "data_pagamento": "2026-03-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GPIV33": {
       "nome": "GPIV33",
@@ -58670,7 +58670,7 @@
         "data_com": "2026-11-11",
         "data_pagamento": "2026-12-09"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "GSHP3": {
       "nome": "GENERAL SHOPPING",
@@ -58713,7 +58713,7 @@
       "patrimonio_liquido": 9602.24,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "HAGA4": {
@@ -58729,7 +58729,7 @@
       "patrimonio_liquido": 28816.9,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "HAPV3": {
@@ -58745,7 +58745,7 @@
       "patrimonio_liquido": 89387600.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.08058,
@@ -58949,7 +58949,7 @@
       "patrimonio_liquido": 8233010.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "HBTS3": {
@@ -59095,7 +59095,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "HETA4": {
@@ -59111,7 +59111,7 @@
       "patrimonio_liquido": 285.83,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "HGTX3": {
@@ -59241,7 +59241,7 @@
       "patrimonio_liquido": 6186.54,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "HYPE3": {
@@ -59257,8 +59257,13 @@
       "patrimonio_liquido": 97696100.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
+        {
+          "valor_por_cota": 0.26304,
+          "data_com": "2026-12-28",
+          "data_pagamento": "2027-12-31"
+        },
         {
           "valor_por_cota": 0.26304,
           "data_com": "2026-09-28",
@@ -59277,22 +59282,22 @@
         {
           "valor_por_cota": 0.2925,
           "data_com": "2025-12-26",
-          "data_pagamento": "2026-12-30"
+          "data_pagamento": "2026-12-15"
         },
         {
           "valor_por_cota": 0.2925,
           "data_com": "2025-09-26",
-          "data_pagamento": "2026-12-30"
+          "data_pagamento": "2026-12-15"
         },
         {
           "valor_por_cota": 0.2925,
           "data_com": "2025-06-26",
-          "data_pagamento": "2026-12-31"
+          "data_pagamento": "2026-12-15"
         },
         {
           "valor_por_cota": 0.2925,
           "data_com": "2025-03-27",
-          "data_pagamento": "2026-12-31"
+          "data_pagamento": "2026-12-15"
         },
         {
           "valor_por_cota": 0.29081,
@@ -59328,19 +59333,14 @@
           "valor_por_cota": 0.09722,
           "data_com": "2024-03-21",
           "data_pagamento": "2025-12-17"
-        },
-        {
-          "valor_por_cota": 0.1945,
-          "data_com": "2024-02-01",
-          "data_pagamento": "2025-12-17"
         }
       ],
       "ultimo_provento": {
         "valor_por_cota": 0.26304,
-        "data_com": "2026-09-28",
+        "data_com": "2026-12-28",
         "data_pagamento": "2027-12-31"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "IDVL3": {
       "nome": "BANCO INDUSVAL",
@@ -59355,7 +59355,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "IDVL4": {
@@ -59371,7 +59371,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "IFCM3": {
@@ -59387,7 +59387,7 @@
       "patrimonio_liquido": 109204.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "IGBR3": {
@@ -59403,7 +59403,7 @@
       "patrimonio_liquido": 10393.3,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "IGSN3": {
@@ -59596,7 +59596,7 @@
         "data_com": "2026-10-15",
         "data_pagamento": "2026-10-29"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "IGTI3": {
       "nome": "GRUPO JEREISSATI",
@@ -59694,7 +59694,7 @@
         "data_com": "2026-10-15",
         "data_pagamento": "2026-10-29"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "IGTI4": {
       "nome": "GRUPO JEREISSATI",
@@ -59709,7 +59709,7 @@
       "patrimonio_liquido": 5370000000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.072378,
@@ -59772,7 +59772,7 @@
         "data_com": "2026-10-15",
         "data_pagamento": "2026-10-29"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "INEP3": {
       "nome": "INEPAR S.A. INDUSTRIA E CONSTRUÇÃO",
@@ -59787,7 +59787,7 @@
       "patrimonio_liquido": 61189.7,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "INEP4": {
@@ -59803,7 +59803,7 @@
       "patrimonio_liquido": 31810.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "INNT3": {
@@ -60197,7 +60197,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ITSA3": {
@@ -60756,7 +60756,7 @@
       "patrimonio_liquido": 82230.7,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "JHSF3": {
@@ -61212,7 +61212,7 @@
         "data_com": "2025-12-15",
         "data_pagamento": "2025-12-26"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "KLBN11": {
       "nome": "KLABIN S.A.",
@@ -61310,7 +61310,7 @@
         "data_com": "2025-12-15",
         "data_pagamento": "2026-11-12"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "KLBN3": {
       "nome": "KLABIN S.A.",
@@ -61408,7 +61408,7 @@
         "data_com": "2025-12-15",
         "data_pagamento": "2026-11-12"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "KLBN4": {
       "nome": "KLABIN S.A.",
@@ -61506,7 +61506,7 @@
         "data_com": "2025-12-15",
         "data_pagamento": "2026-11-12"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "KRSA3": {
       "nome": "Kora Saúde",
@@ -61521,7 +61521,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "LAME3": {
@@ -62055,7 +62055,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-12-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "LHER3": {
       "nome": "LHER3",
@@ -62102,7 +62102,7 @@
       "patrimonio_liquido": 15992700.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.253686,
@@ -62445,7 +62445,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-11-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "LOGN3": {
       "nome": "LOG-IN LOGÍSTICA INTERMODAL",
@@ -62460,7 +62460,7 @@
       "patrimonio_liquido": 697243.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "LPSB3": {
@@ -62760,7 +62760,7 @@
       "patrimonio_liquido": 87604.7,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "LUXM3": {
@@ -62972,7 +62972,7 @@
       "patrimonio_liquido": 18930400.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.042696,
@@ -63025,7 +63025,7 @@
       "patrimonio_liquido": 30.56,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MAPT4": {
@@ -63041,7 +63041,7 @@
       "patrimonio_liquido": 397.05,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MATD3": {
@@ -63090,7 +63090,7 @@
         "data_com": "2025-12-08",
         "data_pagamento": "2025-12-22"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MBRF3": {
       "nome": "MARFRIG GLOBAL FOODS S.A (Marfrig e BRF)",
@@ -63105,7 +63105,7 @@
       "patrimonio_liquido": 111282000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MDIA3": {
@@ -63121,7 +63121,7 @@
       "patrimonio_liquido": 21382500.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.03,
@@ -63403,7 +63403,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.182216,
@@ -63501,7 +63501,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.529412,
@@ -63599,7 +63599,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MGEL4": {
@@ -63615,7 +63615,7 @@
       "patrimonio_liquido": 12084.5,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MGLU3": {
@@ -63860,7 +63860,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MNDL3": {
@@ -63876,7 +63876,7 @@
       "patrimonio_liquido": 10040.3,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MNPR3": {
@@ -63915,7 +63915,7 @@
         "data_com": "2026-04-14",
         "data_pagamento": "2026-06-12"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MOAR3": {
       "nome": "MONTEIRO ARANHA S.A.",
@@ -64013,7 +64013,7 @@
         "data_com": "2025-12-09",
         "data_pagamento": "2025-12-18"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MODL11": {
       "nome": "Modal Mais",
@@ -64066,7 +64066,7 @@
         "data_com": "2022-08-11",
         "data_pagamento": "2022-08-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MODL3": {
       "nome": "Modal Mais",
@@ -64129,7 +64129,7 @@
         "data_com": "2023-02-13",
         "data_pagamento": "2023-02-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MODL4": {
       "nome": "Modal Mais",
@@ -64182,7 +64182,7 @@
         "data_com": "2022-08-11",
         "data_pagamento": "2022-08-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MOSI3": {
       "nome": "MOSAICO - ZOOM",
@@ -64983,7 +64983,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MTRE3": {
@@ -65082,7 +65082,7 @@
         "data_com": "2026-12-11",
         "data_pagamento": "2026-12-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "MTSA3": {
       "nome": "METISA Metalúrgica Timboense S.A.",
@@ -65391,7 +65391,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MWET4": {
@@ -65407,7 +65407,7 @@
       "patrimonio_liquido": 793.81,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "MYPK3": {
@@ -65521,7 +65521,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "NAFG4": {
@@ -65620,7 +65620,7 @@
         "data_com": "2019-04-12",
         "data_pagamento": "2019-08-01"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "NATU3": {
       "nome": "NATURA &CO HOLDING S.A.",
@@ -65718,7 +65718,7 @@
         "data_com": "2024-04-08",
         "data_pagamento": "2024-12-03"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "NEMO3": {
       "nome": "SUZANO HOLDING S.A.",
@@ -65816,7 +65816,7 @@
         "data_com": "2025-12-11",
         "data_pagamento": "2028-12-31"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "NEMO4": {
       "nome": "NEMO4",
@@ -65890,7 +65890,7 @@
         "data_com": "2025-12-11",
         "data_pagamento": "2028-12-31"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "NEMO6": {
       "nome": "SUZANO HOLDING S.A.",
@@ -65948,7 +65948,7 @@
         "data_com": "2025-12-11",
         "data_pagamento": "2028-12-31"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "NEOE3": {
       "nome": "NEOENERGIA",
@@ -66061,7 +66061,7 @@
       "patrimonio_liquido": 2437.95,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "NGRD3": {
@@ -66120,7 +66120,7 @@
       "patrimonio_liquido": 1622.29,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "NRTQ3": {
@@ -66267,7 +66267,7 @@
         "data_com": "2024-04-08",
         "data_pagamento": "2024-12-03"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "NUTR3": {
       "nome": "NUTRIPLANT INDUSTRIA E COMERCIO S.A.",
@@ -66282,7 +66282,7 @@
       "patrimonio_liquido": 23656.3,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "OBTC3": {
@@ -66298,7 +66298,7 @@
       "patrimonio_liquido": 6202160.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ODER3": {
@@ -66563,7 +66563,7 @@
         "data_com": "2026-04-16",
         "data_pagamento": "2026-04-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "OGXP3": {
       "nome": "ÓLEO E GÁS PARTICIPAÇÕES S.A.",
@@ -66578,7 +66578,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "OIBR3": {
@@ -66594,7 +66594,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "OIBR4": {
@@ -66610,7 +66610,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "OMGE3": {
@@ -66626,7 +66626,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ONCO3": {
@@ -66642,7 +66642,7 @@
       "patrimonio_liquido": 4961150.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "OPCT3": {
@@ -66676,7 +66676,7 @@
         "data_com": "2026-09-16",
         "data_pagamento": "2026-09-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "ORVR3": {
       "nome": "Orizon",
@@ -66691,7 +66691,7 @@
       "patrimonio_liquido": 72104500.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "OSXB3": {
@@ -66707,7 +66707,7 @@
       "patrimonio_liquido": 3524.93,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "PARD3": {
@@ -66723,7 +66723,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 2.154102,
@@ -66806,7 +66806,7 @@
         "data_com": "2023-04-28",
         "data_pagamento": "2023-05-30"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "PASS3": {
       "nome": "Compass Gás e Energia S.A.",
@@ -66839,7 +66839,7 @@
         "data_com": "2026-11-17",
         "data_pagamento": "2026-12-31"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PATI3": {
       "nome": "PANATLANTICA",
@@ -66937,7 +66937,7 @@
         "data_com": "2026-08-17",
         "data_pagamento": "2026-08-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PATI4": {
       "nome": "PANATLANTICA",
@@ -67035,7 +67035,7 @@
         "data_com": "2026-08-17",
         "data_pagamento": "2026-08-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PCAR3": {
       "nome": "CIA BRASILEIRA DE DISTRIBUIÇÃO (Pão de Açúcar)",
@@ -67050,7 +67050,7 @@
       "patrimonio_liquido": 26325500.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.35446,
@@ -67148,7 +67148,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.1425,
@@ -67246,7 +67246,7 @@
       "patrimonio_liquido": 350933.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "PDTC3": {
@@ -67290,7 +67290,7 @@
       "patrimonio_liquido": 2397.85,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.525731,
@@ -67388,7 +67388,7 @@
       "patrimonio_liquido": 86.98,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.578304,
@@ -67569,7 +67569,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2027-03-22"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PETR4": {
       "nome": "PETROLEO BRASILEIRO S.A. PETROBRAS",
@@ -67667,7 +67667,7 @@
         "data_com": "2026-12-07",
         "data_pagamento": "2027-03-22"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PETZ3": {
       "nome": "União Pet Participações S.A. (Petz e Cobasi)",
@@ -67745,7 +67745,7 @@
         "data_com": "2024-11-13",
         "data_pagamento": "2024-11-29"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PFRM3": {
       "nome": "PROFARMA",
@@ -68113,7 +68113,7 @@
       "patrimonio_liquido": 1444.44,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "PLPL3": {
@@ -68182,7 +68182,7 @@
       "patrimonio_liquido": 2265880.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "PNVL3": {
@@ -68663,7 +68663,7 @@
         "data_com": "2025-05-12",
         "data_pagamento": "2025-05-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "POSI3": {
       "nome": "POSITIVO",
@@ -68678,7 +68678,7 @@
       "patrimonio_liquido": 5656400.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.179584,
@@ -68972,7 +68972,7 @@
         "data_com": "2023-12-13",
         "data_pagamento": "2023-12-22"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "PRNR3": {
       "nome": "PRINER",
@@ -69763,7 +69763,7 @@
         "data_com": "2026-12-09",
         "data_pagamento": "2027-05-25"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RAIL3": {
       "nome": "RUMO S.A",
@@ -69778,7 +69778,7 @@
       "patrimonio_liquido": 270861000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.108402,
@@ -69861,7 +69861,7 @@
         "data_com": "2026-04-28",
         "data_pagamento": "2026-11-30"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "RAIZ4": {
       "nome": "Raízen (Postos Shell)",
@@ -70037,7 +70037,7 @@
         "data_com": "2026-11-09",
         "data_pagamento": "2026-11-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RANI4": {
       "nome": "Irani Papel e Embalagem S.A",
@@ -70135,7 +70135,7 @@
         "data_com": "2023-08-07",
         "data_pagamento": "2023-08-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RAPT3": {
       "nome": "RANDON",
@@ -70346,7 +70346,7 @@
       "patrimonio_liquido": 187813.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "RCSL4": {
@@ -70362,7 +70362,7 @@
       "patrimonio_liquido": 913294.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "RDNI3": {
@@ -70637,7 +70637,7 @@
         "data_com": "2026-08-17",
         "data_pagamento": "2026-08-27"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "REDE3": {
       "nome": "REDE ENERGIA",
@@ -70735,7 +70735,7 @@
         "data_com": "2026-11-13",
         "data_pagamento": "2026-12-10"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RENT3": {
       "nome": "LOCALIZA",
@@ -70969,7 +70969,7 @@
         "data_com": "2026-05-13",
         "data_pagamento": "2026-12-28"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "RLOG3": {
       "nome": "COSAN LOGÍSTICA S.A",
@@ -70984,7 +70984,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "RNEW11": {
@@ -71000,7 +71000,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "RNEW3": {
@@ -71016,7 +71016,7 @@
       "patrimonio_liquido": 64732.2,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "RNEW4": {
@@ -71032,7 +71032,7 @@
       "patrimonio_liquido": 62071.4,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "ROMI3": {
@@ -71415,7 +71415,7 @@
       "patrimonio_liquido": 343.63,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "RSID3": {
@@ -71431,7 +71431,7 @@
       "patrimonio_liquido": 14524.3,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "RSUL3": {
@@ -72375,7 +72375,7 @@
         "data_com": "2026-11-10",
         "data_pagamento": "2027-04-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SCAR3": {
       "nome": "SÃO CARLOS",
@@ -72488,7 +72488,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "SEER3": {
@@ -72602,7 +72602,7 @@
       "patrimonio_liquido": 298233.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "SGPS3": {
@@ -72618,7 +72618,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "SHOW3": {
@@ -73059,7 +73059,7 @@
         "data_com": "2025-12-12",
         "data_pagamento": "2025-12-23"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "SLED3": {
       "nome": "SARAIVA",
@@ -73565,7 +73565,7 @@
       "patrimonio_liquido": 7764.88,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "SNSY6": {
@@ -73597,7 +73597,7 @@
       "patrimonio_liquido": 6727190.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.297353,
@@ -74061,7 +74061,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "STBP3": {
@@ -74077,7 +74077,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.27,
@@ -74694,7 +74694,7 @@
         "data_com": "2025-12-12",
         "data_pagamento": "2025-12-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TAEE11": {
       "nome": "Taesa",
@@ -74792,7 +74792,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2027-01-27"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TAEE3": {
       "nome": "Taesa",
@@ -74890,7 +74890,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2027-01-27"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TAEE4": {
       "nome": "Taesa",
@@ -74988,7 +74988,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2027-01-27"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TASA3": {
       "nome": "TAURUS ARMAS",
@@ -75199,7 +75199,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TCNO4": {
@@ -75215,7 +75215,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TCSA3": {
@@ -75231,7 +75231,7 @@
       "patrimonio_liquido": 272256.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TECN3": {
@@ -75330,7 +75330,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TEKA4": {
@@ -75346,7 +75346,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TELB3": {
@@ -75362,7 +75362,7 @@
       "patrimonio_liquido": 50592.6,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TELB4": {
@@ -75378,7 +75378,7 @@
       "patrimonio_liquido": 68576.9,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TEND3": {
@@ -75467,7 +75467,7 @@
         "data_com": "2026-08-13",
         "data_pagamento": "2026-12-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TESA3": {
       "nome": "TERRA SANTA AGRO",
@@ -75482,7 +75482,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TFCO4": {
@@ -75679,7 +75679,7 @@
         "data_com": "2026-11-09",
         "data_pagamento": "2026-11-19"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "TIET11": {
       "nome": "AES TIETE",
@@ -76184,7 +76184,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 16.391881,
@@ -76282,7 +76282,7 @@
       "patrimonio_liquido": 73346.4,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TOTS3": {
@@ -76396,7 +76396,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TOYB4": {
@@ -76412,7 +76412,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TPIS3": {
@@ -76798,7 +76798,7 @@
       "patrimonio_liquido": 69.61,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "TXRX4": {
@@ -76814,7 +76814,7 @@
       "patrimonio_liquido": 469.44,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "UCAS3": {
@@ -77692,7 +77692,7 @@
         "data_com": "2026-08-11",
         "data_pagamento": "2026-09-02"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VAMO3": {
       "nome": "Vamos",
@@ -77707,7 +77707,7 @@
       "patrimonio_liquido": 103171000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.140702,
@@ -77858,7 +77858,7 @@
       "patrimonio_liquido": 1382390.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.085044,
@@ -77931,7 +77931,7 @@
         "data_com": "2026-09-28",
         "data_pagamento": "2026-10-21"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "VIVA3": {
       "nome": "VIVARA",
@@ -78014,7 +78014,7 @@
       "patrimonio_liquido": 327542.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "VIVT3": {
@@ -78128,7 +78128,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.397083,
@@ -78211,7 +78211,7 @@
         "data_com": "2020-09-28",
         "data_pagamento": "2021-07-13"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "VLID3": {
       "nome": "VALID",
@@ -78309,7 +78309,7 @@
         "data_com": "2026-11-16",
         "data_pagamento": "2026-11-30"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "VSPT3": {
       "nome": "FERROVIA CENTRO-ATLÂNTICA S.A.",
@@ -78324,7 +78324,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": false,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "VSPT4": {
@@ -78340,7 +78340,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": false,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "VSTE3": {
@@ -78356,7 +78356,7 @@
       "patrimonio_liquido": 107409.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.050703,
@@ -78384,7 +78384,7 @@
         "data_com": "2026-04-28",
         "data_pagamento": "2026-05-29"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "VTRU3": {
       "nome": "VITRU EDUCAÇÃO",
@@ -78611,7 +78611,7 @@
       "patrimonio_liquido": 636887000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.107212,
@@ -78709,7 +78709,7 @@
       "patrimonio_liquido": 55287.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     },
     "WHRL3": {
@@ -78725,7 +78725,7 @@
       "patrimonio_liquido": 20544.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.038705,
@@ -78823,7 +78823,7 @@
       "patrimonio_liquido": 43336.4,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "proventos_12m": [
         {
           "valor_por_cota": 0.042576,
@@ -78921,7 +78921,7 @@
       "patrimonio_liquido": 9726810.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4",
+      "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
           "valor_por_cota": 0.312637,
@@ -79004,7 +79004,7 @@
         "data_com": "2026-04-28",
         "data_pagamento": "2026-11-23"
       },
-      "_chk_i7": "2026-12-02"
+      "_chk_i7": "2026-12-12"
     },
     "WLMM3": {
       "nome": "WLM INDÚSTRIA E COMÉRCIO",
@@ -79102,7 +79102,7 @@
         "data_com": "2026-10-09",
         "data_pagamento": "2026-11-05"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "WLMM4": {
       "nome": "WLM INDÚSTRIA E COMÉRCIO",
@@ -79200,7 +79200,7 @@
         "data_com": "2026-10-09",
         "data_pagamento": "2026-11-05"
       },
-      "_chk_i7": "2026-12-11"
+      "_chk_i7": "2026-12-12"
     },
     "YDUQ3": {
       "nome": "YDUQS (Estácio/Ibmec)",
@@ -79313,7 +79313,7 @@
       "patrimonio_liquido": 0.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4",
       "_chk_i7": "2026-12-11"
     }
   }
