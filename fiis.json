@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-16T02:52:59.566746Z",
-  "fonte": "f4+i7",
+  "gerado_em": "2026-12-16T11:40:25.806219Z",
+  "fonte": "f4+b2+i7",
   "total_fiis": 1142,
   "fiis_com_dados_completos": 1073,
   "fiis": {
@@ -2816,6 +2816,11 @@
       "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
+          "valor_por_cota": 9.38,
+          "data_com": "2026-12-15",
+          "data_pagamento": "2026-12-23"
+        },
+        {
           "valor_por_cota": 5.0,
           "data_com": "2026-11-13",
           "data_pagamento": "2026-11-24"
@@ -2884,17 +2889,12 @@
           "valor_por_cota": 4.3,
           "data_com": "2025-10-15",
           "data_pagamento": "2025-10-23"
-        },
-        {
-          "valor_por_cota": 4.5,
-          "data_com": "2025-09-15",
-          "data_pagamento": "2025-09-23"
         }
       ],
       "ultimo_provento": {
-        "valor_por_cota": 5.0,
-        "data_com": "2026-11-13",
-        "data_pagamento": "2026-11-24"
+        "valor_por_cota": 9.38,
+        "data_com": "2026-12-15",
+        "data_pagamento": "2026-12-23"
       },
       "_chk_i7": "2026-12-16"
     },
@@ -4372,7 +4372,7 @@
       "preco": 95.01,
       "p_vp": 0.9,
       "p_l": 0.0,
-      "valor_patrimonial_cota": 106.14,
+      "valor_patrimonial_cota": 106.2,
       "dy_12m": 10.07,
       "dy_mensal": 0.8392,
       "patrimonio_liquido": 6741070000.0,
@@ -5475,7 +5475,7 @@
         {
           "valor_por_cota": 0.057793,
           "data_com": "2026-12-14",
-          "data_pagamento": "2026-12-23"
+          "data_pagamento": "2026-12-21"
         },
         {
           "valor_por_cota": 0.065,
@@ -5551,7 +5551,7 @@
       "ultimo_provento": {
         "valor_por_cota": 0.057793,
         "data_com": "2026-12-14",
-        "data_pagamento": "2026-12-23"
+        "data_pagamento": "2026-12-21"
       },
       "_chk_i7": "2026-12-16"
     },
@@ -5669,6 +5669,11 @@
       "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
+          "valor_por_cota": 1.2,
+          "data_com": "2026-12-15",
+          "data_pagamento": "2026-12-22"
+        },
+        {
           "valor_por_cota": 2.0,
           "data_com": "2026-11-17",
           "data_pagamento": "2026-11-25"
@@ -5737,17 +5742,12 @@
           "valor_por_cota": 0.65,
           "data_com": "2025-05-16",
           "data_pagamento": "2025-05-23"
-        },
-        {
-          "valor_por_cota": 0.6,
-          "data_com": "2025-04-15",
-          "data_pagamento": "2025-04-24"
         }
       ],
       "ultimo_provento": {
-        "valor_por_cota": 2.0,
-        "data_com": "2026-11-17",
-        "data_pagamento": "2026-11-25"
+        "valor_por_cota": 1.2,
+        "data_com": "2026-12-15",
+        "data_pagamento": "2026-12-22"
       },
       "_chk_i7": "2026-12-16"
     },
@@ -7319,10 +7319,10 @@
       "_chk_i7": "2026-12-16"
     },
     "CYCR11": {
-      "nome": "CYRELA CRÉDITO",
+      "nome": "Cyrela Credito - Fundo de Investimento Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 7.76,
+      "preco": 7.85,
       "p_vp": 0.83,
       "p_l": 0.0,
       "valor_patrimonial_cota": 9.47,
@@ -7331,7 +7331,7 @@
       "patrimonio_liquido": 346120000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.106,
@@ -13864,7 +13864,7 @@
       "nome": "Fundo De Investimento Imobiliario Rooftop III Responsabilidade Limitada Class -Senior-",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 138.6,
+      "preco": 138.66,
       "p_vp": 1.25,
       "p_l": 0.0,
       "valor_patrimonial_cota": 110.6,
@@ -14320,7 +14320,7 @@
       "nome": "Fundo de Investimento Imobiliario True Multiestrategia - Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 23.91,
+      "preco": 24.47,
       "p_vp": 0.82,
       "p_l": 0.0,
       "valor_patrimonial_cota": 27.24,
@@ -14630,7 +14630,7 @@
       "nome": "Fundo de Investimento Imobiliario Vida Nova - FII Cotas",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 2.37,
+      "preco": 2.34,
       "p_vp": 0.41,
       "p_l": 0.0,
       "valor_patrimonial_cota": 5.96,
@@ -14825,7 +14825,7 @@
       "nome": "Galapagos Desenvolvimento Logistico Fundo de Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 129.87,
+      "preco": 129.91,
       "p_vp": 1.14,
       "p_l": 0.0,
       "valor_patrimonial_cota": 113.79,
@@ -14841,7 +14841,7 @@
       "nome": "GALAPAGOS SP SURF FUNDO DE INVESTIMENTO IMOBILIARIO RESPONSABILIDADE LIMITADA",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 122.69,
+      "preco": 122.78,
       "p_vp": 1.25,
       "p_l": 0.0,
       "valor_patrimonial_cota": 97.65,
@@ -15591,7 +15591,7 @@
       "nome": "Grupo RCFA Fundo De Investimento Imobiliario",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 0.41,
+      "preco": 0.51,
       "p_vp": 0.02,
       "p_l": 0.0,
       "valor_patrimonial_cota": 17.83,
@@ -22733,7 +22733,7 @@
       "_chk_i7": "2026-12-11"
     },
     "MAGM11": {
-      "nome": "MAG Multiestratégia FII",
+      "nome": "MAG Multiestrategia Classe De Investimento Imobiliario Responsabilidade Limitada",
       "segmento": "",
       "setor_atuacao": "",
       "preco": 9.88,
@@ -22745,7 +22745,7 @@
       "patrimonio_liquido": 125820000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.115,
@@ -34537,10 +34537,10 @@
       "_chk_i7": "2026-12-10"
     },
     "VPPR11": {
-      "nome": "V2 PRIME PROPERTIES",
+      "nome": "V2 Prime Properties Fundo de Investimento Imobiliario FII",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 27.02,
+      "preco": 27.61,
       "p_vp": 0.87,
       "p_l": 0.0,
       "valor_patrimonial_cota": 31.08,
@@ -34549,7 +34549,7 @@
       "patrimonio_liquido": 483000000.0,
       "vacancia_fisica": 13.71,
       "dados_completos": true,
-      "fonte_dados": "i7+b2",
+      "fonte_dados": "b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.07,
@@ -37217,7 +37217,7 @@
       "preco": 85.58,
       "p_vp": 0.82,
       "p_l": 0.0,
-      "valor_patrimonial_cota": 104.12,
+      "valor_patrimonial_cota": 104.76,
       "dy_12m": 12.64,
       "dy_mensal": 1.0533,
       "patrimonio_liquido": 5807740000.0,
@@ -38611,6 +38611,21 @@
       "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
+          "valor_por_cota": 0.291923,
+          "data_com": "2027-02-18",
+          "data_pagamento": "2027-03-02"
+        },
+        {
+          "valor_por_cota": 0.291923,
+          "data_com": "2027-01-21",
+          "data_pagamento": "2027-02-02"
+        },
+        {
+          "valor_por_cota": 0.291923,
+          "data_com": "2026-12-18",
+          "data_pagamento": "2027-01-05"
+        },
+        {
           "valor_por_cota": 0.291919,
           "data_com": "2026-11-19",
           "data_pagamento": "2026-12-02"
@@ -38669,27 +38684,12 @@
           "valor_por_cota": 0.292479,
           "data_com": "2025-12-19",
           "data_pagamento": "2026-01-05"
-        },
-        {
-          "valor_por_cota": 0.294482,
-          "data_com": "2025-11-18",
-          "data_pagamento": "2025-12-02"
-        },
-        {
-          "valor_por_cota": 0.102165,
-          "data_com": "2025-10-21",
-          "data_pagamento": "2025-11-04"
-        },
-        {
-          "valor_por_cota": 0.102165,
-          "data_com": "2025-09-23",
-          "data_pagamento": "2025-10-02"
         }
       ],
       "ultimo_provento": {
-        "valor_por_cota": 0.291919,
-        "data_com": "2026-11-19",
-        "data_pagamento": "2026-12-02"
+        "valor_por_cota": 0.291923,
+        "data_com": "2027-02-18",
+        "data_pagamento": "2027-03-02"
       },
       "_chk_i7": "2026-12-16"
     },
@@ -39943,7 +39943,7 @@
       "patrimonio_liquido": 775821000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "f4+i7",
+      "fonte_dados": "f4+i7+b2",
       "proventos_12m": [
         {
           "valor_por_cota": 1.889536,
@@ -40422,7 +40422,7 @@
       "nome": "B3 SA - Brasil, Bolsa, Balcao",
       "segmento": "Financeiro",
       "setor_atuacao": "Serviços Financeiros Diversos",
-      "preco": 14.81,
+      "preco": 14.66,
       "p_vp": 4.16,
       "p_l": 14.27,
       "valor_patrimonial_cota": 3.74,
@@ -57646,7 +57646,7 @@
       "nome": "G2D Investments, Ltd. Shs Unsponsored Brazilian Depository Receipt Repr 1 Sh",
       "segmento": "",
       "setor_atuacao": "",
-      "preco": 1.02,
+      "preco": 1.04,
       "p_vp": 0.2,
       "p_l": 1.24,
       "valor_patrimonial_cota": 5.16,
@@ -59764,7 +59764,7 @@
       "patrimonio_liquido": 5370000000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7",
+      "fonte_dados": "i7+b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.072378,
@@ -65143,7 +65143,7 @@
       "nome": "METISA - Metalúrgica Timboense",
       "segmento": "Bens Industriais",
       "setor_atuacao": "Máquinas e Equipamentos de Construção e Agrícolas",
-      "preco": 72.13,
+      "preco": 76.0,
       "p_vp": 1.35,
       "p_l": 18.62,
       "valor_patrimonial_cota": 53.43,
@@ -65152,7 +65152,7 @@
       "patrimonio_liquido": 469600000.0,
       "vacancia_fisica": 0.0,
       "dados_completos": true,
-      "fonte_dados": "i7",
+      "fonte_dados": "i7+b2",
       "proventos_12m": [
         {
           "valor_por_cota": 0.4,
@@ -66881,7 +66881,7 @@
         {
           "valor_por_cota": 0.695833,
           "data_com": "2026-11-17",
-          "data_pagamento": "2026-12-31"
+          "data_pagamento": "2026-12-28"
         },
         {
           "valor_por_cota": 0.567837,
@@ -66892,7 +66892,7 @@
       "ultimo_provento": {
         "valor_por_cota": 0.695833,
         "data_com": "2026-11-17",
-        "data_pagamento": "2026-12-31"
+        "data_pagamento": "2026-12-28"
       },
       "_chk_i7": "2026-12-16"
     },
@@ -78679,6 +78679,11 @@
       "fonte_dados": "f4+i7",
       "proventos_12m": [
         {
+          "valor_por_cota": 0.087576,
+          "data_com": "2026-12-18",
+          "data_pagamento": "2027-03-10"
+        },
+        {
           "valor_por_cota": 0.107212,
           "data_com": "2026-09-18",
           "data_pagamento": "2027-03-10"
@@ -78747,16 +78752,11 @@
           "valor_por_cota": 0.057765,
           "data_com": "2024-03-22",
           "data_pagamento": "2024-08-14"
-        },
-        {
-          "valor_por_cota": 0.297943,
-          "data_com": "2024-02-23",
-          "data_pagamento": "2024-03-13"
         }
       ],
       "ultimo_provento": {
-        "valor_por_cota": 0.107212,
-        "data_com": "2026-09-18",
+        "valor_por_cota": 0.087576,
+        "data_com": "2026-12-18",
         "data_pagamento": "2027-03-10"
       },
       "_chk_i7": "2026-12-16"
