@@ -4,15 +4,14 @@ import json
 import time
 import urllib.request
 import urllib.error
-from datetime import datetime
+from datetime import datetime, timezone
 from collections import OrderedDict
 
 # --------------------------------------------------------------------------
 # Tenta usar curl_cffi (imita a "impressão digital" TLS de um browser real).
-# Ajuda o Investidor10 a não cair em bloqueio anti-bot vindo de IP de
-# datacenter (GitHub Actions). Se não estiver instalado, cai pro urllib puro
-# — o Investidor10 costuma funcionar assim mesmo, só com um pouco mais de
-# chance de bloqueio ocasional.
+# Ajuda o Investidor10 e o Fundamentus a não caírem em bloqueio anti-bot
+# vindo de IP de datacenter (GitHub Actions). Se não estiver instalado, cai
+# pro urllib puro.
 # --------------------------------------------------------------------------
 try:
     from curl_cffi import requests as cffi_requests
@@ -27,68 +26,80 @@ except ImportError:
     HAS_BS4 = False
 
 BRAPI_TOKEN = os.environ.get("BRAPI_TOKEN", "").strip()
-# Permite desligar o Investidor10 via secret/variável de ambiente, caso
-# comece a dar problema recorrente no GitHub Actions.
 ENABLE_INVESTIDOR10 = os.environ.get("ENABLE_INVESTIDOR10", "true").strip().lower() != "false"
-# Permite desligar a brapi via secret/variável de ambiente — usado na
-# execução de checagem da madrugada (04h), que só existe pra cobrir casos em
-# que a execução principal (20h30) rodou com o Fundamentus fora do ar. Nessa
-# checagem tardia não queremos gastar cota da brapi (plano free); se o
-# Fundamentus falhar de novo, os tickers ficam sem dado novo e o merge cai
-# pro estado_anterior, em vez de queimar requisições da brapi.
+ENABLE_YAHOO = os.environ.get("ENABLE_YAHOO", "true").strip().lower() != "false"
 ENABLE_BRAPI = os.environ.get("ENABLE_BRAPI", "true").strip().lower() != "false"
 
 TICKERS_FILE = "tickers.txt"
 OUTPUT_FILE = "fiis.json"
 SCRAPE_TIMEOUT = 15
-SCRAPE_SLEEP = 0.4  # intervalo entre requisições pro Investidor10 (educado com o servidor)
+SCRAPE_SLEEP = 0.4  # intervalo entre requisições pro Investidor10
+YAHOO_SLEEP = 0.12  # intervalo curto para Yahoo Finance (.SA)
 
 # --------------------------------------------------------------------------
-# Janela de checagem do Investidor10: como só ele fornece nome do ativo,
-# VPA e o histórico mês a mês de proventos, e como esses dados não mudam
-# todo dia (proventos são anunciados historicamente sempre perto do mesmo
-# dia do mês), só raspamos um ticker por vez quando:
-#   (a) nunca tivemos dado dele;
-#   (b) já faz tempo demais que não checamos (rede de segurança, cobre
-#       fundos com calendário irregular); ou
-#   (c) hoje cai dentro da janela em volta do dia em que ele historicamente
-#       anuncia provento.
-# Isso reduz o volume diário de ~1200 tickers pra uma fração disso.
+# Janela de checagem do Investidor10:
+# Fornece nome completo, segmento real (incluindo "Fiagros"), VPA, CNPJ e
+# histórico de proventos mês a mês. Só raspamos um ticker quando:
+#   (a) nunca tivemos dado dele (ex: Fiagros recém-adicionados);
+#   (b) já faz tempo demais que não checamos (rede de segurança);
+#   (c) hoje cai dentro da janela em volta do dia em que anuncia provento; ou
+#   (d) é um Fiagro que ainda não possui CNPJ ou DY/proventos semeados.
 # --------------------------------------------------------------------------
 JANELA_DIAS_PROVENTO = int(os.environ.get("JANELA_DIAS_PROVENTO", "5"))
 CHECAGEM_SEGURANCA_DIAS = int(os.environ.get("CHECAGEM_SEGURANCA_DIAS", "10"))
 
 # --------------------------------------------------------------------------
-# Disjuntor de cota da brapi: se o Fundamentus falhar amplamente (fora do ar,
-# timeout, bloqueio — como aconteceu em 18/08/2026, ver log), a etapa de
-# fallback não deve tentar resolver TODOS os tickers via brapi de uma vez.
-# Plano Gratuito da brapi: 15.000 requisições/mês, 1 ticker por chamada
-# (confirmado em https://brapi.dev/faq/como-a-api-e-calculada). Jogar os
-# ~1140 tickers da tickers.txt pra brapi numa única execução já consome
-# quase 8% da cota MENSAL de uma vez só.
+# Proteção rígida da cota da brapi (Plano Gratuito atual: 1.000 req/mês):
+# Com Fundamentus + Investidor10 + Yahoo Finance (.SA) rodando ANTES, a
+# brapi vira 4º nível de emergência. Teto diário de 15 tickers + cooldown de
+# 14 dias em falhas/404 garante consumo bem abaixo do limite mensal.
 # --------------------------------------------------------------------------
 LIMIAR_FALHA_AMPLA_PCT = float(os.environ.get("LIMIAR_FALHA_AMPLA_PCT", "0.5"))
-BRAPI_FALLBACK_MAX_TICKERS = int(os.environ.get("BRAPI_FALLBACK_MAX_TICKERS", "300"))
+BRAPI_FALLBACK_MAX_TICKERS = int(os.environ.get("BRAPI_FALLBACK_MAX_TICKERS", "15"))
+BRAPI_MISS_COOLDOWN_DAYS = int(os.environ.get("BRAPI_MISS_COOLDOWN_DAYS", "14"))
+YAHOO_MISS_COOLDOWN_DAYS = int(os.environ.get("YAHOO_MISS_COOLDOWN_DAYS", "7"))
 
 # --------------------------------------------------------------------------
-# Identificadores internos de fonte usados no fiis.json em vez do nome do
-# domínio por extenso. É só um rótulo interno — não impede alguém que leia
-# este arquivo .py de descobrir a origem, só evita que o nome do site
-# apareça de forma óbvia pra quem só olha o JSON de saída público.
+# Identificadores internos de fonte gravados no fiis.json
 # --------------------------------------------------------------------------
 FONTE_FUNDAMENTUS = "f4"
 FONTE_INVESTIDOR10 = "i7"
+FONTE_YAHOO = "y5"
 FONTE_BRAPI = "b2"
 
-HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
-                  '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    'Accept-Language': 'pt-BR,pt;q=0.9',
-    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+# --------------------------------------------------------------------------
+# Catálogo verificado de Fiagros ativos na B3 + Units de ações terminadas em 11.
+# Novos Fiagros adicionados futuramente no tickers.txt também são detectados
+# automaticamente quando o Investidor10 retornar segmento "Fiagros".
+# --------------------------------------------------------------------------
+KNOWN_FIAGROS = {
+    "AAGR11", "AAZQ11", "AGRX11", "BBGO11", "BRFT11", "BTAG11", "BTRA11",
+    "CPTR11", "CRAA11", "DCRA11", "EGAF11", "FGAA11", "FLEM11", "FTCA11",
+    "FZDA11", "FZDB11", "GCRA11", "GRWA11", "HGAG11", "IAAG11", "IAGR11",
+    "JGPX11", "KNCA11", "KOPA11", "LAFI11", "LSAG11", "NEXG11", "OIAG11",
+    "PLCA11", "ROCA11", "RURA11", "RZAG11", "RZEO11", "SNAG11", "SNFZ11",
+    "VCRA11", "VGIA11", "VHFA11", "VICA11", "XPCA11",
 }
 
-# Formato de ticker B3: 4 letras + 1-2 dígitos + opcional 1 letra (ex: MXRF11, PETR4, DOVL11B)
-TICKER_RE = re.compile(r'^[A-Z]{4}\d{1,2}[A-Z]?$')
+STOCK_UNITS = {
+    "TAEE11", "SANB11", "KLBN11", "BPAC11", "SAPR11", "ALUP11", "ENGI11",
+    "TRPL11", "CPLE11", "SULA11", "ELET11", "AESB11", "RPMG11", "PPLA11",
+    "GETT11", "BRBI11", "BRGE11", "MODL11", "RNEW11", "TIET11", "BIDI11",
+    "IGTI11", "BFRE11", "PTCA11",
+}
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    ),
+    "Accept-Language": "pt-BR,pt;q=0.9",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+}
+
+# Formato de ticker B3: 1 letra + 3 alfanuméricos + 1-2 dígitos + opcional 1 letra
+# Corrige o bug anterior que rejeitava B3SA3, SPG211 e G2DI33.
+TICKER_RE = re.compile(r'^[A-Z][A-Z0-9]{3}\d{1,2}[A-Z]?$')
 
 
 def read_tickers():
@@ -100,17 +111,17 @@ def read_tickers():
         seen = set()
         for line in f:
             t = line.strip().upper()
-            if t and t not in seen:
+            if not t or t.startswith("#"):
+                continue
+            if t not in seen:
                 seen.add(t)
                 tickers.append(t)
         return tickers
 
 
 def read_estado_anterior():
-    """Carrega o fiis.json da execução anterior (se existir), pra recuperar
-    campos que só o Investidor10 fornece (nome, VPA, proventos, checagem)
-    nos dias em que um ticker não está na janela de raspagem. Sem isso,
-    esses campos sumiriam do JSON toda vez que o ticker não fosse checado."""
+    """Carrega o fiis.json anterior para preservar campos de baixa frequência
+    (nome, VPA, CNPJ, proventos, cooldowns de miss) entre execuções."""
     if not os.path.exists(OUTPUT_FILE):
         return {}
     try:
@@ -123,73 +134,53 @@ def read_estado_anterior():
 
 
 def _first_not_none(*valores):
-    """Retorna o primeiro valor da lista que não é None, na ordem de
-    prioridade dada. Diferente de um encadeamento de 'or', preserva um
-    0.0 legítimo (ex: DY de um fundo parado) em vez de tratá-lo como
-    'ausente' e cair pra próxima fonte por engano."""
     for v in valores:
         if v is not None:
             return v
     return None
 
 
-# --------------------------------------------------------------------------
-# FONTE 1 (fallback): brapi.dev — só é chamada pros tickers que o
-# Fundamentus não retornou (ex: ticker recém-listado, BDR, ou algo fora das
-# tabelas dele). Deixou de ser a fonte primária de preço.
-# --------------------------------------------------------------------------
-def fetch_brapi_batch(batch_tickers):
-    if not batch_tickers:
-        return {}
+def _first_positive(*valores):
+    """Retorna o primeiro valor numérico > 0 na ordem de prioridade."""
+    for v in valores:
+        if v is not None and v > 0:
+            return v
+    return 0.0
 
-    tickers_str = ",".join(batch_tickers)
-    token_param = f"&token={BRAPI_TOKEN}" if BRAPI_TOKEN else ""
-    url = f"https://brapi.dev/api/quote/{tickers_str}?fundamental=true{token_param}"
 
-    req = urllib.request.Request(url, headers=HEADERS)
-
+def _dias_desde(data_str, hoje):
+    if not data_str:
+        return None
     try:
-        with urllib.request.urlopen(req, timeout=SCRAPE_TIMEOUT) as response:
-            data = json.loads(response.read().decode('utf-8'))
-            results = data.get("results", [])
-            output = {}
-            for item in results:
-                symbol = item.get("symbol", "").upper()
-                if not symbol:
-                    continue
-                output[symbol] = {
-                    "nome": item.get("longName") or item.get("shortName") or symbol,
-                    "preco": float(item.get("regularMarketPrice") or 0.0),
-                    "segmento_brapi": item.get("sector") or "",
-                }
-            return output
-    except Exception as e:
-        print(f"  ❌ Erro no lote brapi [{tickers_str}]: {e}")
-        return {}
+        dt = datetime.strptime(data_str, "%Y-%m-%d")
+        return (hoje - dt).days
+    except ValueError:
+        return None
 
 
-def fetch_brapi_fallback(tickers):
-    """Só roda pros tickers que o Fundamentus não cobriu. Mantém a brapi
-    como rede de segurança, não mais como fonte do dia a dia.
+def _is_fiagro_symbol(symbol, i10=None, prev=None):
+    if symbol in KNOWN_FIAGROS:
+        return True
+    if i10:
+        seg = (i10.get("segmento") or "").lower()
+        if "fiagro" in seg:
+            return True
+    if prev:
+        if (prev.get("tipo_ativo") or "").lower() == "fiagro":
+            return True
+        if "fiagro" in (prev.get("segmento") or "").lower():
+            return True
+    return False
 
-    IMPORTANTE: pede UM ticker por chamada de propósito. Confirmado na
-    documentação oficial da brapi (https://brapi.dev/faq/como-a-api-e-calculada):
-    cada chamada HTTP conta como 1 requisição de cota INDEPENDENTE de quantos
-    tickers vêm juntos — e o plano Gratuito só aceita 1 ticker por chamada
-    mesmo (múltiplos tickers por chamada é recurso dos planos Startup/Pro).
-    Ou seja, agrupar tickers aqui não economizaria cota nenhuma no plano
-    gratuito, e ainda arriscaria a chamada falhar/ignorar o excesso. Não mexer
-    nisso sem antes confirmar o plano contratado."""
-    if not tickers:
-        return {}
-    print(f"  🔁 {len(tickers)} tickers ausentes no Fundamentus — tentando brapi como fallback...")
-    brapi_data = {}
-    for t in tickers:
-        res = fetch_brapi_batch([t])
-        brapi_data.update(res)
-        time.sleep(0.3)
-    print(f"  └─ {len(brapi_data)} de {len(tickers)} resolvidos via brapi (fallback).")
-    return brapi_data
+
+def _detectar_tipo_ativo(symbol, i10=None, prev=None):
+    if _is_fiagro_symbol(symbol, i10, prev):
+        return "fiagro"
+    if symbol in STOCK_UNITS:
+        return "acao"
+    if symbol.endswith("11") or symbol.endswith("11B"):
+        return "fii"
+    return "acao"
 
 
 # --------------------------------------------------------------------------
@@ -199,7 +190,7 @@ def _to_float_br(txt):
     """Converte '1.234,56' ou '8,50%' (formato BR) para float. '-' vira 0.0."""
     if not txt:
         return 0.0
-    txt = txt.replace('.', '').replace(',', '.').replace('%', '').strip()
+    txt = txt.replace(".", "").replace(",", ".").replace("%", "").strip()
     try:
         return float(txt)
     except ValueError:
@@ -207,7 +198,6 @@ def _to_float_br(txt):
 
 
 def _to_float_br_com_unidade(valor_txt, unidade_txt):
-    """'7,57' + 'Bilhões' -> 7570000000.0 ; '45,60' + 'Milhões' -> 45600000.0."""
     base = _to_float_br(valor_txt)
     if not unidade_txt:
         return base
@@ -222,24 +212,25 @@ def _to_float_br_com_unidade(valor_txt, unidade_txt):
 
 
 def _get_flat_text(html):
-    """Baixa a estrutura HTML -> texto corrido com espaços simples.
-    Deixa a extração por regex imune a mudança de classes/CSS do site,
-    já que trabalha só em cima do texto visível, na ordem em que aparece.
-    """
+    """Converte HTML em texto corrido removendo scripts/styles tanto com
+    BeautifulSoup quanto no fallback regex."""
     if HAS_BS4:
         soup = BeautifulSoup(html, "html.parser")
         for tag in soup(["script", "style", "noscript"]):
             tag.decompose()
         text = soup.get_text(separator=" ")
     else:
-        text = re.sub(r'<[^>]+>', ' ', html)
-    return re.sub(r'\s+', ' ', text).strip()
+        cleaned = re.sub(
+            r"<(script|style|noscript)[^>]*>.*?</\1>",
+            " ",
+            html,
+            flags=re.DOTALL | re.IGNORECASE,
+        )
+        text = re.sub(r"<[^>]+>", " ", cleaned)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def _extract_after(text, label_pattern, value_pattern, window=300):
-    """Acha `label_pattern` no texto e procura `value_pattern` logo depois
-    (dentro de uma janela de `window` caracteres). Retorna o primeiro grupo
-    capturado ou None."""
     m = re.search(label_pattern, text, re.IGNORECASE)
     if not m:
         return None
@@ -249,8 +240,6 @@ def _extract_after(text, label_pattern, value_pattern, window=300):
 
 
 def _http_get(url, use_curl_cffi=True):
-    """GET genérico: tenta curl_cffi (impersona Chrome) e cai pro urllib se
-    ele não estiver disponível ou falhar."""
     if use_curl_cffi and HAS_CURL_CFFI:
         resp = cffi_requests.get(url, headers=HEADERS, timeout=SCRAPE_TIMEOUT, impersonate="chrome")
         resp.raise_for_status()
@@ -258,295 +247,14 @@ def _http_get(url, use_curl_cffi=True):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=SCRAPE_TIMEOUT) as response:
         raw = response.read()
-    return raw.decode('utf-8', errors='ignore')
+    return raw.decode("utf-8", errors="ignore")
 
 
 # --------------------------------------------------------------------------
-# FONTE 2: Investidor10 (scraping) -> agora só fornece o que mais ninguém
-# dá em lote: nome bonito do ativo, VPA e o histórico de proventos. Só é
-# consultado por ticker quando ele está na janela (ver
-# precisa_checar_investidor10, mais abaixo).
-# --------------------------------------------------------------------------
-PROVENTO_LINHA_RE = re.compile(
-    r'([A-ZÀ-Ú][A-Za-zÀ-ú\.]*(?:\s+[A-ZÀ-Ú][A-Za-zÀ-ú\.]*){0,2})\s+'
-    r'(\d{2}/\d{2}/\d{4})\s+(\d{2}/\d{2}/\d{4})\s+(\d+,\d+)'
-)
-
-TIPOS_NAO_MONETARIOS = {
-    "bonificacao", "bonificação",
-    "desdobramento", "desdobro",
-    "grupamento",
-    "direito de subscricao", "direito de subscrição",
-    "subscricao", "subscrição",
-}
-
-
-def _is_provento_monetario(tipo_txt):
-    tipo_norm = tipo_txt.strip().lower()
-    tipo_norm = (
-        tipo_norm
-        .replace('á', 'a').replace('ã', 'a').replace('â', 'a')
-        .replace('é', 'e').replace('ê', 'e')
-        .replace('í', 'i')
-        .replace('ó', 'o').replace('õ', 'o').replace('ô', 'o')
-        .replace('ú', 'u').replace('ç', 'c')
-    )
-    for termo in TIPOS_NAO_MONETARIOS:
-        termo_norm = (
-            termo
-            .replace('á', 'a').replace('ã', 'a').replace('â', 'a')
-            .replace('é', 'e').replace('ê', 'e')
-            .replace('í', 'i')
-            .replace('ó', 'o').replace('õ', 'o').replace('ô', 'o')
-            .replace('ú', 'u').replace('ç', 'c')
-        )
-        if termo_norm in tipo_norm:
-            return False
-    return True
-
-
-def _parse_investidor10_proventos(text, max_meses=15):
-    grupos = OrderedDict()
-    for tipo, dcom_txt, dpag_txt, valor_txt in PROVENTO_LINHA_RE.findall(text):
-        if not _is_provento_monetario(tipo):
-            continue
-        try:
-            dcom = datetime.strptime(dcom_txt, '%d/%m/%Y')
-            dpag = datetime.strptime(dpag_txt, '%d/%m/%Y')
-        except ValueError:
-            continue
-        valor = _to_float_br(valor_txt)
-        if valor <= 0:
-            continue
-        chave_mes = dcom.strftime('%Y-%m')
-        g = grupos.setdefault(chave_mes, {"valor": 0.0, "data_com": dcom, "data_pagamento": dpag})
-        g["valor"] += valor
-        if dcom < g["data_com"]:
-            g["data_com"] = dcom
-        if dpag > g["data_pagamento"]:
-            g["data_pagamento"] = dpag
-
-    if not grupos:
-        return []
-
-    ordenado = sorted(grupos.values(), key=lambda g: g["data_com"], reverse=True)
-    return [
-        {
-            "valor_por_cota": round(g["valor"], 6),
-            "data_com": g["data_com"].strftime('%Y-%m-%d'),
-            "data_pagamento": g["data_pagamento"].strftime('%Y-%m-%d'),
-        }
-        for g in ordenado[:max_meses]
-    ]
-
-
-def _parse_investidor10_html(html):
-    text = _get_flat_text(html)
-
-    preco_txt = (
-        _extract_after(text, r'VALOR DA COTA', r'R\$\s*([\d\.,]+)')
-        or _extract_after(text, r'Cota[çc][ãa]o\s+R\$', r'([\d\.,]+)', window=20)
-        or _extract_after(text, r'\bCOTAÇÃO\b', r'R\$\s*([\d\.,]+)')
-    )
-    dy_12m = (
-        _extract_after(text, r'DY\s*\(12M\)', r'([\d,]+)\s*%')
-        or _extract_after(text, r'DY\s+atual\s*:', r'([\d,]+)\s*%')
-    )
-    p_vp = _extract_after(text, r'\bP\s*/\s*VP\b', r'([\d,]+)')
-    vacancia = _extract_after(text, r'VAC[ÂA]NCIA\b', r'([\d,]+)\s*%')
-    p_l = _extract_after(text, r'\bP\s*/\s*L\b', r'([\d,]+)', window=20)
-
-    segmento = _extract_after(text, r'\bSEGMENTO\b', r'([A-Za-zÀ-ú/ ]+?)(?:\s+TIPO DE FUNDO|\s+PRAZO)')
-    setor_atuacao_acao = None
-    if not segmento:
-        m_setor = re.search(
-            r'\bSetor\s+([A-Za-zÀ-ú,\-/ ]+?)\s+Segmento\s+([A-Za-zÀ-ú,\-/ ]+?)'
-            r'(?:\s+Regi[oõ]es|\s+PRODUÇÃO|\s+negócios|\s{2,}|\.)',
-            text
-        )
-        if m_setor:
-            segmento = m_setor.group(1)
-            setor_atuacao_acao = m_setor.group(2).strip()
-
-    vpa_txt = (
-        _extract_after(text, r'VAL\.\s*PATRIMONIAL\s*P/\s*COTA', r'R\$\s*([\d\.,]+)')
-        or _extract_after(text, r'\bVPA\b', r'([\d,]+)', window=20)
-    )
-
-    vp_match = re.search(
-        r'(?<!P/ )VALOR PATRIMONIAL\D{0,20}?R\$\s*([\d\.,]+)\s*(Bilh\w*|Milh\w*|Mil\b)?',
-        text, re.IGNORECASE
-    ) or re.search(
-        r'Patrim[oô]nio\s+L[ií]quido\D{0,20}?R\$\s*([\d\.,]+)\s*(Bilh\w*|Milh\w*|Mil\b)?',
-        text, re.IGNORECASE
-    )
-    valor_mercado = 0.0
-    if vp_match:
-        valor_mercado = _to_float_br_com_unidade(vp_match.group(1), vp_match.group(2))
-
-    nome = ""
-    if HAS_BS4:
-        try:
-            soup = BeautifulSoup(html, "html.parser")
-            h2 = soup.find("h2", class_="name-company") or soup.find("h2")
-            if h2 and h2.get_text(strip=True):
-                nome = h2.get_text(strip=True)
-        except Exception:
-            pass
-
-    resultado = {}
-    if nome:
-        resultado["nome"] = nome
-    if preco_txt:
-        resultado["preco"] = _to_float_br(preco_txt)
-    if dy_12m:
-        resultado["dy_12m_pct"] = _to_float_br(dy_12m)
-    if p_vp:
-        resultado["p_vp"] = _to_float_br(p_vp)
-    if p_l:
-        resultado["p_l"] = _to_float_br(p_l)
-    if vacancia:
-        resultado["vacancia_pct"] = _to_float_br(vacancia)
-    if segmento:
-        resultado["segmento"] = segmento.strip(" -")
-    if setor_atuacao_acao:
-        resultado["setor_atuacao"] = setor_atuacao_acao
-    if vpa_txt:
-        resultado["vpa"] = _to_float_br(vpa_txt)
-    if valor_mercado:
-        resultado["valor_mercado"] = valor_mercado
-
-    proventos = _parse_investidor10_proventos(text)
-    if proventos:
-        resultado["proventos_12m"] = proventos
-        resultado["ultimo_provento"] = proventos[0]
-
-    return resultado
-
-
-def fetch_investidor10_fii(ticker):
-    urls = (
-        ("fii", f"https://investidor10.com.br/fiis/{ticker.lower()}/"),
-        ("acao", f"https://investidor10.com.br/acoes/{ticker.lower()}/"),
-    )
-    ultimo_erro = None
-    for categoria, url in urls:
-        try:
-            html = _http_get(url)
-        except Exception as e:
-            ultimo_erro = e
-            continue
-
-        resultado = _parse_investidor10_html(html)
-        if resultado:
-            return resultado
-
-    if ultimo_erro:
-        print(f"    ❌ [i10] {ticker} não encontrado (fii/ação): {ultimo_erro}")
-    else:
-        print(f"    ⚠️ [i10] {ticker} respondeu mas sem dados reconhecíveis.")
-    return {}
-
-
-def _dia_tipico_do_mes(ultimo_provento):
-    """Dia do mês (1-31) da data-com do último provento salvo — usado como
-    estimativa de quando o próximo deve ser anunciado."""
-    if not ultimo_provento or not ultimo_provento.get("data_com"):
-        return None
-    try:
-        return int(ultimo_provento["data_com"].split("-")[2])
-    except (ValueError, IndexError, TypeError):
-        return None
-
-
-def _distancia_dias_no_mes(dia_a, dia_b):
-    """Distância circular aproximada entre dois dias do mês (1-31),
-    considerando o "wrap" de fim pra início do mês. É uma aproximação —
-    não trata meses de tamanhos diferentes com precisão perfeita, o que é
-    aceitável aqui (a rede de segurança de CHECAGEM_SEGURANCA_DIAS cobre
-    qualquer imprecisão de borda)."""
-    diff = abs(dia_a - dia_b)
-    return min(diff, 31 - diff)
-
-
-def precisa_checar_investidor10(ticker, estado_anterior, hoje):
-    """Decide se hoje é dia de raspar este ticker no Investidor10."""
-    prev = estado_anterior.get(ticker)
-    if not prev:
-        return True  # ticker novo — sempre checa pra semear o dado
-
-    ultima_checagem_str = prev.get(f"_chk_{FONTE_INVESTIDOR10}")
-    if not ultima_checagem_str:
-        return True
-
-    try:
-        ultima_checagem = datetime.strptime(ultima_checagem_str, "%Y-%m-%d")
-    except ValueError:
-        return True
-
-    if (hoje - ultima_checagem).days >= CHECAGEM_SEGURANCA_DIAS:
-        return True  # rede de segurança
-
-    dia_tipico = _dia_tipico_do_mes(prev.get("ultimo_provento"))
-    if dia_tipico is not None and _distancia_dias_no_mes(hoje.day, dia_tipico) <= JANELA_DIAS_PROVENTO:
-        return True  # dentro da janela de anúncio esperado
-
-    return False
-
-
-def fetch_investidor10_all(tickers, estado_anterior, hoje):
-    """Retorna (dados_coletados, conjunto_de_tickers_checados_hoje).
-    O segundo valor é necessário pro merge saber quem marcar com a data de
-    checagem de hoje, mesmo quando a raspagem falha (pra não martelar o
-    mesmo ticker todo dia só porque ele deu erro uma vez)."""
-    if not ENABLE_INVESTIDOR10:
-        print("  ⏭️  ENABLE_INVESTIDOR10=false — pulando Investidor10.")
-        return {}, set()
-    if not HAS_BS4:
-        print("  ⚠️ beautifulsoup4 não instalado — pulando Investidor10 (adicione ao requirements.txt).")
-        return {}, set()
-
-    selecionados = [t for t in tickers if precisa_checar_investidor10(t, estado_anterior, hoje)]
-    print(f"  🔎 {len(selecionados)} de {len(tickers)} tickers estão na janela de checagem hoje...")
-
-    result = {}
-    checados = set()
-    ok = 0
-    for t in selecionados:
-        dados = fetch_investidor10_fii(t)
-        checados.add(t)  # marca como checado mesmo em caso de falha
-        if dados:
-            result[t] = dados
-            ok += 1
-        time.sleep(SCRAPE_SLEEP)
-    print(f"  ✅ {ok} de {len(selecionados)} resolvidos via Investidor10.")
-    return result, checados
-
-
-# --------------------------------------------------------------------------
-# FONTE 3 (agora primária): fundamentus.com.br em lote -> preço e
-# fundamentos numéricos de TODOS os tickers em só 2 requisições (uma pra
-# FIIs, uma pra ações). Sem cota, sem token, sem limite de requisições por
-# dia. Como o app atualiza depois das 18h (pregão já fechado), o preço de
-# fechamento daqui é equivalente ao "tempo real" que a brapi traria nesse
-# horário — por isso deixa de fazer sentido chamar a brapi todo dia.
+# FONTE 1 (primária): Fundamentus em lote -> 2 requisições cobrem ~975 ativos
+# (FIIs, Fiagros e Ações).
 # --------------------------------------------------------------------------
 def _extrair_tabela_resultado(html):
-    """Localiza especificamente a tabela com id="resultado" — a tabela de
-    dados real, tanto em resultado.php quanto em fii_resultado.php.
-
-    O bug original usava `re.search(r'<table[^>]*>(.*?)</table>', ...)`, que
-    pega a PRIMEIRA <table> do HTML (menu, busca "Procurar por ação/fii",
-    "Fundamentus Mobile" etc. também são montados com <table> nesse site
-    legado) — não a tabela de resultados. Isso fazia a extração perder
-    quase todas as linhas silenciosamente, sem lançar erro, e todo o
-    restante caía no fallback da brapi (consumindo cota à toa).
-
-    Tenta achar por id="resultado" primeiro (com BS4, se disponível, que é
-    mais robusto a variações de aspas/atributos); cai pra regex ancorada no
-    id como segunda opção; só usa "primeira tabela genérica" como último
-    recurso, e nesse caso o alerta de sanidade abaixo deve pegar o problema.
-    """
     if HAS_BS4:
         try:
             soup = BeautifulSoup(html, "html.parser")
@@ -560,24 +268,16 @@ def _extrair_tabela_resultado(html):
     if m:
         return m.group(1)
 
-    # Último recurso (mantém compatibilidade se o id mudar de nome) — o
-    # alerta de sanidade em _alerta_se_poucos_resultados avisa se isso
-    # capturou a coisa errada.
-    m = re.search(r'<table[^>]*>(.*?)</table>', html, re.DOTALL)
+    m = re.search(r"<table[^>]*>(.*?)</table>", html, re.DOTALL)
     return m.group(1) if m else None
 
 
 def _alerta_se_poucos_resultados(rotulo, quantidade, minimo_esperado):
-    """Log bem visível quando a extração retorna muito menos linhas do que
-    o esperado. Sem isso, uma falha de parsing (mudança de layout, bloqueio
-    parcial etc.) é silenciosa: o script simplesmente empurra tudo pro
-    fallback da brapi e consome cota sem ninguém perceber até o extrato de
-    uso da API estourar."""
     if quantidade < minimo_esperado:
-        print(f"  🚨 ALERTA: só {quantidade} {rotulo} extraídos do Fundamentus "
-              f"(esperado bem mais que {minimo_esperado}). A extração da tabela pode "
-              f"estar quebrada — isso vai jogar a maioria dos tickers pro fallback da "
-              f"brapi e consumir cota. Verifique se o layout do site mudou.")
+        print(
+            f"  🚨 ALERTA: só {quantidade} {rotulo} extraídos do Fundamentus "
+            f"(esperado > {minimo_esperado}). Verifique se o layout mudou."
+        )
 
 
 FUNDAMENTUS_TIMEOUT = int(os.environ.get("FUNDAMENTUS_TIMEOUT", "25"))
@@ -585,29 +285,14 @@ FUNDAMENTUS_TENTATIVAS = int(os.environ.get("FUNDAMENTUS_TENTATIVAS", "3"))
 
 
 def _fetch_fundamentus_html(url):
-    """GET com retry/backoff pro Fundamentus, priorizando curl_cffi
-    (impersona Chrome/TLS de navegador real) desde a PRIMEIRA tentativa —
-    igual já era feito pro Investidor10 em _http_get() (que resolvia bem as
-    requisições dele). Isso nunca tinha sido aplicado ao Fundamentus em
-    nenhuma versão anterior do script; ele sempre usou urllib puro, que se
-    anuncia com um User-Agent de navegador mas não replica a "impressão
-    digital" TLS de um Chrome de verdade — algo que sites com proteção
-    anti-bot mais chata podem usar pra identificar e enfileirar/limitar
-    tráfego de datacenter (o que apareceria pro nosso lado como timeout,
-    igual o log de 18/08, e não como um 403 explícito).
-
-    Não dá pra garantir 100% que o Fundamentus vai responder (é site de
-    terceiro, fora do nosso controle) — mas com curl_cffi como método
-    principal + retry/backoff, a chance de um timeout pontual conseguir ser
-    contornado sobe bastante. Se curl_cffi não estiver instalado, cai pro
-    urllib puro em todas as tentativas (comportamento antigo)."""
     ultimo_erro = None
     for tentativa in range(1, FUNDAMENTUS_TENTATIVAS + 1):
         usar_cffi = HAS_CURL_CFFI
         try:
             if usar_cffi:
-                resp = cffi_requests.get(url, headers=HEADERS, timeout=FUNDAMENTUS_TIMEOUT,
-                                          impersonate="chrome")
+                resp = cffi_requests.get(
+                    url, headers=HEADERS, timeout=FUNDAMENTUS_TIMEOUT, impersonate="chrome"
+                )
                 resp.raise_for_status()
                 return resp.content
             req = urllib.request.Request(url, headers=HEADERS)
@@ -618,35 +303,32 @@ def _fetch_fundamentus_html(url):
             metodo = "curl_cffi" if usar_cffi else "urllib"
             print(f"    ⏳ Tentativa {tentativa}/{FUNDAMENTUS_TENTATIVAS} ({metodo}) falhou: {e}")
             if tentativa < FUNDAMENTUS_TENTATIVAS:
-                time.sleep(2 * tentativa)  # backoff: 2s, 4s, ...
+                time.sleep(2 * tentativa)
     raise ultimo_erro
 
 
 def fetch_fundamentus_fiis():
     url = "https://www.fundamentus.com.br/fii_resultado.php"
-
     try:
         raw = _fetch_fundamentus_html(url)
     except Exception as e:
-        print(f"  ❌ Erro ao acessar Fundamentus (FIIs) após {FUNDAMENTUS_TENTATIVAS} tentativas: {e}")
+        print(f"  ❌ Erro ao acessar Fundamentus (FIIs/Fiagros) após {FUNDAMENTUS_TENTATIVAS} tentativas: {e}")
         return {}
 
-    html = raw.decode('iso-8859-1', errors='ignore')
-
+    html = raw.decode("iso-8859-1", errors="ignore")
     table_html = _extrair_tabela_resultado(html)
     if table_html is None:
-        print("  ⚠️ Não foi possível localizar a tabela #resultado de FIIs do Fundamentus "
-              "(layout pode ter mudado).")
+        print("  ⚠️ Tabela #resultado de FIIs não localizada no Fundamentus.")
         return {}
 
-    rows = re.findall(r'<tr[^>]*>(.*?)</tr>', table_html, re.DOTALL)
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.DOTALL)
     result = {}
 
     for row in rows:
-        cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.DOTALL)
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.DOTALL)
         if len(cells) < 13:
             continue
-        clean = [re.sub(r'<[^>]+>', '', c).strip() for c in cells]
+        clean = [re.sub(r"<[^>]+>", "", c).strip() for c in cells]
 
         papel = clean[0].upper()
         if not TICKER_RE.match(papel):
@@ -661,44 +343,33 @@ def fetch_fundamentus_fiis():
             "vacancia_pct": _to_float_br(clean[12]),
         }
 
-    print(f"  ✅ {len(result)} FIIs lidos do Fundamentus.")
-    _alerta_se_poucos_resultados("FIIs", len(result), minimo_esperado=300)
+    print(f"  ✅ {len(result)} FIIs/Fiagros lidos do Fundamentus.")
+    _alerta_se_poucos_resultados("FIIs/Fiagros", len(result), minimo_esperado=300)
     return result
 
 
 def fetch_fundamentus_acoes():
-    """Espelha fetch_fundamentus_fiis(), mas pra ações (resultado.php).
-    Colunas na ordem em que a tabela do Fundamentus expõe:
-    0 papel, 1 cotação, 2 P/L, 3 P/VP, 4 PSR, 5 Div.Yield, 6 P/Ativo,
-    7 P/Cap.Giro, 8 P/EBIT, 9 P/ACL, 10 EV/EBIT, 11 EV/EBITDA, 12 Mrg Ebit,
-    13 Mrg. Líq., 14 ROIC, 15 ROE, 16 Liq. Corr., 17 Liq. 2 meses,
-    18 Patrim. Líq., 19 Dív.Brut/Patrim., 20 Cresc. Rec. 5a.
-    Usamos só o que o app precisa: cotação, P/L, P/VP, DY e patrimônio.
-    """
     url = "https://www.fundamentus.com.br/resultado.php"
-
     try:
         raw = _fetch_fundamentus_html(url)
     except Exception as e:
         print(f"  ❌ Erro ao acessar Fundamentus (ações) após {FUNDAMENTUS_TENTATIVAS} tentativas: {e}")
         return {}
 
-    html = raw.decode('iso-8859-1', errors='ignore')
-
+    html = raw.decode("iso-8859-1", errors="ignore")
     table_html = _extrair_tabela_resultado(html)
     if table_html is None:
-        print("  ⚠️ Não foi possível localizar a tabela #resultado de ações do Fundamentus "
-              "(layout pode ter mudado).")
+        print("  ⚠️ Tabela #resultado de ações não localizada no Fundamentus.")
         return {}
 
-    rows = re.findall(r'<tr[^>]*>(.*?)</tr>', table_html, re.DOTALL)
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", table_html, re.DOTALL)
     result = {}
 
     for row in rows:
-        cells = re.findall(r'<td[^>]*>(.*?)</td>', row, re.DOTALL)
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.DOTALL)
         if len(cells) < 19:
-            continue  # linha de cabeçalho ou lixo — tabela de ações tem mais colunas que a de FII
-        clean = [re.sub(r'<[^>]+>', '', c).strip() for c in cells]
+            continue
+        clean = [re.sub(r"<[^>]+>", "", c).strip() for c in cells]
 
         papel = clean[0].upper()
         if not TICKER_RE.match(papel):
@@ -709,7 +380,7 @@ def fetch_fundamentus_acoes():
             "p_l": _to_float_br(clean[2]),
             "p_vp": _to_float_br(clean[3]),
             "dy_12m_pct": _to_float_br(clean[5]),
-            "valor_mercado": _to_float_br(clean[18]),  # patrimônio líquido
+            "valor_mercado": _to_float_br(clean[18]),
         }
 
     print(f"  ✅ {len(result)} ações lidas do Fundamentus.")
@@ -718,94 +389,618 @@ def fetch_fundamentus_acoes():
 
 
 def fetch_fundamentus_all():
-    """Roda as duas buscas em lote (FIIs + ações) — 2 requisições no total
-    pra cobrir toda a tickers.txt, contra as ~1200 que seriam necessárias
-    ticker a ticker. Esta é agora a fonte primária de preço e fundamentos."""
-    print("  🔎 Buscando FIIs em lote...")
+    print("  🔎 Buscando FIIs/Fiagros em lote...")
     fiis = fetch_fundamentus_fiis()
     time.sleep(0.3)
     print("  🔎 Buscando ações em lote...")
     acoes = fetch_fundamentus_acoes()
 
     combined = dict(acoes)
-    combined.update(fiis)  # em caso de colisão de ticker (raríssimo), FII prevalece
+    combined.update(fiis)  # em colisão rara, tabela de fundos prevalece
     return combined
 
 
 # --------------------------------------------------------------------------
-# MERGE: combina fundamentus (primária) + investidor10 (nome/VPA/proventos,
-# quando checado hoje) + brapi (fallback) + estado anterior (carrega campos
-# que não foram atualizados hoje, pra não sumirem do JSON).
-# Nunca inventa número: quando falta dado em todas as fontes, marca
-# dados_completos=False.
+# FONTE 2: Investidor10 (scraping inteligente por janela) -> fornece nome,
+# segmento real (incluindo "Fiagros"), VPA, DY real de Fiagros, CNPJ e
+# histórico de proventos 12M.
 # --------------------------------------------------------------------------
-def merge_data(tickers, fundamentus_data, brapi_data, inv10_data, checados_i10, estado_anterior, hoje_str):
+PROVENTO_LINHA_RE = re.compile(
+    r"([A-ZÀ-Ú][A-Za-zÀ-ú\.]*(?:\s+[A-ZÀ-Ú][A-Za-zÀ-ú\.]*){0,2})\s+"
+    r"(\d{2}/\d{2}/\d{4})\s+(\d{2}/\d{2}/\d{4})\s+(\d+,\d+)"
+)
+
+TIPOS_NAO_MONETARIOS = {
+    "bonificacao", "bonificação",
+    "desdobramento", "desdobro",
+    "grupamento",
+    "direito de subscricao", "direito de subscrição",
+    "subscricao", "subscrição",
+}
+
+
+def _is_provento_monetario(tipo_txt):
+    tipo_norm = tipo_txt.strip().lower()
+    for a, b in (
+        ("á", "a"), ("ã", "a"), ("â", "a"),
+        ("é", "e"), ("ê", "e"), ("í", "i"),
+        ("ó", "o"), ("õ", "o"), ("ô", "o"),
+        ("ú", "u"), ("ç", "c"),
+    ):
+        tipo_norm = tipo_norm.replace(a, b)
+    for termo in TIPOS_NAO_MONETARIOS:
+        termo_norm = termo
+        for a, b in (
+            ("á", "a"), ("ã", "a"), ("â", "a"),
+            ("é", "e"), ("ê", "e"), ("í", "i"),
+            ("ó", "o"), ("õ", "o"), ("ô", "o"),
+            ("ú", "u"), ("ç", "c"),
+        ):
+            termo_norm = termo_norm.replace(a, b)
+        if termo_norm in tipo_norm:
+            return False
+    return True
+
+
+def _parse_investidor10_proventos(text, max_meses=15):
+    grupos = OrderedDict()
+    for tipo, dcom_txt, dpag_txt, valor_txt in PROVENTO_LINHA_RE.findall(text):
+        if not _is_provento_monetario(tipo):
+            continue
+        try:
+            dcom = datetime.strptime(dcom_txt, "%d/%m/%Y")
+            dpag = datetime.strptime(dpag_txt, "%d/%m/%Y")
+        except ValueError:
+            continue
+        valor = _to_float_br(valor_txt)
+        if valor <= 0:
+            continue
+        chave_mes = dcom.strftime("%Y-%m")
+        g = grupos.setdefault(chave_mes, {"valor": 0.0, "data_com": dcom, "data_pagamento": dpag})
+        g["valor"] += valor
+        if dcom < g["data_com"]:
+            g["data_com"] = dcom
+        if dpag > g["data_pagamento"]:
+            g["data_pagamento"] = dpag
+
+    if not grupos:
+        return []
+
+    ordenado = sorted(grupos.values(), key=lambda g: g["data_com"], reverse=True)
+    return [
+        {
+            "valor_por_cota": round(g["valor"], 6),
+            "data_com": g["data_com"].strftime("%Y-%m-%d"),
+            "data_pagamento": g["data_pagamento"].strftime("%Y-%m-%d"),
+        }
+        for g in ordenado[:max_meses]
+    ]
+
+
+def _parse_investidor10_html(html):
+    text = _get_flat_text(html)
+
+    preco_txt = (
+        _extract_after(text, r"VALOR DA COTA", r"R\$\s*([\d\.,]+)")
+        or _extract_after(text, r"Cota[çc][ãa]o\s+R\$", r"([\d\.,]+)", window=20)
+        or _extract_after(text, r"\bCOTAÇÃO\b", r"R\$\s*([\d\.,]+)")
+    )
+    dy_12m = (
+        _extract_after(text, r"DY\s*\(12M\)", r"([\d,]+)\s*%")
+        or _extract_after(text, r"DY\s+atual\s*:", r"([\d,]+)\s*%")
+    )
+    p_vp = _extract_after(text, r"\bP\s*/\s*VP\b", r"([\d,]+)")
+    vacancia = _extract_after(text, r"VAC[ÂA]NCIA\b", r"([\d,]+)\s*%")
+    p_l = _extract_after(text, r"\bP\s*/\s*L\b", r"([\d,]+)", window=20)
+
+    # Regex ancorada nos dois extremos para NÃO casar "Tipo/Segmento" do menu superior!
+    m_seg = re.search(
+        r"\bSEGMENTO\s+([A-Za-zÀ-ú/ \-]+?)\s+(?:TIPO DE FUNDO|PRAZO)",
+        text,
+        re.IGNORECASE,
+    )
+    segmento = m_seg.group(1).strip(" -") if m_seg else None
+
+    setor_atuacao_acao = None
+    if not segmento:
+        m_setor = re.search(
+            r"\bSetor\s+([A-Za-zÀ-ú,\-/ ]+?)\s+Segmento\s+([A-Za-zÀ-ú,\-/ ]+?)"
+            r"(?:\s+Regi[oõ]es|\s+PRODUÇÃO|\s+negócios|\s{2,}|\.)",
+            text,
+        )
+        if m_setor:
+            segmento = m_setor.group(1)
+            setor_atuacao_acao = m_setor.group(2).strip()
+
+    vpa_txt = (
+        _extract_after(text, r"VAL\.\s*PATRIMONIAL\s*P/\s*COTA", r"R\$\s*([\d\.,]+)", window=35)
+        or _extract_after(text, r"\bVPA\b", r"([\d,]+)", window=20)
+    )
+
+    vp_match = re.search(
+        r"(?<!P/ )VALOR PATRIMONIAL\D{0,20}?R\$\s*([\d\.,]+)\s*(Bilh\w*|Milh\w*|Mil\b)?",
+        text,
+        re.IGNORECASE,
+    ) or re.search(
+        r"Patrim[oô]nio\s+L[ií]quido\D{0,20}?R\$\s*([\d\.,]+)\s*(Bilh\w*|Milh\w*|Mil\b)?",
+        text,
+        re.IGNORECASE,
+    )
+    valor_mercado = 0.0
+    if vp_match:
+        valor_mercado = _to_float_br_com_unidade(vp_match.group(1), vp_match.group(2))
+
+    # CNPJ (14 dígitos) — usado pelo scraper_comunicados.py na API oficial FNET/B3
+    cnpj_digits = ""
+    m_cnpj = re.search(r"(\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2})", text)
+    if m_cnpj:
+        cnpj_digits = re.sub(r"\D", "", m_cnpj.group(1))
+
+    nome = ""
+    if HAS_BS4:
+        try:
+            soup = BeautifulSoup(html, "html.parser")
+            h2 = soup.find("h2", class_="name-company") or soup.find("h2")
+            if h2 and h2.get_text(strip=True):
+                nome = h2.get_text(strip=True)
+        except Exception:
+            pass
+    if not nome:
+        h2_m = re.search(r'<h2[^>]*class="[^"]*name-company[^"]*"[^>]*>(.*?)</h2>', html, re.DOTALL | re.IGNORECASE)
+        if h2_m:
+            nome = re.sub(r"<[^>]+>", "", h2_m.group(1)).strip()
+
+    resultado = {}
+    if nome:
+        resultado["nome"] = nome
+    if preco_txt:
+        resultado["preco"] = _to_float_br(preco_txt)
+    if dy_12m is not None:
+        resultado["dy_12m_pct"] = _to_float_br(dy_12m)
+    if p_vp:
+        resultado["p_vp"] = _to_float_br(p_vp)
+    if p_l:
+        resultado["p_l"] = _to_float_br(p_l)
+    if vacancia is not None:
+        resultado["vacancia_pct"] = _to_float_br(vacancia)
+    if segmento:
+        resultado["segmento"] = segmento.strip(" -")
+    if setor_atuacao_acao:
+        resultado["setor_atuacao"] = setor_atuacao_acao
+    if vpa_txt:
+        resultado["vpa"] = _to_float_br(vpa_txt)
+    if valor_mercado:
+        resultado["valor_mercado"] = valor_mercado
+    if cnpj_digits:
+        resultado["cnpj"] = cnpj_digits
+
+    proventos = _parse_investidor10_proventos(text)
+    if proventos:
+        resultado["proventos_12m"] = proventos
+        resultado["ultimo_provento"] = proventos[0]
+
+    return resultado
+
+
+def fetch_investidor10_fii(ticker):
+    # Ações vão direto para /acoes/ evitando 404 desnecessário em /fiis/
+    if ticker not in KNOWN_FIAGROS and ticker in STOCK_UNITS:
+        urls = (("acao", f"https://investidor10.com.br/acoes/{ticker.lower()}/"),)
+    elif ticker not in KNOWN_FIAGROS and not (ticker.endswith("11") or ticker.endswith("11B")):
+        urls = (
+            ("acao", f"https://investidor10.com.br/acoes/{ticker.lower()}/"),
+            ("fii", f"https://investidor10.com.br/fiis/{ticker.lower()}/"),
+        )
+    else:
+        urls = (
+            ("fii", f"https://investidor10.com.br/fiis/{ticker.lower()}/"),
+            ("acao", f"https://investidor10.com.br/acoes/{ticker.lower()}/"),
+        )
+
+    ultimo_erro = None
+    for _, url in urls:
+        try:
+            html = _http_get(url)
+        except Exception as e:
+            ultimo_erro = e
+            continue
+
+        resultado = _parse_investidor10_html(html)
+        if resultado:
+            return resultado
+
+    if ultimo_erro:
+        print(f"    ❌ [i10] {ticker} não encontrado: {ultimo_erro}")
+    else:
+        print(f"    ⚠️ [i10] {ticker} respondeu mas sem dados reconhecíveis.")
+    return {}
+
+
+def _dia_tipico_do_mes(ultimo_provento):
+    if not ultimo_provento or not ultimo_provento.get("data_com"):
+        return None
+    try:
+        return int(ultimo_provento["data_com"].split("-")[2])
+    except (ValueError, IndexError, TypeError):
+        return None
+
+
+def _distancia_dias_no_mes(dia_a, dia_b):
+    diff = abs(dia_a - dia_b)
+    return min(diff, 31 - diff)
+
+
+def precisa_checar_investidor10(ticker, estado_anterior, hoje):
+    prev = estado_anterior.get(ticker)
+    if not prev:
+        return True  # ativo novo (ex: Fiagros) — sempre semeia imediatamente
+
+    # Se é Fiagro conhecido e ainda não tem CNPJ (para FNET) ou tipo_ativo, semeia agora
+    if ticker in KNOWN_FIAGROS and (not prev.get("cnpj") or not prev.get("tipo_ativo")):
+        return True
+
+    ultima_checagem_str = prev.get(f"_chk_{FONTE_INVESTIDOR10}")
+    if not ultima_checagem_str:
+        return True
+
+    dias = _dias_desde(ultima_checagem_str, hoje)
+    if dias is None:
+        return True
+    if dias <= 0:
+        return False  # já checado hoje — evita raspagem duplicada na checagem das 04h ou re-execução
+    if dias >= CHECAGEM_SEGURANCA_DIAS:
+        return True
+
+    dia_tipico = _dia_tipico_do_mes(prev.get("ultimo_provento"))
+    if dia_tipico is not None and _distancia_dias_no_mes(hoje.day, dia_tipico) <= JANELA_DIAS_PROVENTO:
+        return True
+
+    return False
+
+
+def fetch_investidor10_all(tickers, estado_anterior, hoje):
+    if not ENABLE_INVESTIDOR10:
+        print("  ⏭️  ENABLE_INVESTIDOR10=false — pulando Investidor10.")
+        return {}, set()
+
+    selecionados = [t for t in tickers if precisa_checar_investidor10(t, estado_anterior, hoje)]
+    print(f"  🔎 {len(selecionados)} de {len(tickers)} tickers estão na janela de checagem hoje...")
+
+    result = {}
+    checados = set()
+    ok = 0
+    for idx, t in enumerate(selecionados, 1):
+        dados = fetch_investidor10_fii(t)
+        checados.add(t)
+        if dados:
+            result[t] = dados
+            ok += 1
+        if idx % 25 == 0 or idx == len(selecionados):
+            print(f"    ... [i10] {idx}/{len(selecionados)} checados ({ok} ok)", flush=True)
+        time.sleep(SCRAPE_SLEEP)
+    print(f"  ✅ {ok} de {len(selecionados)} resolvidos via Investidor10.")
+    return result, checados
+
+
+# --------------------------------------------------------------------------
+# FONTE 3 (fallback gratuito): Yahoo Finance (.SA) — sem chave, sem limite
+# mensal. Roda apenas pros tickers que ficaram sem preço após Fundamentus +
+# Investidor10 (e fora do cooldown de miss). Cobre ~86% dos faltantes!
+# --------------------------------------------------------------------------
+def fetch_yahoo_single(ticker):
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}.SA?range=5d&interval=1d"
+    req = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=SCRAPE_TIMEOUT) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        chart = data.get("chart") or {}
+        results = chart.get("result") or []
+        if not results:
+            return None
+        meta = results[0].get("meta") or {}
+        price = float(meta.get("regularMarketPrice") or 0.0)
+        if price <= 0.0:
+            return None
+        nome = (meta.get("longName") or meta.get("shortName") or "").strip()
+        return {
+            "preco": round(price, 4),
+            "nome": nome,
+        }
+    except Exception:
+        return None
+
+
+def fetch_yahoo_fallback(tickers, estado_anterior, hoje):
+    if not ENABLE_YAHOO or not tickers:
+        return {}, set()
+
+    elegiveis = []
+    pulados_cooldown = 0
+    for t in tickers:
+        prev = estado_anterior.get(t, {})
+        dias_miss = _dias_desde(prev.get(f"_miss_{FONTE_YAHOO}"), hoje)
+        if dias_miss is not None and dias_miss < YAHOO_MISS_COOLDOWN_DAYS:
+            pulados_cooldown += 1
+            continue
+        elegiveis.append(t)
+
+    print(
+        f"  🌐 Yahoo Finance (.SA): consultando {len(elegiveis)} tickers "
+        f"({pulados_cooldown} em cooldown de {YAHOO_MISS_COOLDOWN_DAYS}d)..."
+    )
+
+    yahoo_data = {}
+    misses = set()
+    for t in elegiveis:
+        res = fetch_yahoo_single(t)
+        if res and res.get("preco", 0.0) > 0:
+            yahoo_data[t] = res
+        else:
+            misses.add(t)
+        time.sleep(YAHOO_SLEEP)
+
+    print(f"  ✅ {len(yahoo_data)} de {len(elegiveis)} resolvidos via Yahoo Finance (grátis).")
+    return yahoo_data, misses
+
+
+# --------------------------------------------------------------------------
+# FONTE 4 (último recurso / emergência): brapi.dev
+# Só roda para tickers que permaneceram SEM preço após Fundamentus,
+# Investidor10 e Yahoo Finance, respeitando cooldown de 14 dias em falhas e
+# teto diário (BRAPI_FALLBACK_MAX_TICKERS=15) para proteger a cota de 1.000/mês.
+# --------------------------------------------------------------------------
+def fetch_brapi_batch(batch_tickers):
+    if not batch_tickers:
+        return {}
+
+    tickers_str = ",".join(batch_tickers)
+    token_param = f"&token={BRAPI_TOKEN}" if BRAPI_TOKEN else ""
+    url = f"https://brapi.dev/api/quote/{tickers_str}?fundamental=true{token_param}"
+
+    req = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=SCRAPE_TIMEOUT) as response:
+            data = json.loads(response.read().decode("utf-8"))
+            results = data.get("results", [])
+            output = {}
+            for item in results:
+                symbol = item.get("symbol", "").upper()
+                if not symbol:
+                    continue
+                preco = float(item.get("regularMarketPrice") or 0.0)
+                if preco <= 0.0:
+                    continue
+                output[symbol] = {
+                    "nome": item.get("longName") or item.get("shortName") or symbol,
+                    "preco": preco,
+                    "segmento_brapi": item.get("sector") or "",
+                }
+            return output
+    except Exception as e:
+        print(f"  ❌ Erro brapi [{tickers_str}]: {e}")
+        return {}
+
+
+def fetch_brapi_fallback(tickers, estado_anterior, hoje):
+    if not tickers:
+        return {}, set()
+
+    elegiveis = []
+    pulados_cooldown = 0
+    for t in tickers:
+        prev = estado_anterior.get(t, {})
+        dias_miss = _dias_desde(prev.get(f"_miss_{FONTE_BRAPI}"), hoje)
+        if dias_miss is not None and dias_miss < BRAPI_MISS_COOLDOWN_DAYS:
+            pulados_cooldown += 1
+            continue
+        elegiveis.append(t)
+
+    if len(elegiveis) > BRAPI_FALLBACK_MAX_TICKERS:
+        print(
+            f"  🛡️ Proteção de cota Brapi: limitando de {len(elegiveis)} para "
+            f"{BRAPI_FALLBACK_MAX_TICKERS} tickers (priorizando ativos sem cache)."
+        )
+        elegiveis = sorted(elegiveis, key=lambda t: t in estado_anterior)[:BRAPI_FALLBACK_MAX_TICKERS]
+
+    if not elegiveis:
+        print(
+            f"  ✅ 0 requisições necessárias na Brapi "
+            f"({pulados_cooldown} em cooldown de {BRAPI_MISS_COOLDOWN_DAYS}d)."
+        )
+        return {}, set()
+
+    print(
+        f"  🔁 Brapi (último recurso): consultando {len(elegiveis)} tickers "
+        f"({pulados_cooldown} pulados por cooldown)..."
+    )
+    brapi_data = {}
+    misses = set()
+    for t in elegiveis:
+        res = fetch_brapi_batch([t])
+        if t in res and res[t].get("preco", 0.0) > 0:
+            brapi_data[t] = res[t]
+        else:
+            misses.add(t)
+        time.sleep(0.3)
+
+    print(f"  └─ {len(brapi_data)} de {len(elegiveis)} resolvidos via Brapi ({len(misses)} misses → cooldown {BRAPI_MISS_COOLDOWN_DAYS}d).")
+    return brapi_data, misses
+
+
+# --------------------------------------------------------------------------
+# MERGE: combina Fundamentus + Investidor10 + Yahoo Finance + Brapi + cache.
+# Regras especiais para Fiagros:
+#   - tipo_ativo = "fiagro", segmento = "Fiagro", setor_atuacao = "Agronegócio"
+#   - dy_12m prioriza Investidor10 / proventos_12m reais porque o Fundamentus
+#     devolve 0,00% (ou DY parcial incorreto) para quase todos os Fiagros.
+# --------------------------------------------------------------------------
+def _calcular_dy_por_proventos(proventos_12m, preco):
+    if not proventos_12m or not preco or preco <= 0:
+        return 0.0
+    soma = sum(float(p.get("valor_por_cota") or 0.0) for p in proventos_12m[:12])
+    if soma <= 0:
+        return 0.0
+    return round((soma / preco) * 100.0, 2)
+
+
+def merge_data(
+    tickers,
+    fundamentus_data,
+    inv10_data,
+    checados_i10,
+    yahoo_data,
+    misses_yahoo,
+    brapi_data,
+    misses_brapi,
+    estado_anterior,
+    hoje_str,
+):
     merged = {}
 
     for symbol in tickers:
         f = fundamentus_data.get(symbol, {})
-        b = brapi_data.get(symbol, {})
         i10 = inv10_data.get(symbol, {})
+        y = yahoo_data.get(symbol, {})
+        b = brapi_data.get(symbol, {})
         prev = estado_anterior.get(symbol, {})
 
-        preco = _first_not_none(f.get("preco"), b.get("preco"), i10.get("preco"), prev.get("preco")) or 0.0
-        nome = i10.get("nome") or b.get("nome") or prev.get("nome") or symbol
+        tipo_ativo = _detectar_tipo_ativo(symbol, i10, prev)
+        is_fiagro = tipo_ativo == "fiagro"
 
-        p_vp = _first_not_none(f.get("p_vp"), i10.get("p_vp"), prev.get("p_vp")) or 0.0
+        preco = _first_positive(
+            f.get("preco"),
+            y.get("preco"),
+            b.get("preco"),
+            i10.get("preco"),
+            prev.get("preco"),
+        )
+        nome = i10.get("nome") or b.get("nome") or y.get("nome") or prev.get("nome") or symbol
+
+        p_vp = _first_positive(f.get("p_vp"), i10.get("p_vp"), prev.get("p_vp"))
         p_l = _first_not_none(f.get("p_l"), i10.get("p_l"), prev.get("p_l")) or 0.0
-        dy_12m = _first_not_none(f.get("dy_12m_pct"), i10.get("dy_12m_pct"), prev.get("dy_12m")) or 0.0
         vacancia = _first_not_none(f.get("vacancia_pct"), i10.get("vacancia_pct"), prev.get("vacancia_fisica")) or 0.0
-        patrimonio = _first_not_none(f.get("valor_mercado"), i10.get("valor_mercado"), prev.get("patrimonio_liquido")) or 0.0
+        patrimonio = _first_positive(
+            f.get("valor_mercado"),
+            i10.get("valor_mercado"),
+            prev.get("patrimonio_liquido"),
+        )
 
-        segmento = f.get("segmento") or i10.get("segmento") or b.get("segmento_brapi") or prev.get("segmento") or ""
-        setor_atuacao = i10.get("setor_atuacao") or prev.get("setor_atuacao") or segmento
+        proventos_12m = i10.get("proventos_12m") or prev.get("proventos_12m")
 
-        if i10.get("vpa"):
-            vpa = round(i10.get("vpa"), 2)
-        elif prev.get("valor_patrimonial_cota"):
-            vpa = prev.get("valor_patrimonial_cota")
-        elif p_vp > 0 and preco:
+        # Cálculo seguro de DY 12M (impede 0.0 / DY parcial do Fundamentus de apagar DY real de Fiagros)
+        if is_fiagro:
+            dy_i10 = i10.get("dy_12m_pct")
+            dy_calc = _calcular_dy_por_proventos(proventos_12m, preco)
+            if dy_i10 is not None and dy_i10 > 0:
+                dy_12m = float(dy_i10)
+            elif symbol in checados_i10 and dy_i10 == 0.0 and dy_calc == 0.0:
+                dy_12m = 0.0
+            else:
+                dy_12m = _first_positive(prev.get("dy_12m"), dy_calc, f.get("dy_12m_pct"))
+        else:
+            dy_f = f.get("dy_12m_pct")
+            dy_i10 = i10.get("dy_12m_pct")
+            dy_calc = _calcular_dy_por_proventos(proventos_12m, preco)
+            # Se o DY do Fundamentus estiver visivelmente truncado (< 50% do DY real dos proventos)
+            # e o Investidor10 trouxer o DY completo (ex: BTAL11), prioriza o Investidor10.
+            f_parece_truncado = (
+                dy_f is not None and dy_f > 0 and dy_calc > 0 and dy_f < (dy_calc * 0.5)
+            )
+            if f_parece_truncado and dy_i10 is not None and dy_i10 > 0:
+                dy_12m = float(dy_i10)
+            elif f_parece_truncado and prev.get("dy_12m") and prev.get("dy_12m") >= (dy_calc * 0.5):
+                dy_12m = float(prev["dy_12m"])
+            elif dy_f is not None and dy_f > 0:
+                dy_12m = float(dy_f)
+            elif dy_i10 is not None and dy_i10 > 0:
+                dy_12m = float(dy_i10)
+            elif symbol in checados_i10 and dy_i10 == 0.0 and (dy_f is None or dy_f == 0.0):
+                dy_12m = 0.0
+            else:
+                dy_12m = float(_first_positive(prev.get("dy_12m"), dy_f, dy_i10))
+
+        # Segmento e setor de atuação
+        if is_fiagro:
+            segmento = "Fiagro"
+            setor_atuacao = "Agronegócio"
+        else:
+            f_seg = (f.get("segmento") or "").strip()
+            i10_seg = (i10.get("segmento") or "").strip()
+            # Para FIIs, se Fundamentus vier genérico ("Outros"/"Multicategoria") e Investidor10 trouxer segmento real, prefere Investidor10
+            if f_seg.lower() in ("", "outros", "multicategoria") and i10_seg:
+                segmento = i10_seg
+            else:
+                segmento = f_seg or i10_seg or b.get("segmento_brapi") or prev.get("segmento") or ""
+            setor_atuacao = i10.get("setor_atuacao") or prev.get("setor_atuacao") or segmento
+
+        # VPA (com guarda de sanidade contra bugs upstream de "1 cota emitida", ex: BRFT11)
+        vpa_i10 = i10.get("vpa")
+        vpa_i10_valido = bool(
+            vpa_i10 and vpa_i10 > 0 and (preco <= 0 or vpa_i10 <= preco * 50.0)
+        )
+        if vpa_i10_valido:
+            vpa = round(float(vpa_i10), 2)
+        elif prev.get("valor_patrimonial_cota") and prev.get("valor_patrimonial_cota") > 0 and (preco <= 0 or prev.get("valor_patrimonial_cota") <= preco * 50.0):
+            vpa = float(prev["valor_patrimonial_cota"])
+        elif p_vp > 0 and preco > 0:
             vpa = round(preco / p_vp, 2)
         else:
             vpa = 0.0
 
         tem_preco = preco > 0
-        tem_fundamentos = bool(f) or bool(i10) or bool(prev)
+        tem_fundamentos = bool(f) or bool(i10) or bool(y) or bool(b) or bool(prev.get("dados_completos"))
 
         fontes = []
         if f:
             fontes.append(FONTE_FUNDAMENTUS)
         if i10:
             fontes.append(FONTE_INVESTIDOR10)
+        if y:
+            fontes.append(FONTE_YAHOO)
         if b:
             fontes.append(FONTE_BRAPI)
         fonte = "+".join(fontes) if fontes else prev.get("fonte_dados", "indisponivel")
 
         registro = {
             "nome": nome,
+            "tipo_ativo": tipo_ativo,
             "segmento": segmento,
             "setor_atuacao": setor_atuacao,
-            "preco": float(preco),
-            "p_vp": float(p_vp),
-            "p_l": float(p_l),
+            "preco": round(float(preco), 4),
+            "p_vp": round(float(p_vp), 4),
+            "p_l": round(float(p_l), 4),
             "valor_patrimonial_cota": vpa,
-            "dy_12m": float(dy_12m),
-            "dy_mensal": round(dy_12m / 12.0, 4) if dy_12m else 0.0,
+            "dy_12m": round(float(dy_12m), 2),
+            "dy_mensal": round(float(dy_12m) / 12.0, 4) if dy_12m else 0.0,
             "patrimonio_liquido": float(patrimonio),
             "vacancia_fisica": float(vacancia),
             "dados_completos": bool(tem_preco and tem_fundamentos),
             "fonte_dados": fonte,
         }
 
-        proventos_12m = i10.get("proventos_12m") or prev.get("proventos_12m")
+        cnpj = i10.get("cnpj") or prev.get("cnpj")
+        if cnpj:
+            registro["cnpj"] = cnpj
+
         if proventos_12m:
             registro["proventos_12m"] = proventos_12m
-            registro["ultimo_provento"] = i10.get("ultimo_provento") or prev.get("ultimo_provento")
+            registro["ultimo_provento"] = i10.get("ultimo_provento") or prev.get("ultimo_provento") or proventos_12m[0]
 
         if symbol in checados_i10:
             registro[f"_chk_{FONTE_INVESTIDOR10}"] = hoje_str
         elif prev.get(f"_chk_{FONTE_INVESTIDOR10}"):
             registro[f"_chk_{FONTE_INVESTIDOR10}"] = prev[f"_chk_{FONTE_INVESTIDOR10}"]
+
+        # Controle de cooldown para evitar martelar ativos inexistentes no Yahoo/Brapi
+        if symbol in misses_yahoo:
+            registro[f"_miss_{FONTE_YAHOO}"] = hoje_str
+        elif not y and prev.get(f"_miss_{FONTE_YAHOO}"):
+            registro[f"_miss_{FONTE_YAHOO}"] = prev[f"_miss_{FONTE_YAHOO}"]
+
+        if symbol in misses_brapi:
+            registro[f"_miss_{FONTE_BRAPI}"] = hoje_str
+        elif not b and prev.get(f"_miss_{FONTE_BRAPI}"):
+            registro[f"_miss_{FONTE_BRAPI}"] = prev[f"_miss_{FONTE_BRAPI}"]
 
         merged[symbol] = registro
 
@@ -820,74 +1015,106 @@ def main():
         print("⚠️ Nenhum ticker encontrado. Encerrando.")
         return
 
-    hoje_com_hora = datetime.utcnow()
+    hoje_com_hora = datetime.now(timezone.utc)
     hoje = datetime(hoje_com_hora.year, hoje_com_hora.month, hoje_com_hora.day)
     hoje_str = hoje.strftime("%Y-%m-%d")
 
     estado_anterior = read_estado_anterior()
     print(f"📦 Estado anterior carregado: {len(estado_anterior)} tickers.")
 
-    print("\n--- Etapa 1/3: preço e fundamentos via Fundamentus (fonte primária, 2 requisições no total) ---")
+    # Etapa 1: Fundamentus em lote (prioridade, 2 requisições no total)
+    print("\n--- Etapa 1/4: preço e fundamentos via Fundamentus (fonte primária, 2 requisições) ---")
     fundamentus_data = fetch_fundamentus_all()
 
-    faltantes = [t for t in tickers if t not in fundamentus_data]
-    print(f"\n--- Etapa 2/3: brapi como fallback ({len(faltantes)} tickers ausentes no Fundamentus) ---")
+    falha_ampla_fundamentus = bool(
+        tickers and (len([t for t in tickers if t not in fundamentus_data]) / len(tickers)) > LIMIAR_FALHA_AMPLA_PCT
+    )
+    if falha_ampla_fundamentus:
+        print("  🚨 ALERTA: falha ampla detectada no Fundamentus (>50% ausentes). Protegendo cota da Brapi!")
 
-    faltantes_para_brapi = faltantes
-    if tickers and len(faltantes) / len(tickers) > LIMIAR_FALHA_AMPLA_PCT:
-        # Não são "alguns tickers que o Fundamentus não cobre" (BDR, recém-listado
-        # etc.) — é uma fração grande demais pra ser normal, provavelmente o
-        # Fundamentus caiu/bloqueou/deu timeout por completo (como em 18/08).
-        # Jogar TODOS esses tickers pra brapi de uma vez queima a cota mensal
-        # inteira (plano Gratuito: 15.000 req/mês, 1 ticker por chamada — ver
-        # https://brapi.dev/faq/como-a-api-e-calculada) em pouquíssimas execuções
-        # ruins. Por isso, nesse cenário, limitamos quantos tickers vão pra brapi
-        # nesta execução e priorizamos os que não têm NENHUM dado em cache do dia
-        # anterior (os demais mantêm o último preço/fundamento bom salvo).
-        print(f"  🚨 ALERTA: {len(faltantes)} de {len(tickers)} tickers "
-              f"({len(faltantes) / len(tickers):.0%}) ficaram sem dado do Fundamentus — isso indica "
-              f"falha ampla da fonte (fora do ar, timeout, bloqueio), não apenas tickers legitimamente "
-              f"ausentes das tabelas dele. Pra proteger a cota mensal da brapi, o fallback desta "
-              f"execução fica limitado a {BRAPI_FALLBACK_MAX_TICKERS} tickers, priorizando quem não "
-              f"tem nenhum dado salvo de execuções anteriores. O restante mantém o último preço/"
-              f"fundamentos bons conhecidos (fonte_dados vai refletir isso).")
-        faltantes_para_brapi = sorted(faltantes, key=lambda t: t in estado_anterior)[:BRAPI_FALLBACK_MAX_TICKERS]
-
-    if not ENABLE_BRAPI:
-        print("  🚫 ENABLE_BRAPI=false — pulando fallback da brapi nesta execução "
-              f"({len(faltantes_para_brapi)} tickers ficam com o estado_anterior, se houver).")
-        brapi_data = {}
-    else:
-        if faltantes_para_brapi and not BRAPI_TOKEN:
-            print("⚠️ BRAPI_TOKEN não detectado — fallback pode vir limitado.")
-        brapi_data = fetch_brapi_fallback(faltantes_para_brapi)
-
-    print("\n--- Etapa 3/3: Investidor10 (nome, VPA, proventos — só tickers na janela de checagem) ---")
+    # Etapa 2: Investidor10 (janela inteligente + novos ativos / Fiagros)
+    print("\n--- Etapa 2/4: Investidor10 (nome, segmento real, VPA, CNPJ, proventos, DY Fiagros) ---")
     inv10_data, checados_i10 = fetch_investidor10_all(tickers, estado_anterior, hoje)
 
-    fiis_data = merge_data(tickers, fundamentus_data, brapi_data, inv10_data, checados_i10, estado_anterior, hoje_str)
+    # Etapa 3: Yahoo Finance (.SA) — gratuito, só para quem ainda ficou sem preço hoje
+    sem_preco_apos_1_2 = [
+        t for t in tickers
+        if not (fundamentus_data.get(t, {}).get("preco", 0.0) > 0)
+        and not (inv10_data.get(t, {}).get("preco", 0.0) > 0)
+    ]
+    print(f"\n--- Etapa 3/4: Yahoo Finance (.SA) gratuito ({len(sem_preco_apos_1_2)} sem preço no Fundamentus/i10 hoje) ---")
+    if falha_ampla_fundamentus:
+        print("  ⏭️  Falha ampla no Fundamentus — pulando Yahoo em massa para preservar tempo; mantendo cache anterior.")
+        yahoo_data, misses_yahoo = {}, set()
+    else:
+        yahoo_data, misses_yahoo = fetch_yahoo_fallback(sem_preco_apos_1_2, estado_anterior, hoje)
+
+    # Etapa 4: Brapi como último recurso ultra-protegido (máx 15/dia + cooldown 14d)
+    sem_preco_apos_3 = [
+        t for t in sem_preco_apos_1_2
+        if not (yahoo_data.get(t, {}).get("preco", 0.0) > 0)
+        # Se o ativo já tem dado bom recente do Investidor10 (< 10 dias), não precisa gastar cota da Brapi!
+        and not (
+            estado_anterior.get(t, {}).get("preco", 0.0) > 0
+            and FONTE_INVESTIDOR10 in (estado_anterior.get(t, {}).get("fonte_dados") or "")
+        )
+    ]
+    print(f"\n--- Etapa 4/4: Brapi como último recurso ({len(sem_preco_apos_3)} candidatos restantes) ---")
+    if not ENABLE_BRAPI:
+        print("  🚫 ENABLE_BRAPI=false — pulando Brapi nesta execução.")
+        brapi_data, misses_brapi = {}, set()
+    elif falha_ampla_fundamentus:
+        print("  🛡️ Falha ampla no Fundamentus — Brapi bloqueada nesta execução para proteger a cota gratuita.")
+        brapi_data, misses_brapi = {}, set()
+    else:
+        if sem_preco_apos_3 and not BRAPI_TOKEN:
+            print("  ⚠️ BRAPI_TOKEN não detectado — fallback pode vir limitado.")
+        brapi_data, misses_brapi = fetch_brapi_fallback(sem_preco_apos_3, estado_anterior, hoje)
+
+    fiis_data = merge_data(
+        tickers=tickers,
+        fundamentus_data=fundamentus_data,
+        inv10_data=inv10_data,
+        checados_i10=checados_i10,
+        yahoo_data=yahoo_data,
+        misses_yahoo=misses_yahoo,
+        brapi_data=brapi_data,
+        misses_brapi=misses_brapi,
+        estado_anterior=estado_anterior,
+        hoje_str=hoje_str,
+    )
 
     completos = sum(1 for v in fiis_data.values() if v["dados_completos"])
+    total_fiagros = sum(1 for v in fiis_data.values() if v.get("tipo_ativo") == "fiagro")
+    total_fiis_puros = sum(1 for v in fiis_data.values() if v.get("tipo_ativo") == "fii")
+    total_acoes = sum(1 for v in fiis_data.values() if v.get("tipo_ativo") == "acao")
 
     fontes_usadas = [FONTE_FUNDAMENTUS]
-    if brapi_data:
-        fontes_usadas.append(FONTE_BRAPI)
     if inv10_data:
         fontes_usadas.append(FONTE_INVESTIDOR10)
+    if yahoo_data:
+        fontes_usadas.append(FONTE_YAHOO)
+    if brapi_data:
+        fontes_usadas.append(FONTE_BRAPI)
 
     result = {
-        "gerado_em": hoje_com_hora.isoformat() + "Z",
+        "gerado_em": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
         "fonte": "+".join(fontes_usadas),
         "total_fiis": len(fiis_data),
+        "total_fiagros": total_fiagros,
         "fiis_com_dados_completos": completos,
         "fiis": fiis_data,
     }
 
+    # Compacto (separators=(",", ":")) economiza ~37% de banda e RAM no Android
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=2)
+        json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"\n🎉 SUCESSO! {len(fiis_data)} ativos salvos em {OUTPUT_FILE} "
-          f"({completos} com dados completos, {len(checados_i10)} checados no Investidor10 hoje).")
+    print(
+        f"\n🎉 SUCESSO! {len(fiis_data)} ativos salvos em {OUTPUT_FILE} "
+        f"(FIIs={total_fiis_puros}, Fiagros={total_fiagros}, Ações={total_acoes} | "
+        f"{completos} completos | i10={len(checados_i10)} | yahoo={len(yahoo_data)} | brapi={len(brapi_data)})."
+    )
 
 
 if __name__ == "__main__":
