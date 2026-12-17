@@ -21,9 +21,11 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
       - name: Executar Script de Comunicados
-        run: |
-          python scripts/scraper_comunicados.py
+        run: python -u scripts/scraper_comunicados.py
 
       - name: Salvar alterações no GitHub
         run: |
