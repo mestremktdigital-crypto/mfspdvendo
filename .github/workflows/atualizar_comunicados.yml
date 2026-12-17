@@ -1,10 +1,13 @@
-name: Atualizar Comunicados de FIIs
+name: Atualizar Comunicados (FIIs e Fiagros)
+
 on:
   schedule:
-    # Executa de segunda a sexta às 18:00 (Horário de Brasília).
-    # BRT = UTC-3 sem horário de verão -> 18:00 BRT = 21:00 UTC do mesmo dia.
+    # Executa de segunda a sexta às 18:00 BRT (21:00 UTC).
     - cron: '0 21 * * 1-5'
-  workflow_dispatch: # Permite disparar manualmente
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   update-comunicados:
@@ -27,4 +30,4 @@ jobs:
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
           git add comunicados.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "bot: atualização comunicados FIIs [skip ci]" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "bot: atualização comunicados FIIs/Fiagros [skip ci]" && git push)
