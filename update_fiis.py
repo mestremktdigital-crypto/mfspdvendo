@@ -2,6 +2,7 @@ import os
 import re
 import json
 import time
+import random
 import urllib.request
 import urllib.error
 from datetime import datetime, timezone
@@ -33,8 +34,11 @@ ENABLE_BRAPI = os.environ.get("ENABLE_BRAPI", "true").strip().lower() != "false"
 TICKERS_FILE = "tickers.txt"
 OUTPUT_FILE = "fiis.json"
 SCRAPE_TIMEOUT = 15
-SCRAPE_SLEEP = 0.4  # intervalo entre requisições pro Investidor10
-YAHOO_SLEEP = 0.12  # intervalo curto para Yahoo Finance (.SA)
+SCRAPE_SLEEP_MIN = float(os.environ.get("SCRAPE_SLEEP_MIN", "0.45"))
+SCRAPE_SLEEP_MAX = float(os.environ.get("SCRAPE_SLEEP_MAX", "0.95"))
+YAHOO_SLEEP_MIN = float(os.environ.get("YAHOO_SLEEP_MIN", "0.15"))
+YAHOO_SLEEP_MAX = float(os.environ.get("YAHOO_SLEEP_MAX", "0.35"))
+MAX_CONSECUTIVE_BLOCKS = int(os.environ.get("MAX_CONSECUTIVE_BLOCKS", "5"))
 
 # --------------------------------------------------------------------------
 # Janela de checagem do Investidor10:
@@ -88,14 +92,71 @@ STOCK_UNITS = {
     "IGTI11", "BFRE11", "PTCA11",
 }
 
+# Cabeçalhos mínimos para curl_cffi: preserva User-Agent e Sec-CH-UA nativos
+# do perfil TLS impersonado (zero divergência TLS vs UA).
+CFFI_HTML_HEADERS = {
+    "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+}
+
+CFFI_JSON_HEADERS = {
+    "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Accept": "application/json,text/plain,*/*",
+}
+
+# Fallback completo para urllib quando curl_cffi não estiver instalado.
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     ),
-    "Accept-Language": "pt-BR,pt;q=0.9",
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+    "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
 }
+
+SOFT_BLOCK_MARKERS = (
+    "<title>just a moment...</title>",
+    "attention required! | cloudflare",
+    "cf-browser-verification",
+    "challenge-platform",
+    "enable javascript and cookies to continue",
+    "access denied",
+    "too many requests",
+)
+
+
+class BlockedError(Exception):
+    """Sinaliza bloqueio temporário / rate-limit (403/429/503 ou página de desafio WAF)."""
+    def __init__(self, message, status_code=None):
+        super().__init__(message)
+        self.status_code = status_code
+
+
+def _new_session():
+    if HAS_CURL_CFFI:
+        return cffi_requests.Session(impersonate="chrome")
+    return None
+
+
+def _close_session(session):
+    if session is not None:
+        try:
+            session.close()
+        except Exception:
+            pass
+
+
+def _is_soft_block_html(html, status_code=200):
+    if status_code in (403, 429, 503):
+        return True
+    if not html or len(html.strip()) < 500:
+        return True
+    low = html[:8000].lower()
+    return any(marker in low for marker in SOFT_BLOCK_MARKERS)
+
+
+def _sleep_jitter(low, high):
+    time.sleep(random.uniform(low, high))
 
 # Formato de ticker B3: 1 letra + 3 alfanuméricos + 1-2 dígitos + opcional 1 letra
 # Corrige o bug anterior que rejeitava B3SA3, SPG211 e G2DI33.
@@ -239,15 +300,40 @@ def _extract_after(text, label_pattern, value_pattern, window=300):
     return v.group(1) if v else None
 
 
-def _http_get(url, use_curl_cffi=True):
+def _http_get(url, session=None, referer="", use_curl_cffi=True):
     if use_curl_cffi and HAS_CURL_CFFI:
-        resp = cffi_requests.get(url, headers=HEADERS, timeout=SCRAPE_TIMEOUT, impersonate="chrome")
-        resp.raise_for_status()
-        return resp.text
-    req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=SCRAPE_TIMEOUT) as response:
-        raw = response.read()
-    return raw.decode("utf-8", errors="ignore")
+        hdrs = dict(CFFI_HTML_HEADERS)
+        if referer:
+            hdrs["Referer"] = referer
+        if session is not None:
+            resp = session.get(url, headers=hdrs, timeout=SCRAPE_TIMEOUT)
+        else:
+            resp = cffi_requests.get(url, headers=hdrs, timeout=SCRAPE_TIMEOUT, impersonate="chrome")
+        status = getattr(resp, "status_code", 200)
+        if status in (403, 429, 503):
+            raise BlockedError(f"HTTP {status}", status_code=status)
+        if status >= 400:
+            raise urllib.error.HTTPError(url, status, f"HTTP {status}", hdrs, None)
+        text = resp.text
+        if _is_soft_block_html(text, status):
+            raise BlockedError("Desafio WAF/Cloudflare ou resposta bloqueada", status_code=status)
+        return text
+
+    hdrs = dict(HEADERS)
+    if referer:
+        hdrs["Referer"] = referer
+    req = urllib.request.Request(url, headers=hdrs)
+    try:
+        with urllib.request.urlopen(req, timeout=SCRAPE_TIMEOUT) as response:
+            raw = response.read()
+            text = raw.decode("utf-8", errors="ignore")
+            if _is_soft_block_html(text, 200):
+                raise BlockedError("Desafio WAF/Cloudflare ou resposta bloqueada", status_code=200)
+            return text
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 429, 503):
+            raise BlockedError(f"HTTP {e.code}", status_code=e.code)
+        raise
 
 
 # --------------------------------------------------------------------------
@@ -284,18 +370,29 @@ FUNDAMENTUS_TIMEOUT = int(os.environ.get("FUNDAMENTUS_TIMEOUT", "25"))
 FUNDAMENTUS_TENTATIVAS = int(os.environ.get("FUNDAMENTUS_TENTATIVAS", "3"))
 
 
-def _fetch_fundamentus_html(url):
+def _fetch_fundamentus_html(url, session=None):
     ultimo_erro = None
     for tentativa in range(1, FUNDAMENTUS_TENTATIVAS + 1):
         usar_cffi = HAS_CURL_CFFI
         try:
             if usar_cffi:
-                resp = cffi_requests.get(
-                    url, headers=HEADERS, timeout=FUNDAMENTUS_TIMEOUT, impersonate="chrome"
-                )
+                hdrs = {**CFFI_HTML_HEADERS, "Referer": "https://www.fundamentus.com.br/"}
+                if session is not None:
+                    resp = session.get(url, headers=hdrs, timeout=FUNDAMENTUS_TIMEOUT)
+                else:
+                    resp = cffi_requests.get(
+                        url, headers=hdrs, timeout=FUNDAMENTUS_TIMEOUT, impersonate="chrome"
+                    )
+                status = getattr(resp, "status_code", 200)
+                if status in (403, 429, 503):
+                    raise BlockedError(f"HTTP {status}", status_code=status)
                 resp.raise_for_status()
-                return resp.content
-            req = urllib.request.Request(url, headers=HEADERS)
+                raw = resp.content
+                if _is_soft_block_html(raw.decode("iso-8859-1", errors="ignore"), status):
+                    raise BlockedError("Página de bloqueio/WAF no Fundamentus", status_code=status)
+                return raw
+            hdrs = {**HEADERS, "Referer": "https://www.fundamentus.com.br/"}
+            req = urllib.request.Request(url, headers=hdrs)
             with urllib.request.urlopen(req, timeout=FUNDAMENTUS_TIMEOUT) as response:
                 return response.read()
         except Exception as e:
@@ -303,14 +400,14 @@ def _fetch_fundamentus_html(url):
             metodo = "curl_cffi" if usar_cffi else "urllib"
             print(f"    ⏳ Tentativa {tentativa}/{FUNDAMENTUS_TENTATIVAS} ({metodo}) falhou: {e}")
             if tentativa < FUNDAMENTUS_TENTATIVAS:
-                time.sleep(2 * tentativa)
+                time.sleep(2 * tentativa + random.uniform(0.2, 0.8))
     raise ultimo_erro
 
 
-def fetch_fundamentus_fiis():
+def fetch_fundamentus_fiis(session=None):
     url = "https://www.fundamentus.com.br/fii_resultado.php"
     try:
-        raw = _fetch_fundamentus_html(url)
+        raw = _fetch_fundamentus_html(url, session=session)
     except Exception as e:
         print(f"  ❌ Erro ao acessar Fundamentus (FIIs/Fiagros) após {FUNDAMENTUS_TENTATIVAS} tentativas: {e}")
         return {}
@@ -348,10 +445,10 @@ def fetch_fundamentus_fiis():
     return result
 
 
-def fetch_fundamentus_acoes():
+def fetch_fundamentus_acoes(session=None):
     url = "https://www.fundamentus.com.br/resultado.php"
     try:
-        raw = _fetch_fundamentus_html(url)
+        raw = _fetch_fundamentus_html(url, session=session)
     except Exception as e:
         print(f"  ❌ Erro ao acessar Fundamentus (ações) após {FUNDAMENTUS_TENTATIVAS} tentativas: {e}")
         return {}
@@ -389,11 +486,15 @@ def fetch_fundamentus_acoes():
 
 
 def fetch_fundamentus_all():
-    print("  🔎 Buscando FIIs/Fiagros em lote...")
-    fiis = fetch_fundamentus_fiis()
-    time.sleep(0.3)
-    print("  🔎 Buscando ações em lote...")
-    acoes = fetch_fundamentus_acoes()
+    session = _new_session()
+    try:
+        print("  🔎 Buscando FIIs/Fiagros em lote...")
+        fiis = fetch_fundamentus_fiis(session=session)
+        _sleep_jitter(0.35, 0.75)
+        print("  🔎 Buscando ações em lote...")
+        acoes = fetch_fundamentus_acoes(session=session)
+    finally:
+        _close_session(session)
 
     combined = dict(acoes)
     combined.update(fiis)  # em colisão rara, tabela de fundos prevalece
@@ -582,7 +683,7 @@ def _parse_investidor10_html(html):
     return resultado
 
 
-def fetch_investidor10_fii(ticker):
+def fetch_investidor10_fii(ticker, session=None):
     # Ações vão direto para /acoes/ evitando 404 desnecessário em /fiis/
     if ticker not in KNOWN_FIAGROS and ticker in STOCK_UNITS:
         urls = (("acao", f"https://investidor10.com.br/acoes/{ticker.lower()}/"),)
@@ -598,9 +699,12 @@ def fetch_investidor10_fii(ticker):
         )
 
     ultimo_erro = None
-    for _, url in urls:
+    for kind, url in urls:
+        referer = "https://investidor10.com.br/fiis/" if kind == "fii" else "https://investidor10.com.br/acoes/"
         try:
-            html = _http_get(url)
+            html = _http_get(url, session=session, referer=referer)
+        except BlockedError:
+            raise
         except Exception as e:
             ultimo_erro = e
             continue
@@ -665,19 +769,48 @@ def fetch_investidor10_all(tickers, estado_anterior, hoje):
 
     selecionados = [t for t in tickers if precisa_checar_investidor10(t, estado_anterior, hoje)]
     print(f"  🔎 {len(selecionados)} de {len(tickers)} tickers estão na janela de checagem hoje...")
+    if not selecionados:
+        return {}, set()
 
     result = {}
     checados = set()
     ok = 0
-    for idx, t in enumerate(selecionados, 1):
-        dados = fetch_investidor10_fii(t)
-        checados.add(t)
-        if dados:
-            result[t] = dados
-            ok += 1
-        if idx % 25 == 0 or idx == len(selecionados):
-            print(f"    ... [i10] {idx}/{len(selecionados)} checados ({ok} ok)", flush=True)
-        time.sleep(SCRAPE_SLEEP)
+    consecutive_blocks = 0
+    session = _new_session()
+    try:
+        for idx, t in enumerate(selecionados, 1):
+            try:
+                dados = fetch_investidor10_fii(t, session=session)
+                consecutive_blocks = 0
+                checados.add(t)
+                if dados:
+                    result[t] = dados
+                    ok += 1
+            except BlockedError as be:
+                consecutive_blocks += 1
+                # NÃO adiciona em `checados`: o ticker volta a ser tentado na próxima janela
+                print(
+                    f"    🛡️ [i10] Bloqueio/rate-limit em {t} ({be}) "
+                    f"[{consecutive_blocks}/{MAX_CONSECUTIVE_BLOCKS}] — preservando cache.",
+                    flush=True,
+                )
+                if consecutive_blocks >= MAX_CONSECUTIVE_BLOCKS:
+                    print(
+                        f"  🚨 Disjuntor Investidor10 acionado após {consecutive_blocks} bloqueios "
+                        f"seguidos. Encerrando etapa educadamente e preservando 100% do cache.",
+                        flush=True,
+                    )
+                    break
+                backoff = 4.0 if consecutive_blocks <= 2 else 10.0
+                time.sleep(backoff + random.uniform(0.5, 1.5))
+                continue
+
+            if idx % 25 == 0 or idx == len(selecionados):
+                print(f"    ... [i10] {idx}/{len(selecionados)} checados ({ok} ok)", flush=True)
+            _sleep_jitter(SCRAPE_SLEEP_MIN, SCRAPE_SLEEP_MAX)
+    finally:
+        _close_session(session)
+
     print(f"  ✅ {ok} de {len(selecionados)} resolvidos via Investidor10.")
     return result, checados
 
@@ -685,29 +818,79 @@ def fetch_investidor10_all(tickers, estado_anterior, hoje):
 # --------------------------------------------------------------------------
 # FONTE 3 (fallback gratuito): Yahoo Finance (.SA) — sem chave, sem limite
 # mensal. Roda apenas pros tickers que ficaram sem preço após Fundamentus +
-# Investidor10 (e fora do cooldown de miss). Cobre ~86% dos faltantes!
+# Investidor10 (e fora do cooldown de miss). Com failover query1 <-> query2,
+# sessão curl_cffi coerente e disjuntor de 429!
 # --------------------------------------------------------------------------
-def fetch_yahoo_single(ticker):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}.SA?range=5d&interval=1d"
-    req = urllib.request.Request(url, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=SCRAPE_TIMEOUT) as response:
-            data = json.loads(response.read().decode("utf-8"))
-        chart = data.get("chart") or {}
-        results = chart.get("result") or []
-        if not results:
-            return None
-        meta = results[0].get("meta") or {}
-        price = float(meta.get("regularMarketPrice") or 0.0)
-        if price <= 0.0:
-            return None
-        nome = (meta.get("longName") or meta.get("shortName") or "").strip()
-        return {
-            "preco": round(price, 4),
-            "nome": nome,
-        }
-    except Exception:
-        return None
+YAHOO_HOSTS = (
+    "https://query1.finance.yahoo.com",
+    "https://query2.finance.yahoo.com",
+)
+
+
+def fetch_yahoo_single(ticker, session=None, prefer_host_idx=0):
+    host_order = [prefer_host_idx % len(YAHOO_HOSTS), (prefer_host_idx + 1) % len(YAHOO_HOSTS)]
+    blocked_all = True
+
+    for attempt_pos, h_idx in enumerate(host_order):
+        url = f"{YAHOO_HOSTS[h_idx]}/v8/finance/chart/{ticker}.SA?range=5d&interval=1d"
+        try:
+            if HAS_CURL_CFFI:
+                if session is not None:
+                    resp = session.get(url, headers=CFFI_JSON_HEADERS, timeout=SCRAPE_TIMEOUT)
+                else:
+                    resp = cffi_requests.get(
+                        url, headers=CFFI_JSON_HEADERS, timeout=SCRAPE_TIMEOUT, impersonate="chrome"
+                    )
+                status = getattr(resp, "status_code", 200)
+                if status in (403, 429, 503):
+                    if attempt_pos == 0:
+                        time.sleep(1.5)
+                        continue
+                    raise BlockedError(f"Yahoo HTTP {status}", status_code=status)
+                if status >= 400:
+                    blocked_all = False
+                    return None, h_idx
+                data = resp.json()
+            else:
+                req = urllib.request.Request(
+                    url,
+                    headers={**HEADERS, "Accept": "application/json,text/plain,*/*"},
+                )
+                try:
+                    with urllib.request.urlopen(req, timeout=SCRAPE_TIMEOUT) as response:
+                        data = json.loads(response.read().decode("utf-8"))
+                except urllib.error.HTTPError as he:
+                    if he.code in (403, 429, 503):
+                        if attempt_pos == 0:
+                            time.sleep(1.5)
+                            continue
+                        raise BlockedError(f"Yahoo HTTP {he.code}", status_code=he.code)
+                    blocked_all = False
+                    return None, h_idx
+
+            blocked_all = False
+            chart = data.get("chart") or {}
+            results = chart.get("result") or []
+            if not results:
+                return None, h_idx
+            meta = results[0].get("meta") or {}
+            price = float(meta.get("regularMarketPrice") or 0.0)
+            if price <= 0.0:
+                return None, h_idx
+            nome = (meta.get("longName") or meta.get("shortName") or "").strip()
+            return {"preco": round(price, 4), "nome": nome}, h_idx
+
+        except BlockedError:
+            raise
+        except Exception:
+            blocked_all = False
+            if attempt_pos == 0:
+                continue
+            return None, h_idx
+
+    if blocked_all:
+        raise BlockedError("Yahoo bloqueado em query1 e query2")
+    return None, prefer_host_idx
 
 
 def fetch_yahoo_fallback(tickers, estado_anterior, hoje):
@@ -728,16 +911,44 @@ def fetch_yahoo_fallback(tickers, estado_anterior, hoje):
         f"  🌐 Yahoo Finance (.SA): consultando {len(elegiveis)} tickers "
         f"({pulados_cooldown} em cooldown de {YAHOO_MISS_COOLDOWN_DAYS}d)..."
     )
+    if not elegiveis:
+        return {}, set()
 
     yahoo_data = {}
     misses = set()
-    for t in elegiveis:
-        res = fetch_yahoo_single(t)
-        if res and res.get("preco", 0.0) > 0:
-            yahoo_data[t] = res
-        else:
-            misses.add(t)
-        time.sleep(YAHOO_SLEEP)
+    preferred_host_idx = 0
+    consecutive_blocks = 0
+    session = _new_session()
+    try:
+        for t in elegiveis:
+            try:
+                res, preferred_host_idx = fetch_yahoo_single(
+                    t, session=session, prefer_host_idx=preferred_host_idx
+                )
+                consecutive_blocks = 0
+                if res and res.get("preco", 0.0) > 0:
+                    yahoo_data[t] = res
+                else:
+                    misses.add(t)
+            except BlockedError as be:
+                consecutive_blocks += 1
+                # Não adiciona em misses (não queima cooldown de 7d em 429 transitório)
+                print(
+                    f"    🛡️ [yahoo] Rate-limit em {t} ({be}) "
+                    f"[{consecutive_blocks}/{MAX_CONSECUTIVE_BLOCKS}]",
+                    flush=True,
+                )
+                if consecutive_blocks >= MAX_CONSECUTIVE_BLOCKS:
+                    print(
+                        "  🚨 Disjuntor Yahoo acionado após bloqueios seguidos. Preservando cache.",
+                        flush=True,
+                    )
+                    break
+                time.sleep(3.0 if consecutive_blocks <= 2 else 8.0)
+                continue
+            _sleep_jitter(YAHOO_SLEEP_MIN, YAHOO_SLEEP_MAX)
+    finally:
+        _close_session(session)
 
     print(f"  ✅ {len(yahoo_data)} de {len(elegiveis)} resolvidos via Yahoo Finance (grátis).")
     return yahoo_data, misses
