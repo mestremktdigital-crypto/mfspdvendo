@@ -3,9 +3,12 @@ import re
 import json
 import time
 import random
+import html as html_lib
+import http.cookiejar
+import urllib.parse
 import urllib.request
 import urllib.error
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from collections import OrderedDict
 
 # --------------------------------------------------------------------------
@@ -36,8 +39,9 @@ OUTPUT_FILE = "fiis.json"
 SCRAPE_TIMEOUT = 15
 SCRAPE_SLEEP_MIN = float(os.environ.get("SCRAPE_SLEEP_MIN", "0.45"))
 SCRAPE_SLEEP_MAX = float(os.environ.get("SCRAPE_SLEEP_MAX", "0.95"))
-YAHOO_SLEEP_MIN = float(os.environ.get("YAHOO_SLEEP_MIN", "0.15"))
-YAHOO_SLEEP_MAX = float(os.environ.get("YAHOO_SLEEP_MAX", "0.35"))
+YAHOO_SLEEP_MIN = float(os.environ.get("YAHOO_SLEEP_MIN", "0.45"))
+YAHOO_SLEEP_MAX = float(os.environ.get("YAHOO_SLEEP_MAX", "0.90"))
+YAHOO_BATCH_SIZE = int(os.environ.get("YAHOO_BATCH_SIZE", "50"))
 MAX_CONSECUTIVE_BLOCKS = int(os.environ.get("MAX_CONSECUTIVE_BLOCKS", "5"))
 
 # --------------------------------------------------------------------------
@@ -51,6 +55,9 @@ MAX_CONSECUTIVE_BLOCKS = int(os.environ.get("MAX_CONSECUTIVE_BLOCKS", "5"))
 # --------------------------------------------------------------------------
 JANELA_DIAS_PROVENTO = int(os.environ.get("JANELA_DIAS_PROVENTO", "5"))
 CHECAGEM_SEGURANCA_DIAS = int(os.environ.get("CHECAGEM_SEGURANCA_DIAS", "10"))
+# ETFs de acumulação (sem proventos) têm preço diário via Yahoo Finance (.SA) e
+# só precisam de rechecagem de metadados no Investidor10 a cada 30 dias (~7 req/noite).
+CHECAGEM_ETF_ACUM_DIAS = int(os.environ.get("CHECAGEM_ETF_ACUM_DIAS", "30"))
 
 # --------------------------------------------------------------------------
 # Proteção rígida da cota da brapi (Plano Gratuito atual: 1.000 req/mês):
@@ -83,6 +90,53 @@ KNOWN_FIAGROS = {
     "JGPX11", "KNCA11", "KOPA11", "LAFI11", "LSAG11", "NEXG11", "OIAG11",
     "PLCA11", "ROCA11", "RURA11", "RZAG11", "RZEO11", "SNAG11", "SNFZ11",
     "VCRA11", "VGIA11", "VHFA11", "VICA11", "XPCA11",
+}
+
+# Catálogo verificado de FI-Infras ativos na B3 (Lei 12.431/2011 - isentos de IR)
+KNOWN_FI_INFRAS = {
+    "AZIN11", "BCDI11", "BDIF11", "BDIV11", "BIDB11", "BINC11", "BISE11", "BODB11",
+    "BODI11", "BRZP11", "CDII11", "COPN11", "CPDI11", "CPTI11", "DIVS11", "EGIS11",
+    "ENDD11", "EXIF11", "IFRA11", "IFRI11", "INFB11", "IRIF11", "ISEN11", "ISET11",
+    "ISNN11", "ISNT11", "ISTT11", "JMBI11", "JURO11", "KDIF11", "KNDI11", "KNOX11",
+    "NUIF11", "OGIN11", "PFIN11", "PICE11", "PPEI11", "PREE11", "RBIF11", "RIFF11",
+    "RZDL11", "SNID11", "SUIN11", "VIGT11", "VINF11", "XPID11", "XPIE11",
+}
+
+# Catálogo verificado de ETFs ativos na B3 (Renda Variável, Renda Fixa, Dividendos,
+# Internacional, Ouro e Cripto). Proventos de ETFs pagadores sofrem IRRF de 15% na fonte
+# (fiis.json mantém o valor bruto oficial da B3; o app aplica -15% IR automaticamente).
+KNOWN_ETFS = {
+    "03BK11", "3PRE11", "5PRE11", "ABTC11", "ACWI11", "AGGX11", "AGRI11", "ALUG11",
+    "AMAB11", "AREA11", "ARGE11", "AUPO11", "AURO11", "AUVP11", "B3BR11", "B5MB11",
+    "B5P211", "BBOI11", "BBOV11", "BBSD11", "BCIC11", "BDAP11", "BDEF11", "BDEV11",
+    "BDOM11", "BEST11", "BIMA11", "BITC11", "BITH11", "BITI11", "BIZD11", "BLFT11",
+    "BMMT11", "BNDX11", "BNKS11", "BOL511", "BOVA11", "BOVB11", "BOVS11", "BOVV11",
+    "BOVX11", "BPRE11", "BRAX11", "BRAZ11", "BREW11", "BRIA11", "BRXC11", "BTER11",
+    "BVBR11", "BXPO11", "BZEQ11", "CAPE11", "CASA11", "CDIB11", "CHIP11", "CMDB11",
+    "COIN11", "CORN11", "CRPT11", "DEBB11", "DEBX11", "DEFI11", "DIGY11", "DINF11",
+    "DIVD11", "DIVO11", "DOLA11", "DOLB11", "DOLX11", "DORO11", "DVER11", "EBIT11",
+    "ECOO11", "ELAS11", "ESGB11", "ETHE11", "ETHY11", "EUAT11", "EWBZ11", "FBOV11",
+    "FDIV11", "FIND11", "FIXA11", "FIXX11", "FMUN11", "FOMO11", "FSPY11", "GBIT11",
+    "GBTC11", "GDIV11", "GENB11", "GICP11", "GLDI11", "GLDX11", "GLFT11", "GLMP11",
+    "GOAT11", "GOLB11", "GOLD11", "GOLX11", "GOVE11", "GPCA11", "GPOS11", "GPRE11",
+    "GPUS11", "GXUS11", "HASH11", "HERT11", "HGBR11", "HIGH11", "HODL11", "HTEK11",
+    "HYBR11", "HYPH11", "HYPL11", "IB5M11", "IBOB11", "IDKA11", "IMAB11", "IMBB11",
+    "IRFM11", "ISUS11", "IVVB11", "IVWO11", "IWMI11", "JOGO11", "LFIN11", "LFIX11",
+    "LFTB11", "LFTI11", "LFTS11", "LFTX11", "LIQB11", "LLBR11", "LLFT11", "LTBX11",
+    "LTMG11", "LTNB11", "LVOL11", "MARG11", "MATB11", "MILL11", "MUND11", "NASD11",
+    "NB0211", "NB0511", "NB1011", "NBIT11", "NBOV11", "NCDI11", "NDIV11", "NLFA11",
+    "NOVO11", "NSDV11", "NTB511", "NTNF11", "NTNS11", "NUCL11", "OBRA11", "OLEO11",
+    "OROF11", "OURO11", "PACB11", "PACC11", "PACG11", "PACL11", "PEVC11", "PHIP11",
+    "PIBB11", "PIPE11", "PKIN11", "PLUS11", "POSB11", "POWR11", "PRAF11", "PREX11",
+    "PRNX11", "QBTC11", "QDFI11", "QETH11", "QLBR11", "QQQI11", "QQQQ11", "QSOL11",
+    "RARA11", "REAL11", "REVE11", "RICO11", "RVDI11", "S1BK11", "SCVB11", "SELI11",
+    "SFIX11", "SILK11", "SLVR11", "SMAB11", "SMAC11", "SMAL11", "SOLH11", "SPBZ11",
+    "SPXB11", "SPXH11", "SPXI11", "SPXR11", "SPXU11", "SPYI11", "SPYR11", "SVAL11",
+    "T10R11", "TD3511", "TD5011", "TD6011", "TECK11", "TECX11", "TOPY11", "TRIG11",
+    "TUDO11", "USDB11", "USTK11", "UTEC11", "UTLI11", "UTLL11", "VTBR11", "VTUS11",
+    "VWRA11", "WEB311", "WEJR11", "WRLD11", "XB3011", "XB3511", "XB4511", "XB5011",
+    "XBB511", "XBCI11", "XBIB11", "XBIT11", "XBOV11", "XCAP11", "XDIV11", "XETH11",
+    "XF3311", "XF3511", "XF3711", "XFIX11", "XINA11", "XRPH11", "XSPI11", "XVAL11",
 }
 
 STOCK_UNITS = {
@@ -158,9 +212,9 @@ def _is_soft_block_html(html, status_code=200):
 def _sleep_jitter(low, high):
     time.sleep(random.uniform(low, high))
 
-# Formato de ticker B3: 1 letra + 3 alfanuméricos + 1-2 dígitos + opcional 1 letra
-# Corrige o bug anterior que rejeitava B3SA3, SPG211 e G2DI33.
-TICKER_RE = re.compile(r'^[A-Z][A-Z0-9]{3}\d{1,2}[A-Z]?$')
+# Formato de ticker B3: 4 alfanuméricos (ao menos 1 letra) + 1-2 dígitos + opcional 1 letra
+# Aceita B3SA3, SPG211, G2DI33 e ETFs de tesouro iniciados com dígito (03BK11, 3PRE11, 5PRE11).
+TICKER_RE = re.compile(r'^(?=[A-Z0-9]{4}\d)(?=.*[A-Z])[A-Z0-9]{4}\d{1,2}[A-Z]?$')
 
 
 def read_tickers():
@@ -234,7 +288,39 @@ def _is_fiagro_symbol(symbol, i10=None, prev=None):
     return False
 
 
+def _is_fiinfra_symbol(symbol, i10=None, prev=None):
+    if symbol in KNOWN_FI_INFRAS:
+        return True
+    if i10:
+        seg = (i10.get("segmento") or "").lower()
+        if "infra" in seg:
+            return True
+    if prev:
+        if (prev.get("tipo_ativo") or "").lower() in ("fi_infra", "fi-infra", "fiinfra"):
+            return True
+        if "fi-infra" in (prev.get("segmento") or "").lower():
+            return True
+    return False
+
+
+def _is_etf_symbol(symbol, i10=None, prev=None):
+    if symbol in KNOWN_ETFS:
+        return True
+    if i10 and i10.get("_is_etf"):
+        return True
+    if prev:
+        if (prev.get("tipo_ativo") or "").lower() == "etf":
+            return True
+        if (prev.get("setor_atuacao") or "").strip().lower() == "etf":
+            return True
+    return False
+
+
 def _detectar_tipo_ativo(symbol, i10=None, prev=None):
+    if _is_etf_symbol(symbol, i10, prev):
+        return "etf"
+    if _is_fiinfra_symbol(symbol, i10, prev):
+        return "fi_infra"
     if _is_fiagro_symbol(symbol, i10, prev):
         return "fiagro"
     if symbol in STOCK_UNITS:
@@ -263,11 +349,11 @@ def _to_float_br_com_unidade(valor_txt, unidade_txt):
     if not unidade_txt:
         return base
     u = unidade_txt.strip().lower()
-    if u.startswith("bilh"):
+    if u in ("b", "bi") or u.startswith("bilh"):
         return base * 1_000_000_000
-    if u.startswith("milh"):
+    if u in ("m", "mi") or u.startswith("milh"):
         return base * 1_000_000
-    if u.startswith("mil"):
+    if u in ("k",) or u.startswith("mil"):
         return base * 1_000
     return base
 
@@ -650,6 +736,8 @@ def _parse_investidor10_html(html):
         h2_m = re.search(r'<h2[^>]*class="[^"]*name-company[^"]*"[^>]*>(.*?)</h2>', html, re.DOTALL | re.IGNORECASE)
         if h2_m:
             nome = re.sub(r"<[^>]+>", "", h2_m.group(1)).strip()
+    if nome:
+        nome = html_lib.unescape(nome).strip()
 
     resultado = {}
     if nome:
@@ -683,11 +771,76 @@ def _parse_investidor10_html(html):
     return resultado
 
 
+def _parse_investidor10_etf_html(html):
+    text = html_lib.unescape(_get_flat_text(html))
+
+    preco_txt = (
+        _extract_after(text, r"Valor\s+atual", r"R\$\s*([\d\.,]+)", window=40)
+        or _extract_after(text, r"Cota[çc][ãa]o", r"R\$\s*([\d\.,]+)", window=40)
+    )
+
+    m_cat = re.search(
+        r"Categoria\s*:?\s*([A-Za-zÀ-ú0-9/ \-&]+?)\s+(?:Valor atual|Cota[çc][ãa]o|Varia[çc][ãa]o)",
+        text,
+        re.IGNORECASE,
+    )
+    segmento = m_cat.group(1).strip(" -:") if m_cat else None
+
+    cap_match = re.search(
+        r"Capitaliza[çc][ãa]o\s*R\$\s*([\d\.,]+)\s*(Bilh\w*|Milh\w*|Mil\b|Bi\b|Mi\b|[BMK]\b)?",
+        text,
+        re.IGNORECASE,
+    )
+    valor_mercado = 0.0
+    if cap_match:
+        valor_mercado = _to_float_br_com_unidade(cap_match.group(1), cap_match.group(2))
+
+    nome = ""
+    if HAS_BS4:
+        try:
+            soup = BeautifulSoup(html, "html.parser")
+            h2 = soup.find("h2", class_="name-company") or soup.find("h2")
+            if h2 and h2.get_text(strip=True):
+                nome = h2.get_text(strip=True)
+        except Exception:
+            pass
+    if not nome:
+        h2_m = re.search(r"<h2[^>]*>(.*?)</h2>", html, re.DOTALL | re.IGNORECASE)
+        if h2_m:
+            nome = re.sub(r"<[^>]+>", "", h2_m.group(1)).strip()
+    if nome:
+        nome = html_lib.unescape(nome).strip()
+
+    resultado = {"_is_etf": True}
+    if nome:
+        resultado["nome"] = nome
+    if preco_txt:
+        resultado["preco"] = _to_float_br(preco_txt)
+    if segmento:
+        resultado["segmento"] = segmento
+    if valor_mercado:
+        resultado["valor_mercado"] = valor_mercado
+
+    proventos = _parse_investidor10_proventos(text)
+    if proventos:
+        resultado["proventos_12m"] = proventos
+        resultado["ultimo_provento"] = proventos[0]
+
+    # Só considera sucesso se encontrou ao menos preço, nome ou categoria válidos
+    if len(resultado) <= 1:
+        return {}
+    return resultado
+
+
 def fetch_investidor10_fii(ticker, session=None):
-    # Ações vão direto para /acoes/ evitando 404 desnecessário em /fiis/
-    if ticker not in KNOWN_FIAGROS and ticker in STOCK_UNITS:
+    # Roteamento direto por classe evita 404 desnecessário e reduz requisições no Investidor10
+    if ticker in KNOWN_ETFS:
+        urls = (("etf", f"https://investidor10.com.br/etfs/{ticker.lower()}/"),)
+    elif ticker in KNOWN_FI_INFRAS or ticker in KNOWN_FIAGROS:
+        urls = (("fii", f"https://investidor10.com.br/fiis/{ticker.lower()}/"),)
+    elif ticker in STOCK_UNITS:
         urls = (("acao", f"https://investidor10.com.br/acoes/{ticker.lower()}/"),)
-    elif ticker not in KNOWN_FIAGROS and not (ticker.endswith("11") or ticker.endswith("11B")):
+    elif not (ticker.endswith("11") or ticker.endswith("11B")):
         urls = (
             ("acao", f"https://investidor10.com.br/acoes/{ticker.lower()}/"),
             ("fii", f"https://investidor10.com.br/fiis/{ticker.lower()}/"),
@@ -700,7 +853,12 @@ def fetch_investidor10_fii(ticker, session=None):
 
     ultimo_erro = None
     for kind, url in urls:
-        referer = "https://investidor10.com.br/fiis/" if kind == "fii" else "https://investidor10.com.br/acoes/"
+        if kind == "etf":
+            referer = "https://investidor10.com.br/etfs/"
+        elif kind == "fii":
+            referer = "https://investidor10.com.br/fiis/"
+        else:
+            referer = "https://investidor10.com.br/acoes/"
         try:
             html = _http_get(url, session=session, referer=referer)
         except BlockedError:
@@ -709,7 +867,7 @@ def fetch_investidor10_fii(ticker, session=None):
             ultimo_erro = e
             continue
 
-        resultado = _parse_investidor10_html(html)
+        resultado = _parse_investidor10_etf_html(html) if kind == "etf" else _parse_investidor10_html(html)
         if resultado:
             return resultado
 
@@ -734,13 +892,108 @@ def _distancia_dias_no_mes(dia_a, dia_b):
     return min(diff, 31 - diff)
 
 
-def precisa_checar_investidor10(ticker, estado_anterior, hoje):
+def fetch_investidor10_etfs_bulk(session=None, max_pages=10):
+    """Coleta a tabela completa de ETFs em lote (/etfs/?page=1..N — ~4 requisições cobrem
+    ~243 ETFs todos os dias com preço, nome, capitalização, DY e categoria), eliminando
+    centenas de raspagens individuais de ETFs de acumulação."""
+    if not ENABLE_INVESTIDOR10:
+        return {}
+
+    result = {}
+    own_session = session is None
+    if own_session:
+        session = _new_session()
+    try:
+        for page in range(1, max_pages + 1):
+            url = f"https://investidor10.com.br/etfs/?page={page}"
+            try:
+                html = _http_get(url, session=session, referer="https://investidor10.com.br/etfs/")
+            except BlockedError as be:
+                print(f"    🛡️ [i10-etfs-bulk] Bloqueio na página {page} ({be}) — seguindo com Yahoo em lote.")
+                break
+            except Exception as e:
+                print(f"    ⚠️ [i10-etfs-bulk] Falha na página {page}: {e}")
+                break
+
+            rows = re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.DOTALL | re.IGNORECASE)
+            added = 0
+            for row in rows[1:]:
+                cells = [
+                    html_lib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip())
+                    for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.DOTALL | re.IGNORECASE)
+                ]
+                if len(cells) < 11:
+                    continue
+                m_tk = re.match(r"#\d+\s+([A-Z0-9]{4}\d{1,2}[A-Z]?)\s*(.*)", cells[0])
+                if not m_tk:
+                    continue
+                tk = m_tk.group(1).upper()
+                if not TICKER_RE.match(tk):
+                    continue
+                nome = m_tk.group(2).strip()
+                preco_m = re.search(r"([\d\.,]+)", cells[1])
+                preco = _to_float_br(preco_m.group(1)) if preco_m else 0.0
+                cap_m = re.search(r"([\d\.,]+)\s*(Bilh\w*|Milh\w*|Mil\b|Bi\b|Mi\b|[BMK]\b)?", cells[4], re.IGNORECASE)
+                valor_mercado = _to_float_br_com_unidade(cap_m.group(1), cap_m.group(2)) if cap_m else 0.0
+                dy_m = re.search(r"([\d,]+)\s*%", cells[5])
+                dy_pct = _to_float_br(dy_m.group(1)) if dy_m else 0.0
+                cat = cells[10].strip(" -")
+
+                entry = {"_is_etf": True}
+                if nome:
+                    entry["nome"] = nome
+                if preco > 0:
+                    entry["preco"] = preco
+                if valor_mercado > 0:
+                    entry["valor_mercado"] = valor_mercado
+                if dy_pct > 0:
+                    entry["dy_12m_pct"] = dy_pct
+                if cat:
+                    entry["segmento"] = cat
+                result[tk] = entry
+                added += 1
+
+            # Investidor10 retorna até 80 ETFs por página; menos que 50 indica última página
+            if added < 50:
+                break
+            _sleep_jitter(0.35, 0.70)
+    finally:
+        if own_session:
+            _close_session(session)
+
+    if result:
+        print(f"  ✅ {len(result)} ETFs lidos em lote no Investidor10 (/etfs/, ~{(len(result) // 80) + 1} requisições).")
+    return result
+
+
+def precisa_checar_investidor10(ticker, estado_anterior, hoje, etf_bulk=None):
     prev = estado_anterior.get(ticker)
+    bulk_entry = (etf_bulk or {}).get(ticker)
+
+    # ETFs já atualizados hoje pela tabela em lote (/etfs/):
+    # - Se for ETF de acumulação (sem proventos históricos e DY da tabela == 0%),
+    #   ZERO requisição individual necessária (cotação, nome, PL e categoria já vieram no lote!).
+    # - Se a tabela mostrar DY > 0% e ainda não tiver histórico de proventos, raspa individualmente!
+    is_etf = (ticker in KNOWN_ETFS) or ((prev or {}).get("tipo_ativo") == "etf") or bool(bulk_entry)
+    if is_etf and bulk_entry:
+        bulk_dy = float(bulk_entry.get("dy_12m_pct") or 0.0)
+        has_provs = bool((prev or {}).get("proventos_12m"))
+        if not has_provs:
+            return bulk_dy > 0.0
+
     if not prev:
-        return True  # ativo novo (ex: Fiagros) — sempre semeia imediatamente
+        return True  # ativo novo (ex: Fiagros, FI-Infras, ETFs fora da tabela) — semeia imediatamente
 
     # Se é Fiagro conhecido e ainda não tem CNPJ (para FNET) ou tipo_ativo, semeia agora
     if ticker in KNOWN_FIAGROS and (not prev.get("cnpj") or not prev.get("tipo_ativo")):
+        return True
+
+    # Se é FI-Infra conhecido e ainda não foi tipado/semeado, semeia agora
+    if ticker in KNOWN_FI_INFRAS and (prev.get("tipo_ativo") != "fi_infra" or not prev.get("nome") or prev.get("nome") == ticker):
+        return True
+
+    # Se é ETF conhecido e ainda não foi tipado/semeado, semeia agora
+    if ticker in KNOWN_ETFS and prev.get("tipo_ativo") != "etf":
         return True
 
     ultima_checagem_str = prev.get(f"_chk_{FONTE_INVESTIDOR10}")
@@ -752,6 +1005,12 @@ def precisa_checar_investidor10(ticker, estado_anterior, hoje):
         return True
     if dias <= 0:
         return False  # já checado hoje — evita raspagem duplicada na checagem das 04h ou re-execução
+
+    # Fallback para ETFs de acumulação se o lote /etfs/ não os retornou: rechecagem suave a cada 30 dias
+    is_etf_acum = is_etf and not prev.get("proventos_12m")
+    if is_etf_acum:
+        return dias >= CHECAGEM_ETF_ACUM_DIAS
+
     if dias >= CHECAGEM_SEGURANCA_DIAS:
         return True
 
@@ -767,24 +1026,39 @@ def fetch_investidor10_all(tickers, estado_anterior, hoje):
         print("  ⏭️  ENABLE_INVESTIDOR10=false — pulando Investidor10.")
         return {}, set()
 
-    selecionados = [t for t in tickers if precisa_checar_investidor10(t, estado_anterior, hoje)]
-    print(f"  🔎 {len(selecionados)} de {len(tickers)} tickers estão na janela de checagem hoje...")
-    if not selecionados:
-        return {}, set()
-
-    result = {}
-    checados = set()
-    ok = 0
-    consecutive_blocks = 0
     session = _new_session()
     try:
+        # 2a. Tabela em lote de ETFs (~4 reqs cobrem ~243 ETFs com preço, nome, PL, DY e categoria todo dia)
+        etf_bulk = fetch_investidor10_etfs_bulk(session=session)
+
+        # 2b. Checagem individual somente para ativos na janela de proventos / segurança
+        selecionados = [t for t in tickers if precisa_checar_investidor10(t, estado_anterior, hoje, etf_bulk=etf_bulk)]
+        print(f"  🔎 {len(selecionados)} de {len(tickers)} tickers estão na janela individual hoje...")
+
+        tickers_set = set(tickers)
+        result = {t: dict(v) for t, v in etf_bulk.items() if t in tickers_set}
+        # Só marca `_chk_i7` para ETFs de acumulação (sem proventos) vindos do lote;
+        # ETFs pagadores mantêm o `_chk_i7` da última checagem individual de proventos!
+        checados = {
+            t for t, v in result.items()
+            if not (estado_anterior.get(t) or {}).get("proventos_12m")
+            and float(v.get("dy_12m_pct") or 0.0) <= 0.0
+        }
+        ok = 0
+        consecutive_blocks = 0
+
         for idx, t in enumerate(selecionados, 1):
             try:
                 dados = fetch_investidor10_fii(t, session=session)
                 consecutive_blocks = 0
                 checados.add(t)
                 if dados:
-                    result[t] = dados
+                    if t in result:
+                        merged_i10 = dict(result[t])
+                        merged_i10.update(dados)
+                        result[t] = merged_i10
+                    else:
+                        result[t] = dados
                     ok += 1
             except BlockedError as be:
                 consecutive_blocks += 1
@@ -811,7 +1085,7 @@ def fetch_investidor10_all(tickers, estado_anterior, hoje):
     finally:
         _close_session(session)
 
-    print(f"  ✅ {ok} de {len(selecionados)} resolvidos via Investidor10.")
+    print(f"  ✅ {len(result)} ativos atualizados via Investidor10 (lote ETFs={len(etf_bulk)}, individuais={ok}/{len(selecionados)}).")
     return result, checados
 
 
@@ -893,9 +1167,126 @@ def fetch_yahoo_single(ticker, session=None, prefer_host_idx=0):
     return None, prefer_host_idx
 
 
+def _yahoo_batch_fetch(tickers, session=None):
+    """Consulta até 50 ativos por requisição via /v7/finance/quote (com cookie A3 + crumb).
+    Reduz ~280 chamadas diárias para apenas 2–6 requisições HTTP, praticamente zerando o risco
+    de rate-limit 429 em IPs de datacenter (GitHub Actions)."""
+    if not tickers:
+        return {}, False
+
+    yahoo_data = {}
+    try:
+        if HAS_CURL_CFFI:
+            sess = session if session is not None else _new_session()
+            try:
+                try:
+                    sess.get("https://fc.yahoo.com", headers=CFFI_HTML_HEADERS, timeout=10)
+                except Exception:
+                    pass
+                crumb = ""
+                host_ok = YAHOO_HOSTS[0]
+                for host in YAHOO_HOSTS:
+                    r_cr = sess.get(f"{host}/v1/test/getcrumb", headers=CFFI_JSON_HEADERS, timeout=10)
+                    if getattr(r_cr, "status_code", 0) == 200:
+                        cand = (r_cr.text or "").strip()
+                        if cand and "{" not in cand and "Too Many" not in cand:
+                            crumb = cand
+                            host_ok = host
+                            break
+                if not crumb:
+                    return {}, False
+
+                reqs = 0
+                for i in range(0, len(tickers), YAHOO_BATCH_SIZE):
+                    chunk = tickers[i:i + YAHOO_BATCH_SIZE]
+                    syms = ",".join(f"{t}.SA" for t in chunk)
+                    url = (
+                        f"{host_ok}/v7/finance/quote"
+                        f"?symbols={urllib.parse.quote(syms)}&crumb={urllib.parse.quote(crumb)}"
+                    )
+                    resp = sess.get(url, headers=CFFI_JSON_HEADERS, timeout=SCRAPE_TIMEOUT)
+                    reqs += 1
+                    status = getattr(resp, "status_code", 200)
+                    if status in (401, 403, 429, 503):
+                        print(f"    🛡️ [yahoo-batch] HTTP {status} no lote {reqs} — alternando para fallback individual.")
+                        return yahoo_data, False
+                    if status >= 400:
+                        continue
+                    data = resp.json()
+                    for item in (data.get("quoteResponse") or {}).get("result") or []:
+                        sym = (item.get("symbol") or "").upper().replace(".SA", "")
+                        price = float(item.get("regularMarketPrice") or 0.0)
+                        if sym and price > 0.0:
+                            nome = (item.get("longName") or item.get("shortName") or "").strip()
+                            yahoo_data[sym] = {"preco": round(price, 4), "nome": nome}
+                    if i + YAHOO_BATCH_SIZE < len(tickers):
+                        _sleep_jitter(0.35, 0.70)
+                print(f"  ⚡ Yahoo Finance em lote: {len(yahoo_data)}/{len(tickers)} resolvidos em apenas {reqs} requisições!")
+                return yahoo_data, True
+            finally:
+                if session is None:
+                    _close_session(sess)
+        else:
+            cj = http.cookiejar.CookieJar()
+            opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+            opener.addheaders = [
+                ("User-Agent", HEADERS["User-Agent"]),
+                ("Accept", "application/json,text/html,*/*"),
+                ("Accept-Language", "pt-BR,pt;q=0.9,en-US;q=0.8"),
+            ]
+            try:
+                opener.open("https://fc.yahoo.com", timeout=10)
+            except Exception:
+                pass
+            crumb = ""
+            host_ok = YAHOO_HOSTS[0]
+            for host in YAHOO_HOSTS:
+                try:
+                    cand = opener.open(f"{host}/v1/test/getcrumb", timeout=10).read().decode("utf-8", errors="ignore").strip()
+                    if cand and "{" not in cand and "Too Many" not in cand:
+                        crumb = cand
+                        host_ok = host
+                        break
+                except Exception:
+                    continue
+            if not crumb:
+                return {}, False
+
+            reqs = 0
+            for i in range(0, len(tickers), YAHOO_BATCH_SIZE):
+                chunk = tickers[i:i + YAHOO_BATCH_SIZE]
+                syms = ",".join(f"{t}.SA" for t in chunk)
+                url = (
+                    f"{host_ok}/v7/finance/quote"
+                    f"?symbols={urllib.parse.quote(syms)}&crumb={urllib.parse.quote(crumb)}"
+                )
+                try:
+                    raw = opener.open(url, timeout=SCRAPE_TIMEOUT).read().decode("utf-8", errors="ignore")
+                except urllib.error.HTTPError as he:
+                    if he.code in (401, 403, 429, 503):
+                        print(f"    🛡️ [yahoo-batch] HTTP {he.code} no lote {reqs + 1} — alternando para fallback individual.")
+                        return yahoo_data, False
+                    continue
+                reqs += 1
+                data = json.loads(raw)
+                for item in (data.get("quoteResponse") or {}).get("result") or []:
+                    sym = (item.get("symbol") or "").upper().replace(".SA", "")
+                    price = float(item.get("regularMarketPrice") or 0.0)
+                    if sym and price > 0.0:
+                        nome = (item.get("longName") or item.get("shortName") or "").strip()
+                        yahoo_data[sym] = {"preco": round(price, 4), "nome": nome}
+                if i + YAHOO_BATCH_SIZE < len(tickers):
+                    _sleep_jitter(0.35, 0.70)
+            print(f"  ⚡ Yahoo Finance em lote: {len(yahoo_data)}/{len(tickers)} resolvidos em apenas {reqs} requisições!")
+            return yahoo_data, True
+    except Exception as e:
+        print(f"    ⚠️ [yahoo-batch] Indisponível ({e}) — alternando para fallback individual.")
+        return yahoo_data, False
+
+
 def fetch_yahoo_fallback(tickers, estado_anterior, hoje):
     if not ENABLE_YAHOO or not tickers:
-        return {}, set()
+        return {}, set(), False
 
     elegiveis = []
     pulados_cooldown = 0
@@ -912,15 +1303,30 @@ def fetch_yahoo_fallback(tickers, estado_anterior, hoje):
         f"({pulados_cooldown} em cooldown de {YAHOO_MISS_COOLDOWN_DAYS}d)..."
     )
     if not elegiveis:
-        return {}, set()
+        return {}, set(), False
 
     yahoo_data = {}
     misses = set()
     preferred_host_idx = 0
     consecutive_blocks = 0
+    circuit_open = False
     session = _new_session()
     try:
-        for t in elegiveis:
+        # 1º: Modo Lote (/v7/finance/quote, 50 tickers/req -> 2 a 6 requisições no total!)
+        batch_data, batch_complete = _yahoo_batch_fetch(elegiveis, session=session)
+        yahoo_data.update(batch_data)
+
+        restantes = [t for t in elegiveis if t not in yahoo_data]
+        # Se o lote respondeu integralmente com sucesso, os poucos ausentes não existem no Yahoo
+        # (evita disparar chamadas individuais desnecessárias em 404 conhecidos).
+        if batch_complete and len(batch_data) > 0:
+            # Faz uma checagem individual apenas se sobrarem <= 15 tickers (confirmação cirúrgica)
+            if len(restantes) > 15:
+                misses.update(restantes)
+                restantes = []
+
+        # 2º: Fallback individual (/v8/finance/chart) somente para o que o lote não trouxe
+        for t in restantes:
             try:
                 res, preferred_host_idx = fetch_yahoo_single(
                     t, session=session, prefer_host_idx=preferred_host_idx
@@ -939,6 +1345,7 @@ def fetch_yahoo_fallback(tickers, estado_anterior, hoje):
                     flush=True,
                 )
                 if consecutive_blocks >= MAX_CONSECUTIVE_BLOCKS:
+                    circuit_open = True
                     print(
                         "  🚨 Disjuntor Yahoo acionado após bloqueios seguidos. Preservando cache.",
                         flush=True,
@@ -951,7 +1358,7 @@ def fetch_yahoo_fallback(tickers, estado_anterior, hoje):
         _close_session(session)
 
     print(f"  ✅ {len(yahoo_data)} de {len(elegiveis)} resolvidos via Yahoo Finance (grátis).")
-    return yahoo_data, misses
+    return yahoo_data, misses, circuit_open
 
 
 # --------------------------------------------------------------------------
@@ -1054,6 +1461,33 @@ def _calcular_dy_por_proventos(proventos_12m, preco):
     return round((soma / preco) * 100.0, 2)
 
 
+def _calcular_dy_por_proventos_12m(proventos_12m, preco, hoje):
+    """Calcula DY 12M exato somando apenas proventos com data_com nos últimos 365 dias
+    (máximo 12 meses), evitando inflar DY de ETFs trimestrais/semestrais."""
+    if not proventos_12m or not preco or preco <= 0:
+        return 0.0
+    cutoff = hoje - timedelta(days=366)
+    soma = 0.0
+    usados = 0
+    for p in proventos_12m:
+        dcom_str = p.get("data_com") or ""
+        try:
+            dcom = datetime.strptime(dcom_str, "%Y-%m-%d")
+        except ValueError:
+            continue
+        if dcom < cutoff:
+            continue
+        val = float(p.get("valor_por_cota") or 0.0)
+        if val > 0:
+            soma += val
+            usados += 1
+            if usados >= 12:
+                break
+    if soma <= 0:
+        return 0.0
+    return round((soma / preco) * 100.0, 2)
+
+
 def merge_data(
     tickers,
     fundamentus_data,
@@ -1065,7 +1499,10 @@ def merge_data(
     misses_brapi,
     estado_anterior,
     hoje_str,
+    hoje=None,
 ):
+    if hoje is None:
+        hoje = datetime.strptime(hoje_str, "%Y-%m-%d")
     merged = {}
 
     for symbol in tickers:
@@ -1077,6 +1514,8 @@ def merge_data(
 
         tipo_ativo = _detectar_tipo_ativo(symbol, i10, prev)
         is_fiagro = tipo_ativo == "fiagro"
+        is_fi_infra = tipo_ativo == "fi_infra"
+        is_etf = tipo_ativo == "etf"
 
         preco = _first_positive(
             f.get("preco"),
@@ -1087,9 +1526,15 @@ def merge_data(
         )
         nome = i10.get("nome") or b.get("nome") or y.get("nome") or prev.get("nome") or symbol
 
-        p_vp = _first_positive(f.get("p_vp"), i10.get("p_vp"), prev.get("p_vp"))
-        p_l = _first_not_none(f.get("p_l"), i10.get("p_l"), prev.get("p_l")) or 0.0
-        vacancia = _first_not_none(f.get("vacancia_pct"), i10.get("vacancia_pct"), prev.get("vacancia_fisica")) or 0.0
+        if is_etf:
+            p_vp = 0.0
+            p_l = 0.0
+            vacancia = 0.0
+        else:
+            p_vp = _first_positive(f.get("p_vp"), i10.get("p_vp"), prev.get("p_vp"))
+            p_l = _first_not_none(f.get("p_l"), i10.get("p_l"), prev.get("p_l")) or 0.0
+            vacancia = _first_not_none(f.get("vacancia_pct"), i10.get("vacancia_pct"), prev.get("vacancia_fisica")) or 0.0
+
         patrimonio = _first_positive(
             f.get("valor_mercado"),
             i10.get("valor_mercado"),
@@ -1098,8 +1543,15 @@ def merge_data(
 
         proventos_12m = i10.get("proventos_12m") or prev.get("proventos_12m")
 
-        # Cálculo seguro de DY 12M (impede 0.0 / DY parcial do Fundamentus de apagar DY real de Fiagros)
-        if is_fiagro:
+        # Cálculo seguro de DY 12M por classe de ativo
+        if is_etf:
+            # ETFs: DY 12M bruto oficial calculado pelos proventos reais dos últimos 12 meses
+            # (ou DY da tabela /etfs/ se houver proventos recém-anunciados). Acumulação = 0.0%.
+            if proventos_12m:
+                dy_12m = _calcular_dy_por_proventos_12m(proventos_12m, preco, hoje)
+            else:
+                dy_12m = float(i10.get("dy_12m_pct") or 0.0)
+        elif is_fiagro or is_fi_infra:
             dy_i10 = i10.get("dy_12m_pct")
             dy_calc = _calcular_dy_por_proventos(proventos_12m, preco)
             if dy_i10 is not None and dy_i10 > 0:
@@ -1134,6 +1586,12 @@ def merge_data(
         if is_fiagro:
             segmento = "Fiagro"
             setor_atuacao = "Agronegócio"
+        elif is_fi_infra:
+            segmento = "FI-Infra"
+            setor_atuacao = "Infraestrutura"
+        elif is_etf:
+            segmento = (i10.get("segmento") or prev.get("segmento") or "ETF").strip()
+            setor_atuacao = "ETF"
         else:
             f_seg = (f.get("segmento") or "").strip()
             i10_seg = (i10.get("segmento") or "").strip()
@@ -1145,18 +1603,26 @@ def merge_data(
             setor_atuacao = i10.get("setor_atuacao") or prev.get("setor_atuacao") or segmento
 
         # VPA (com guarda de sanidade contra bugs upstream de "1 cota emitida", ex: BRFT11)
-        vpa_i10 = i10.get("vpa")
-        vpa_i10_valido = bool(
-            vpa_i10 and vpa_i10 > 0 and (preco <= 0 or vpa_i10 <= preco * 50.0)
-        )
-        if vpa_i10_valido:
-            vpa = round(float(vpa_i10), 2)
-        elif prev.get("valor_patrimonial_cota") and prev.get("valor_patrimonial_cota") > 0 and (preco <= 0 or prev.get("valor_patrimonial_cota") <= preco * 50.0):
-            vpa = float(prev["valor_patrimonial_cota"])
-        elif p_vp > 0 and preco > 0:
-            vpa = round(preco / p_vp, 2)
-        else:
+        if is_etf:
             vpa = 0.0
+        else:
+            vpa_i10 = i10.get("vpa")
+            vpa_i10_valido = bool(
+                vpa_i10 and vpa_i10 > 0 and (preco <= 0 or vpa_i10 <= preco * 50.0)
+            )
+            if vpa_i10_valido:
+                vpa = round(float(vpa_i10), 2)
+            elif prev.get("valor_patrimonial_cota") and prev.get("valor_patrimonial_cota") > 0 and (preco <= 0 or prev.get("valor_patrimonial_cota") <= preco * 50.0):
+                vpa = float(prev["valor_patrimonial_cota"])
+            elif p_vp > 0 and preco > 0:
+                vpa = round(preco / p_vp, 2)
+            else:
+                vpa = 0.0
+
+        # Nos FI-Infras (ausentes do Fundamentus), recalcula P/VP diariamente usando
+        # preço fresco do Yahoo Finance dividido pelo VPA em cache — 100% em tempo real!
+        if is_fi_infra and not f.get("p_vp") and not i10.get("p_vp") and preco > 0 and vpa > 0:
+            p_vp = round(preco / vpa, 4)
 
         tem_preco = preco > 0
         tem_fundamentos = bool(f) or bool(i10) or bool(y) or bool(b) or bool(prev.get("dados_completos"))
@@ -1237,14 +1703,21 @@ def main():
     print("\n--- Etapa 1/4: preço e fundamentos via Fundamentus (fonte primária, 2 requisições) ---")
     fundamentus_data = fetch_fundamentus_all()
 
+    tickers_fundamentus_esperados = [
+        t for t in tickers if t not in KNOWN_FI_INFRAS and t not in KNOWN_ETFS
+    ]
     falha_ampla_fundamentus = bool(
-        tickers and (len([t for t in tickers if t not in fundamentus_data]) / len(tickers)) > LIMIAR_FALHA_AMPLA_PCT
+        tickers_fundamentus_esperados
+        and (
+            len([t for t in tickers_fundamentus_esperados if t not in fundamentus_data])
+            / len(tickers_fundamentus_esperados)
+        ) > LIMIAR_FALHA_AMPLA_PCT
     )
     if falha_ampla_fundamentus:
         print("  🚨 ALERTA: falha ampla detectada no Fundamentus (>50% ausentes). Protegendo cota da Brapi!")
 
-    # Etapa 2: Investidor10 (janela inteligente + novos ativos / Fiagros)
-    print("\n--- Etapa 2/4: Investidor10 (nome, segmento real, VPA, CNPJ, proventos, DY Fiagros) ---")
+    # Etapa 2: Investidor10 (janela inteligente + novos ativos / Fiagros / FI-Infras / ETFs)
+    print("\n--- Etapa 2/4: Investidor10 (nome, segmento, VPA, CNPJ, proventos, FI-Infras e ETFs) ---")
     inv10_data, checados_i10 = fetch_investidor10_all(tickers, estado_anterior, hoje)
 
     # Etapa 3: Yahoo Finance (.SA) — gratuito, só para quem ainda ficou sem preço hoje
@@ -1256,26 +1729,29 @@ def main():
     print(f"\n--- Etapa 3/4: Yahoo Finance (.SA) gratuito ({len(sem_preco_apos_1_2)} sem preço no Fundamentus/i10 hoje) ---")
     if falha_ampla_fundamentus:
         print("  ⏭️  Falha ampla no Fundamentus — pulando Yahoo em massa para preservar tempo; mantendo cache anterior.")
-        yahoo_data, misses_yahoo = {}, set()
+        yahoo_data, misses_yahoo, yahoo_circuit_open = {}, set(), False
     else:
-        yahoo_data, misses_yahoo = fetch_yahoo_fallback(sem_preco_apos_1_2, estado_anterior, hoje)
+        yahoo_data, misses_yahoo, yahoo_circuit_open = fetch_yahoo_fallback(sem_preco_apos_1_2, estado_anterior, hoje)
 
     # Etapa 4: Brapi como último recurso ultra-protegido (máx 15/dia + cooldown 14d)
     sem_preco_apos_3 = [
         t for t in sem_preco_apos_1_2
         if not (yahoo_data.get(t, {}).get("preco", 0.0) > 0)
-        # Se o ativo já tem dado bom recente do Investidor10 (< 10 dias), não precisa gastar cota da Brapi!
+        # Se o ativo já tem dado bom em cache do Investidor10 ou Yahoo, não queima cota da Brapi!
         and not (
             estado_anterior.get(t, {}).get("preco", 0.0) > 0
-            and FONTE_INVESTIDOR10 in (estado_anterior.get(t, {}).get("fonte_dados") or "")
+            and (
+                FONTE_INVESTIDOR10 in (estado_anterior.get(t, {}).get("fonte_dados") or "")
+                or FONTE_YAHOO in (estado_anterior.get(t, {}).get("fonte_dados") or "")
+            )
         )
     ]
     print(f"\n--- Etapa 4/4: Brapi como último recurso ({len(sem_preco_apos_3)} candidatos restantes) ---")
     if not ENABLE_BRAPI:
         print("  🚫 ENABLE_BRAPI=false — pulando Brapi nesta execução.")
         brapi_data, misses_brapi = {}, set()
-    elif falha_ampla_fundamentus:
-        print("  🛡️ Falha ampla no Fundamentus — Brapi bloqueada nesta execução para proteger a cota gratuita.")
+    elif falha_ampla_fundamentus or yahoo_circuit_open:
+        print("  🛡️ Disjuntor ativo (Fundamentus/Yahoo) — Brapi bloqueada nesta execução para proteger a cota gratuita.")
         brapi_data, misses_brapi = {}, set()
     else:
         if sem_preco_apos_3 and not BRAPI_TOKEN:
@@ -1293,10 +1769,13 @@ def main():
         misses_brapi=misses_brapi,
         estado_anterior=estado_anterior,
         hoje_str=hoje_str,
+        hoje=hoje,
     )
 
     completos = sum(1 for v in fiis_data.values() if v["dados_completos"])
     total_fiagros = sum(1 for v in fiis_data.values() if v.get("tipo_ativo") == "fiagro")
+    total_fi_infras = sum(1 for v in fiis_data.values() if v.get("tipo_ativo") == "fi_infra")
+    total_etfs = sum(1 for v in fiis_data.values() if v.get("tipo_ativo") == "etf")
     total_fiis_puros = sum(1 for v in fiis_data.values() if v.get("tipo_ativo") == "fii")
     total_acoes = sum(1 for v in fiis_data.values() if v.get("tipo_ativo") == "acao")
 
@@ -1313,6 +1792,8 @@ def main():
         "fonte": "+".join(fontes_usadas),
         "total_fiis": len(fiis_data),
         "total_fiagros": total_fiagros,
+        "total_fi_infras": total_fi_infras,
+        "total_etfs": total_etfs,
         "fiis_com_dados_completos": completos,
         "fiis": fiis_data,
     }
@@ -1323,7 +1804,8 @@ def main():
 
     print(
         f"\n🎉 SUCESSO! {len(fiis_data)} ativos salvos em {OUTPUT_FILE} "
-        f"(FIIs={total_fiis_puros}, Fiagros={total_fiagros}, Ações={total_acoes} | "
+        f"(FIIs={total_fiis_puros}, Fiagros={total_fiagros}, FI-Infras={total_fi_infras}, "
+        f"ETFs={total_etfs}, Ações={total_acoes} | "
         f"{completos} completos | i10={len(checados_i10)} | yahoo={len(yahoo_data)} | brapi={len(brapi_data)})."
     )
 
