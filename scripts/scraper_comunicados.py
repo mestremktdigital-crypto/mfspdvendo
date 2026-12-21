@@ -33,6 +33,41 @@ STOCK_UNITS = {
     "IGTI11", "BFRE11", "PTCA11",
 }
 
+# ETFs listados na B3 (não pertencem ao fluxo de comunicados FII/Fiagro/FI-Infra)
+KNOWN_ETFS = {
+    "03BK11", "3PRE11", "5PRE11", "ABTC11", "ACWI11", "AGGX11", "AGRI11", "ALUG11",
+    "AMAB11", "AREA11", "ARGE11", "AUPO11", "AURO11", "AUVP11", "B3BR11", "B5MB11",
+    "B5P211", "BBOI11", "BBOV11", "BBSD11", "BCIC11", "BDAP11", "BDEF11", "BDEV11",
+    "BDOM11", "BEST11", "BIMA11", "BITC11", "BITH11", "BITI11", "BIZD11", "BLFT11",
+    "BMMT11", "BNDX11", "BNKS11", "BOL511", "BOVA11", "BOVB11", "BOVS11", "BOVV11",
+    "BOVX11", "BPRE11", "BRAX11", "BRAZ11", "BREW11", "BRIA11", "BRXC11", "BTER11",
+    "BVBR11", "BXPO11", "BZEQ11", "CAPE11", "CASA11", "CDIB11", "CHIP11", "CMDB11",
+    "COIN11", "CORN11", "CRPT11", "DEBB11", "DEBX11", "DEFI11", "DIGY11", "DINF11",
+    "DIVD11", "DIVO11", "DOLA11", "DOLB11", "DOLX11", "DORO11", "DVER11", "EBIT11",
+    "ECOO11", "ELAS11", "ESGB11", "ETHE11", "ETHY11", "EUAT11", "EWBZ11", "FBOV11",
+    "FDIV11", "FIND11", "FIXA11", "FIXX11", "FMUN11", "FOMO11", "FSPY11", "GBIT11",
+    "GBTC11", "GDIV11", "GENB11", "GICP11", "GLDI11", "GLDX11", "GLFT11", "GLMP11",
+    "GOAT11", "GOLB11", "GOLD11", "GOLX11", "GOVE11", "GPCA11", "GPOS11", "GPRE11",
+    "GPUS11", "GXUS11", "HASH11", "HERT11", "HGBR11", "HIGH11", "HODL11", "HTEK11",
+    "HYBR11", "HYPH11", "HYPL11", "IB5M11", "IBOB11", "IDKA11", "IMAB11", "IMBB11",
+    "IRFM11", "ISUS11", "IVVB11", "IVWO11", "IWMI11", "JOGO11", "LFIN11", "LFIX11",
+    "LFTB11", "LFTI11", "LFTS11", "LFTX11", "LIQB11", "LLBR11", "LLFT11", "LTBX11",
+    "LTMG11", "LTNB11", "LVOL11", "MARG11", "MATB11", "MILL11", "MUND11", "NASD11",
+    "NB0211", "NB0511", "NB1011", "NBIT11", "NBOV11", "NCDI11", "NDIV11", "NLFA11",
+    "NOVO11", "NSDV11", "NTB511", "NTNF11", "NTNS11", "NUCL11", "OBRA11", "OLEO11",
+    "OROF11", "OURO11", "PACB11", "PACC11", "PACG11", "PACL11", "PEVC11", "PHIP11",
+    "PIBB11", "PIPE11", "PKIN11", "PLUS11", "POSB11", "POWR11", "PRAF11", "PREX11",
+    "PRNX11", "QBTC11", "QDFI11", "QETH11", "QLBR11", "QQQI11", "QQQQ11", "QSOL11",
+    "RARA11", "REAL11", "REVE11", "RICO11", "RVDI11", "S1BK11", "SCVB11", "SELI11",
+    "SFIX11", "SILK11", "SLVR11", "SMAB11", "SMAC11", "SMAL11", "SOLH11", "SPBZ11",
+    "SPXB11", "SPXH11", "SPXI11", "SPXR11", "SPXU11", "SPYI11", "SPYR11", "SVAL11",
+    "T10R11", "TD3511", "TD5011", "TD6011", "TECK11", "TECX11", "TOPY11", "TRIG11",
+    "TUDO11", "USDB11", "USTK11", "UTEC11", "UTLI11", "UTLL11", "VTBR11", "VTUS11",
+    "VWRA11", "WEB311", "WEJR11", "WRLD11", "XB3011", "XB3511", "XB4511", "XB5011",
+    "XBB511", "XBCI11", "XBIB11", "XBIT11", "XBOV11", "XCAP11", "XDIV11", "XETH11",
+    "XF3311", "XF3511", "XF3711", "XFIX11", "XINA11", "XRPH11", "XSPI11", "XVAL11",
+}
+
 # Cabeçalhos mínimos para curl_cffi (preserva UA/Sec-CH-UA nativos do perfil Chrome impersonado)
 CFFI_HTML_HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
@@ -104,12 +139,30 @@ def _deterministic_hash(value, length=10):
     return hashlib.md5(value.encode("utf-8")).hexdigest()[:length]
 
 
-def read_fund_tickers():
-    """Lê apenas tickers de fundos (FIIs e Fiagros — terminados em 11/11B fora de STOCK_UNITS).
-    Evita ~600 requisições 404 desnecessárias de ações."""
+def load_etf_tickers_from_fiis_json():
+    """Lê tickers marcados como tipo_ativo == 'etf' no fiis.json para blindagem futura."""
+    if not os.path.exists(FIIS_JSON_FILE):
+        return set()
+    try:
+        with open(FIIS_JSON_FILE, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        fiis = data.get("fiis", {})
+        return {
+            t.upper()
+            for t, v in fiis.items()
+            if str(v.get("tipo_ativo") or "").strip().lower() == "etf"
+        }
+    except Exception:
+        return set()
+
+
+def read_fund_tickers(extra_skip=None):
+    """Lê apenas tickers de fundos (FIIs, Fiagros e FI-Infras — terminados em 11/11B fora de
+    STOCK_UNITS e KNOWN_ETFS). Evita requisições 404 desnecessárias de ações e ETFs."""
     if not os.path.exists(TICKERS_FILE):
         print(f"⚠️ Arquivo {TICKERS_FILE} não encontrado.")
         return []
+    skip_set = STOCK_UNITS | KNOWN_ETFS | (extra_skip or set())
     with open(TICKERS_FILE, "r", encoding="utf-8") as f:
         tickers = []
         seen = set()
@@ -117,7 +170,7 @@ def read_fund_tickers():
             t = line.strip().upper()
             if not t or t.startswith("#") or t in seen:
                 continue
-            if t in STOCK_UNITS:
+            if t in skip_set:
                 continue
             if not (t.endswith("11") or t.endswith("11B")):
                 continue
@@ -420,7 +473,8 @@ def fetch_comunicados_for_ticker(
 
 
 def main():
-    tickers = read_fund_tickers()
+    etf_from_json = load_etf_tickers_from_fiis_json()
+    tickers = read_fund_tickers(extra_skip=etf_from_json)
     if not tickers:
         print("⚠️ Nenhum ticker de fundo encontrado em tickers.txt")
         return
@@ -430,7 +484,7 @@ def main():
     prev_total = sum(len(v) for v in previous_by_ticker.values())
 
     print(
-        f"📌 Processando {len(tickers)} fundos (FIIs + Fiagros; ações ignoradas) "
+        f"📌 Processando {len(tickers)} fundos (FIIs + Fiagros + FI-Infras; ações e ETFs ignorados) "
         f"| {len(cnpj_map)} CNPJs para API oficial FNET/B3 "
         f"| cache anterior: {prev_total} comunicados "
         f"| curl_cffi={'ON' if HAS_CURL_CFFI else 'OFF'}..."
